@@ -165,6 +165,35 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     });
 
+	// Efeito Scroll Down
+	document.addEventListener('DOMContentLoaded', function() {
+		document.querySelectorAll('.scrolldown').forEach(function(scrolldown) {
+			scrolldown.addEventListener('click', function(evento) { // Corrigido para scrolldown
+				evento.preventDefault();
+	
+				// Obtém o atributo data-target do link
+				var destinoId = this.getAttribute('data-target');
+	
+				// Verifica se o destino está definido
+				if (destinoId) {
+					// Encontra o elemento de destino pelo ID
+					var destino = document.querySelector(destinoId);
+	
+					// Verifica se o elemento de destino existe
+					if (destino) {
+						// Obtém a posição do destino em relação ao topo da página
+						var posicaoDestino = destino.offsetTop - 77;
+	
+						// Chama a função de animação de rolagem
+						smoothScrollTo(posicaoDestino);
+					}
+				}
+			});
+		});
+	});
+	
+	
+
     // Função para animação suave de rolagem
     function smoothScrollTo(targetPosition) {
         var startPosition = window.pageYOffset;
@@ -194,6 +223,65 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 });
 
+
+// scroll down
+document.addEventListener('DOMContentLoaded', function() {
+    // Adiciona um evento de clique ao elemento com a classe 'scrolldown'
+    document.querySelectorAll('.scrolldown').forEach(function(scrolldown) {
+        scrolldown.addEventListener('click', function(evento) {
+            evento.preventDefault();
+
+            // Obtém o atributo data-target do link
+            var destinoId = this.getAttribute('data-target');
+
+            // Verifica se o destino está definido
+            if (destinoId) {
+                // Encontra o elemento de destino pelo ID
+                var destino = document.querySelector(destinoId);
+
+                // Verifica se o elemento de destino existe
+                if (destino) {
+                    // Obtém a posição do destino em relação ao topo da página
+                    var posicaoDestino = destino.offsetTop - 77;
+
+                    // Chama a função de animação de rolagem
+                    smoothScrollTo(posicaoDestino);
+                }
+            }
+        });
+    });
+	
+	// Função para animação suave de rolagem
+    function smoothScrollTo(targetPosition) {
+        var startPosition = window.pageYOffset;
+        var distance = targetPosition - startPosition;
+        var duration = 500; // Tempo de duração da animação em milissegundos
+        var startTime;
+
+        // Função de animação
+        function animation(currentTime) {
+            if (startTime === undefined) startTime = currentTime;
+            var elapsedTime = currentTime - startTime;
+            var scrollPosition = easeInOut(elapsedTime, startPosition, distance, duration);
+            window.scrollTo(0, scrollPosition);
+            if (elapsedTime < duration) requestAnimationFrame(animation);
+        }
+
+        // Função de suavização (easing)
+        function easeInOut(t, b, c, d) {
+            t /= d / 2;
+            if (t < 1) return c / 2 * t * t + b;
+            t--;
+            return -c / 2 * (t * (t - 2) - 1) + b;
+        }
+
+        // Inicia a animação
+        requestAnimationFrame(animation);
+    }
+});
+
+
+
 // experiencia
 
 
@@ -215,4 +303,28 @@ $('body').scrollspy({
 // Closes the Responsive Menu on Menu Item Click
 $('.navbar-collapse ul li a').click(function() {
     $('.navbar-toggle:visible').click();
+});
+
+// seta scroll
+
+document.addEventListener('DOMContentLoaded', function() {
+    var setaScroll = document.querySelector('.seta-scroll');
+
+    function animarSeta() {
+        setaScroll.style.transform = 'translateY(100%)';
+        setaScroll.style.opacity = '0';
+
+        setTimeout(function() {
+            setaScroll.classList.add('hidden');
+            setaScroll.style.transform = 'translateY(0)';
+            setaScroll.style.opacity = '1';
+
+            setTimeout(function() {
+                setaScroll.classList.remove('hidden');
+                animarSeta();
+            }, 1000); // Tempo de espera antes de reiniciar a animação (1000ms = 1 segundo)
+        }, 500); // Tempo de espera antes de ocultar a imagem (500ms = 0.5 segundos)
+    }
+
+    animarSeta();
 });

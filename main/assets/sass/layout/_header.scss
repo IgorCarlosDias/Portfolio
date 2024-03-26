@@ -1,14 +1,7 @@
-///
-/// Solid State by HTML5 UP
-/// html5up.net | @ajlkn
-/// Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
-///
-
 /* Header */
 
 	#header {
 		@include vendor('transition', 'background-color #{_duration(transition)} ease-in-out');
-		background-color: transparentize(desaturate(lighten(_palette(bg), 3), 1.5), 0.05);
 		height: 3.5em;
 		left: 0;
 		line-height: 3.5em;
@@ -17,6 +10,7 @@
 		top: 0;
 		width: 100%;
 		z-index: _misc(z-index-base);
+		
 
 		h1 {
 			@include vendor('transition', (
@@ -45,6 +39,8 @@
 			right: 0.7em;
 			text-transform: uppercase;
 			top: 0.7em;
+			border-bottom: 2px solid blanchedalmond;
+			
 
 			a {
 				border: 0;
@@ -97,6 +93,7 @@
 				right: 0;
 				height: inherit;
 				line-height: inherit;
+				
 
 				a {
 					height: inherit;
