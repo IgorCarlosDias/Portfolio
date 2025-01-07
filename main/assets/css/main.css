@@ -1,6 +1,7 @@
 @import url(fontawesome-all.min.css);
 @import url("https://fonts.googleapis.com/css?family=Raleway:200,700|Source+Sans+Pro:300,600,300italic,600italic");
 @import url("https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css");
+@import url("https://kit.fontawesome.com/a076d05399.js");
 
 html, body, div, span, applet, object,
 iframe, h1, h2, h3, h4, h5, h6, p, blockquote,
@@ -2257,7 +2258,19 @@ input, select, textarea {
     border-left-width: 0;
 }
 
+ /* Estilo para os ícones de linguagens */
+.linguagens-logo i {
+font-size: 26px; /* Tamanho dos ícones (ajuste conforme necessário) */
+}
 
+/* Tamanho para o texto */
+.linguagens-logo {
+font-size: 16px; /* Tamanho do texto */
+}
+
+.linguagens-logo i + span {
+font-size: 16px; /* Tamanho do texto ao lado dos ícones */
+}
 
 .hp-logo {
 	max-width: 70%;
