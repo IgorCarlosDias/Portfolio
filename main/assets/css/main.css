@@ -710,7 +710,15 @@ input, select, textarea {
 		transition: border-color 0.4s;
 		display: inline-block;
 		position: relative;
+		
 	}
+
+	.image img {
+		width: 100%;
+		height: auto;
+		object-fit: cover; /* Faz a imagem preencher o espaço sem distorcer */
+	}
+	
 
 	.image:hover {		
         border-color: #0ec7f5;
