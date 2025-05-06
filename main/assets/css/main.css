@@ -2507,4 +2507,19 @@ font-size: 16px; /* Tamanho do texto ao lado dos ícones */
 	}
   }
   
+  /* Botão Demo */
+  .demo {
+	background-color: #000000; 
+	color: white;
+	padding: 0px 15px;
+	border: 2px solid rgb(83, 32, 179);
+	border-radius: 15px;
+	cursor: pointer;
+	transition: border-color 0.8s;
+	font-size: 10px;
+  }
   
+  .demo:hover {
+	transition: border-color 0.8s;
+	border-color: #0ec7f5;
+  }
