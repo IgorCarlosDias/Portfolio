@@ -722,6 +722,8 @@ input, select, textarea {
 
 	.image:hover {		
         border-color: #0ec7f5;
+		transition: border-color 0.8s, box-shadow 0.8s ease;
+		box-shadow: 0px 0px 35px 0px #0ec7f5;
     }
 
 		.image img {
@@ -2515,11 +2517,74 @@ font-size: 16px; /* Tamanho do texto ao lado dos ícones */
 	border: 2px solid rgb(83, 32, 179);
 	border-radius: 15px;
 	cursor: pointer;
-	transition: border-color 0.8s;
+	transition: all 0.8s;
 	font-size: 10px;
   }
   
   .demo:hover {
-	transition: border-color 0.8s;
 	border-color: #0ec7f5;
+	box-shadow: 0px 0px 10px 0px #0ec7f56b;
+	background-color: #161616e3;
   }
+
+  h3.major {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Fontes Tecnologias */
+.fab.fa-html5 {
+  color: #e44d26;
+  font-size: 16px;
+  transition: box-shadow 0.8s;
+}
+.fab.fa-html5:hover {
+  box-shadow: 0 0 10px #e44d26;
+}
+
+.fab.fa-css3-alt {
+  color: #264de4;
+  font-size: 16px;
+  transition: box-shadow 0.8s;
+}
+.fab.fa-css3-alt:hover {
+  box-shadow: 0 0 10px #264de4;
+}
+
+.fab.fa-js {
+  color: #f0db4f;
+  font-size: 16px;
+  transition: box-shadow 0.8s;
+}
+.fab.fa-js:hover {
+  box-shadow: 0 0 10px #f0db4f;
+}
+
+.fab.fa-react {
+  color: #61dbfb;
+  font-size: 16px;
+  transition: box-shadow 0.8s;
+}
+.fab.fa-react:hover {
+  box-shadow: 0 0 10px #61dbfb;
+}
+
+.fas.fa-database {
+  color: #7c4dff;
+  font-size: 16px;
+  transition: box-shadow 0.8s;
+}
+.fas.fa-database:hover {
+  box-shadow: 0 0 10px #7c4dff;
+}
+
+.fab.fa-python {
+  color: #306998;
+  font-size: 16px;
+  transition: box-shadow 0.8s;
+}
+.fab.fa-python:hover {
+  box-shadow: 0 0 15px #306998;
+}
+
