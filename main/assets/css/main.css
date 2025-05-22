@@ -1410,7 +1410,7 @@ input, select, textarea {
 	}
 
 	.menu-horizontal a:hover {
-		text-shadow: 1px 1px 20px rgba(255, 255, 255, 0.603);
+		text-shadow: 1px 1px 25px rgba(255, 255, 255, 0.603);
 		transition: text-shadow 0.4s;
 	}
 
