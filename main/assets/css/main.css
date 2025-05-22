@@ -23,6 +23,10 @@ section, summary, time, mark, audio, video {
 	font-family: "Roboto Slab","Helvetica Neue",Helvetica,Arial,sans-serif;
 }
 
+* {
+  transition: all 0.8s ease;
+}
+
 article, aside, details, figcaption, figure,
 footer, header, hgroup, menu, nav, section {
 	display: block;}
@@ -1405,7 +1409,7 @@ input, select, textarea {
 	.menu-horizontal a {
 		color: #ccd4e6;
 		border-bottom: 1px solid transparent;
-		transition: color 0.8s;
+		transition: color 0.8s ease;
 		
 	}
 
@@ -2517,7 +2521,7 @@ font-size: 16px; /* Tamanho do texto ao lado dos ícones */
 	border: 2px solid rgb(83, 32, 179);
 	border-radius: 15px;
 	cursor: pointer;
-	transition: all 0.8s;
+	transition: all 0.8s ease;
 	font-size: 10px;
   }
   
