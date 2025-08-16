@@ -5,15 +5,19 @@
     <link rel="icon" href="images/avatar.png" type="image/x-icon">
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+    
+    <!-- Estilos principais -->
     <link rel="stylesheet" href="assets/css/main.css"/>
+    
+    <!-- Estilo alternativo para quando o JS estiver desativado -->
     <noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
 </head>
 <body class="is-preload">
 
-<!-- Corpo página -->
+<!-- Container principal -->
 <div id="page-wrapper">
 
-    <!-- Header -->
+    <!-- Cabeçalho -->
     <header id="header" class="alt">
         <h1>
             <ul class="menu-horizontal">
@@ -28,7 +32,7 @@
             </nav>
     </header>
 
-    <!-- Menu -->
+    <!-- Menu lateral -->
     <nav id="menu">
         <div class="inner">
             <h2>Menu</h2>
@@ -43,28 +47,31 @@
         </div>
     </nav>
     
-    <!-- Banner -->
+    <!-- Seção Banner -->
     <section id="banner">
         <div class="inner">
             <div class="logo">
-            <h2>Igor Carlos Dias</h2>
-            <p>Analista de Sistemas</p>
+                <h2>Igor Carlos Dias</h2>
+                <p>Analista de Sistemas</p>
+            </div>
+            <a class="scrolldown" data-target="#one">
+                scroll down <img class="seta-scroll" src="./images/seta-scroll.png" alt="">
+            </a>
         </div>
-        <a class="scrolldown" data-target="#one">scroll down <img class="seta-scroll" src="./images/seta-scroll.png" alt=""></a>
     </section>
 
-    <!-- Wrapper -->
+    <!-- Conteúdo principal -->
     <section id="wrapper">
 
-        <!-- Primeiro -->
+        <!-- Seção: Sobre mim -->
         <section id="one" class="wrapper spotlight style1">
             <div class="inner">
-                <img class="image" src="images/foto.jpg" alt=""></img>
+                <img class="image" src="images/foto.jpg" alt="">
                 <div class="content">
                     <h2 class="major">Sobre mim</h2>
                     <h3 class="cidade">São Paulo - SP</h3>
-                    <p>
-                        Olá! Me chamo Igor, biólogo em transição de carreira. Atualmente, estou cursando Análise e Desenvolvimento de Sistemas na USJT. Tenho interesse em tecnologias que envolvem integração de sistemas, desenvolvimento de APIs, e aplicação de soluções tecnológicas para resolver problemas de diferentes áreas.
+                    <p class="text-muted">
+                        Olá! Me chamo Igor, profissional de TI com experiência em infraestrutura, administração de sistemas e desenvolvimento em Python e JavaScript. Especialista em integração via APIs RESTful e gestão de bancos de dados relacionais e NoSQL. Conhecimento focado em automação e processos corporativos.
                     </p>
                     <div class="linguagens-logo">
                         <i class="fab fa-html5"></i><span class="html"> HTML • </span>
@@ -73,14 +80,12 @@
                         <i class="fab fa-react"></i><span class="react"> React • </span>
                         <i class="fas fa-database"></i><span class="sql"> SQL • </span>
                         <i class="fab fa-python"></i><span class="python"> Python </span>
-
-
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- Segundo -->
+        <!-- Seção: Experiências -->
         <section id="two" class="wrapper alt spotlight style2">
             <div class="inner">
                 <section id="experiências">
@@ -93,6 +98,7 @@
                         <div class="row">
                             <div class="col-lg-12">
                                 <ul class="timeline">
+                                    <!-- Experiência: HP -->
                                     <li>
                                         <div class="timeline-image">
                                             <img class="hp-logo" src="images/HP-Logo.png" alt="">
@@ -100,61 +106,64 @@
                                         <div class="timeline-panel">
                                             <div class="timeline-heading">
                                                 <h1>HP</h1>
-                                                <h3 class="subheading">fev de 2018 - jun de 2018</h3>
+                                                <h3 class="subheading">Analista de Suporte de TI</h3>
+                                                <h2 class="subheading">fev de 2018 - jun de 2018</h2>
                                             </div>
                                             <div class="timeline-body">
                                                 <p class="text-muted">
-                                                    Foi aqui onde tudo começou com uma das minhas primeiras experiências oficiais na área, atuei como suporte técnico especializado, diagnosticando e resolvendo problemas em produtos da marca, realizando atualizações em sistemas operacionais e gerenciando chamados para reparo e troca de produtos. Essa vivência inicial solidificou minha base em suporte técnico e me preparou para desafios futuros na área.</p>
+                                                Atendimento remoto e especializado em impressoras e notebooks, realizando diagnósticos, configuração de dispositivos, atualização de sistemas e gestão de chamados para reparos e substituições.
+                                                <br><br>Principais pontos: Suporte remoto · Diagnóstico de hardware/software · Instalação e configuração · Gestão de chamados                                                </p>
                                             </div>
                                         </div>
                                     </li>
+                                    
+                                    <!-- Experiência: Dell -->
                                     <li class="timeline-inverted">
-                                        <div class="timeline-image">
-                                            <img class="depave-logo" src="images/depave-logo.png" alt="">
-                                        </div>
-                                        <div class="timeline-panel">
-                                            <div class="timeline-heading">
-                                                <h1>DEPAVE-3</h1>
-                                                <h3 class="subheading">jun de 2018 - fev 2020</h3>
-                                            </div>
-                                            <div class="timeline-body">
-                                                <p class="text-muted">Seguindo minha carreira como biólogo, contribuí com meu trabalho na recuperação de animais recebidos na Divisão de Fauna Silvestre. Minha responsabilidade envolveu a contenção, manejo e recuperação de aves e mamíferos, garantindo o controle de alimentação, a ambientação dos recintos e o enriquecimento ambiental para promover o bem-estar dos animais. Além disso, fui encarregado do recebimento dos animais e do atendimento aos munícipes, polícia ambiental e GCM ambiental.</p>
-                                            </div>
-                                        </div>
-                                    </li>
-                                    <li>
                                         <div class="timeline-image">
                                             <img class="dell-logo" src="images/dell-logo.png" alt="">
                                         </div>
                                         <div class="timeline-panel">
                                             <div class="timeline-heading">
                                                 <h1>Dell Technologies</h1>
+                                                <h3 class="subheading">Analista de Suporte de TI</h3>
                                                 <h3 class="subheading">jan de 2021 - set de 2022</h3>
                                             </div>
                                             <div class="timeline-body">
-                                                <p class="text-muted">Minha segunda experiência como analista de suporte, onde realizei configurações de sistemas operacionais, redes e segurança. Especializado no atendimento a produtos específicos, oferecendo assistência técnica especializada e diagnóstico remoto para solucionar problemas de forma eficiente. Algumas das tarefas realizadas foram instalação e reparos em sistemas Windows e Linux, além da configuração de servidores, redes e remoção de ameaças de segurança para clientes físicos e jurídicos.</p>
+                                                <p class="text-muted">
+                                                    Atuação em suporte a clientes corporativos, envolvendo diagnóstico remoto de falhas críticas, manutenção de sistemas Windows/Linux, configuração de redes, segurança da informação e atendimento em pós-venda e garantia.
+                                                    <br><br>Principais pontos: Windows/Linux · Redes (LAN/WAN/Wi-Fi, TCP/IP) · Windows Server · Segurança · Atendimento corporativo · Gestão de garantia
+                                                </p>
                                             </div>
                                         </div>
                                     </li>
-                                    <li class="timeline-inverted">
+                                    
+                                    <!-- Experiência: GTR -->
+                                    <li>
                                         <div class="timeline-image">
                                             <img class="gtr-logo" src="images/gtr-logo.png" alt="">
                                         </div>
                                         <div class="timeline-panel">
                                             <div class="timeline-heading">
-                                                <h4>GTR Consultoria</h4>
-                                                <h4 class="subheading">dez de 2022 - atual</h4>
+                                                <h2>GTR Consultoria</h2>
+                                                <h3 class="subheading">Analista de Sistemas MES</h3>
+                                                <h3 class="subheading">dez de 2022 - atual</h3>
                                             </div>
                                             <div class="timeline-body">
-                                                <p class="text-muted">Responsável pelo gerenciamento de infraestrutura, TI e administração do sistema MES, onde adquiri habilidades diversificadas em diversas áreas tecnológicas. Minhas atividades incluíram configuração e instalação de redes e servidores, além de fornecer suporte técnico a clientes jurídicos com soluções eficientes. Utilizei ferramentas como Jira e Confluence para a gestão de chamados e a documentação dos processos. No campo do desenvolvimento, trabalhei com Python, Node-RED, HTML, CSS e JavaScript, configurando e implementando sites, APIs RESTful e dashboards através do IIS. Também participei ativamente de integrações via SQL, otimizando sistemas com consultas e gerando relatórios analíticos para melhorar a tomada de decisão e o desempenho operacional.</p>
+                                                <p class="text-muted">
+                                                    Responsável por infraestrutura, administração de sistemas e desenvolvimento de soluções web e integrações com ERP. Experiência com SQL Server, APIs REST, Protheus, dashboards em IIS e metodologias ágeis (Scrum/Kanban).
+                                                    <br><br>Principais pontos: SQL Server · Desenvolvimento (JavaScript, Node.js, .NET, APIs) · Integrações · Automação de processos · Análise de dados                                                </p>
                                             </div>
                                         </div>
                                     </li>
+                                    
+                                    <!-- Convite -->
                                     <li class="timeline-inverted">
                                         <div class="timeline-image">
-                                            <h4>Participe
+                                            <h4>
+                                                Participe
                                                 <br>da
-                                                <br>Jornada</h4>
+                                                <br>Jornada
+                                            </h4>
                                         </div>
                                     </li>
                                 </ul>
@@ -163,19 +172,25 @@
                     </div>
                 </section>
             </div>
-          </section>
+        </section>
         
-
-        <!-- Terceiro -->
+        <!-- Seção: Projetos -->
         <section id="three" class="wrapper alt style1">
             <div class="inner">
                 <h2 class="major">Projetos</h2>
                 <section class="features">
+                    
+                    <!-- Projeto: eBirdNotification -->
                     <article>
-                        <a href="https://github.com/IgorCarlosDias/eBirdNotification" class="image" target="_blank"><img src="images/notifi_ebird.png" alt="" /></a>
+                        <a href="https://github.com/IgorCarlosDias/eBirdNotification" class="image" target="_blank">
+                            <img src="images/notifi_ebird.png" alt="" />
+                        </a>
                         <h3 class="major">eBirdNotification</h3>
-                        <p>Desenvolvi uma aplicação integrando a API do eBird, permitindo que usuários filtrem observações de aves por espécie e localização, onde sempre que uma espécie for registrada uma mensagem é disparada ao Telegram do usuário.</p><br>
-                        <p>Tecnologias:
+                        <p class="text-muted">
+                            Desenvolvi uma aplicação integrando a API do eBird, permitindo que usuários filtrem observações de aves por espécie e localização, onde sempre que uma espécie for registrada uma mensagem é disparada ao Telegram do usuário.
+                        </p><br>
+                        <p>
+                            Tecnologias:
                             <i class="fab fa-html5"></i><span> HTML • </span>
                             <i class="fab fa-css3-alt"></i><span> CSS • </span>
                             <i class="fab fa-js"></i><span> Js • </span>
@@ -183,11 +198,18 @@
                         </p>
                         <a href="https://github.com/IgorCarlosDias/eBirdNotification" class="special" target="_blank">Github</a>
                     </article>
+                    
+                    <!-- Projeto: Densidade Demográfica -->
                     <article>
-                        <a href="https://github.com/IgorCarlosDias/densidade-demografica" class="image" target="_blank"><img src="images/densidade_demografica.png" alt="" /></a>
+                        <a href="https://github.com/IgorCarlosDias/densidade-demografica" class="image" target="_blank">
+                            <img src="images/densidade_demografica.png" alt="" />
+                        </a>
                         <h3 class="major">Densidade demográfica</h3>
-                        <p>Criei uma aplicação onde o usuário pode consultar espécimes e verificar onde foi realizado os registros através do iNaturalist em um mapa interativo.</p><br>
-                        <p>Tecnologias:
+                        <p class="text-muted">
+                            Criei uma aplicação onde o usuário pode consultar espécimes e verificar onde foi realizado os registros através do iNaturalist em um mapa interativo.
+                        </p><br>
+                        <p>
+                            Tecnologias:
                             <i class="fab fa-html5"></i><span> HTML • </span>
                             <i class="fab fa-css3-alt"></i><span> CSS • </span>
                             <i class="fab fa-js"></i><span> Js • </span>
@@ -195,50 +217,73 @@
                         </p>
                         <a href="https://github.com/IgorCarlosDias/densidade-demografica" class="special" target="_blank">Github</a>
                     </article>
+                    
+                    <!-- Projeto: Rastreador ISS -->
                     <article>
-                        <a href="https://rastreador-satelites.vercel.app/" class="image" target="_blank"><img src="images/rastreador_iss.png" alt="" /></a>
-                        <h3 class="major">Rastreador da ISS <a href="https://rastreador-satelites.vercel.app/" target="_blank"><button class="demo">Demo</button></a></h3> 
-                        
-                        <p>Este projeto é uma aplicação web interativa desenvolvida com React e Leaflet que permite acompanhar em tempo real a localização da Estação Espacial Internacional (ISS) sobre a Terra.
-
-                        </p><br>                        <p>Tecnologias:
+                        <a href="https://rastreador-satelites.vercel.app/" class="image" target="_blank">
+                            <img src="images/rastreador_iss.png" alt="" />
+                        </a>
+                        <h3 class="major">
+                            Rastreador da ISS 
+                            <a href="https://rastreador-satelites.vercel.app/" target="_blank">
+                                <button class="demo">Demo</button>
+                            </a>
+                        </h3> 
+                        <p class="text-muted">
+                            Este projeto é uma aplicação web interativa desenvolvida com React e Leaflet que permite acompanhar em tempo real a localização da Estação Espacial Internacional (ISS) sobre a Terra.
+                        </p><br>
+                        <p>
+                            Tecnologias:
                             <i class="fab fa-html5"></i><span> HTML • </span>
                             <i class="fab fa-css3-alt"></i><span> CSS • </span>
                             <i class="fab fa-js"></i><span> Js • </span>
-                            <i class="fab fa-react"></i><span> React</span></p>
+                            <i class="fab fa-react"></i><span> React</span>
+                        </p>
                         <a href="https://github.com/IgorCarlosDias/rastreador-satelites" class="special" target="_blank">Github</a>
                     </article>
+                    
+                    <!-- Projeto futuro -->
                     <article>
                         <a href="#" class="image"><img src="images/pic07.jpg" alt="" /></a>
                         <h3 class="major">Em breve</h3>
                         <p>Em breve</p>
                         <a href="#" class="special">Github</a>
                     </article>
+                    
                 </section>
             </div>
         </section>
 
     </section>
 
-    <!-- Footer -->
+    <!-- Rodapé -->
     <section id="footer">
         <div class="inner">
             <h2 class="major">Entre em contato</h2>
             <ul class="contact">
                 <li class="icon solid fa-phone">(11) 9 7863-8594</li>
-                <li class="icon solid fa-envelope"><a href="mailto:igor.carlos96@hotmail.com" target="_blank">igor.carlos96@hotmail.com</a></li>
-                <li class="icon brands fa-linkedin"><a href="https://www.linkedin.com/in/igordias96/" target="_blank">Linkedin</a></li>
-                <li class="icon brands fa-github"><a href="https://github.com/IgorCarlosDias/" target="_blank">Github</a></li>
-                <li class="icon solid fa-file"><a href="images/curriculo.pdf">Currículo</a></li>
-                
+                <li class="icon solid fa-envelope">
+                    <a href="mailto:igor.carlos96@hotmail.com" target="_blank">igor.carlos96@hotmail.com</a>
+                </li>
+                <li class="icon brands fa-linkedin">
+                    <a href="https://www.linkedin.com/in/igordias96/" target="_blank">Linkedin</a>
+                </li>
+                <li class="icon brands fa-github">
+                    <a href="https://github.com/IgorCarlosDias/" target="_blank">Github</a>
+                </li>
+                <li class="icon solid fa-file">
+                    <a href="images/curriculo.pdf">Currículo</a>
+                </li>
             </ul>
-            <p class="desenvolvido">Desenvolvido por <span class="footer-span">Igor Carlos Dias</span></p>
+            <p class="desenvolvido">
+                Desenvolvido por <span class="footer-span">Igor Carlos Dias</span>
+            </p>
         </div>
     </section>
 
 </div>
 
-<!-- Scripts -->
+<!-- Scripts principais -->
 <script src="assets/js/jquery.min.js"></script>
 <script src="assets/js/jquery.scrollex.min.js"></script>
 <script src="assets/js/browser.min.js"></script>
