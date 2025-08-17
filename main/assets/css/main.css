@@ -723,12 +723,13 @@ input, select, textarea {
 		object-fit: cover; /* Faz a imagem preencher o espaço sem distorcer */
 	}
 	
-
 	.image:hover {		
-        border-color: #0ec7f5;
-		transition: border-color 0.8s, box-shadow 0.8s ease;
-		box-shadow: 0px 0px 35px 0px #0ec7f5;
-    }
+  		border-color: #0ec7f5;
+  		box-shadow: 0px 0px 35px 0px #0ec7f5;
+  		transform: translateY(-10px); /* efeito de "levantar" */
+  		transition: border-color 0.8s ease, box-shadow 0.8s ease, transform 0.8s ease;
+	}
+
 
 		.image img {
 			border-radius: 5px;
@@ -2328,6 +2329,8 @@ font-size: 16px; /* Tamanho do texto ao lado dos ícones */
 .timeline>li .timeline-image:hover {
 	border-color: #0ec7f5;
 	box-shadow: 0px 0px 35px 0px #0ec7f5;
+	transform: translateY(-10px); /* efeito de "levantar" */
+  	transition: transform 0.3s ease;
 	
 }
 
