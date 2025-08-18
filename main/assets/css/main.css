@@ -2273,19 +2273,49 @@ input, select, textarea {
     border-left-width: 0;
 }
 
+.sql {
+	font-weight: 500;
+}
+
  /* Estilo para os ícones de linguagens */
 .linguagens-logo i {
-font-size: 26px; /* Tamanho dos ícones (ajuste conforme necessário) */
+	margin: 0.5%;
+    padding: 1.2rem;
+    border-radius: 1.7rem;
+    background-color: #d4dbdd0e;
+    display: flex;
+    text-align: center;
+    flex-direction: column;
+    gap: 1rem;
+    max-width: 300px;
+    width: 100%;
+    justify-content: center;
+    align-items: center;
 }
 
-/* Tamanho para o texto */
+.linguagens-logo i:hover{
+	transform: translateY(-10px); /* efeito de "levantar" */
+  	transition: transform 0.5s ease;
+}
+
 .linguagens-logo {
-font-size: 16px; /* Tamanho do texto */
+  display: flex;
+  gap: 2rem;
+  transition: gap 0.5s ease, padding 0.5s ease;
 }
 
-.linguagens-logo i + span {
-font-size: 16px; /* Tamanho do texto ao lado dos ícones */
+/* Responsivo */
+@media screen and (max-width: 768px) {
+  .linguagens-logo {
+    gap: 1rem;       /* menor espaço entre ícones */
+    padding: 0.5rem; /* ajuste de padding */
+	flex-wrap: wrap;
+	transition: gap 0.5s ease, padding 0.5s ease;
+  }
 }
+
+
+
 
 .hp-logo {
 	max-width: 70%;
