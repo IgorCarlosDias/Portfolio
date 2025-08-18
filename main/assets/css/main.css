@@ -2555,12 +2555,7 @@ input, select, textarea {
 
 }
 
-@media (max-width: 1280px) {
-	.scrolldown {
-	  display: flex;
-	  font-size: 12px;
-	}
-  }
+
   
   /* Botão Demo */
   .demo {
