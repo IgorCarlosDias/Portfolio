@@ -1762,7 +1762,7 @@ input, select, textarea {
 			transform: translateY(0);
 			opacity: 1;
 			margin: 0 0 1.3em 0;
-			height: 33em;
+			height: 45em;
 		}
 
 			#banner .icon {
@@ -1917,13 +1917,16 @@ input, select, textarea {
 		}
 
 /* Scroll Down */
- .scroll-down {
-	position: absolute;
-	bottom: 10px; /* ajuste conforme necessário */
-	width: 50%;
-	text-align: center;
-	text-decoration: none;
- }
+/* Estilo padrão */
+.scroll-down {
+    position: absolute;
+    bottom: 10px;
+    width: 50%;
+    text-align: center;
+    text-decoration: none;
+    font-size: 1rem;
+}
+ 
 
  /* Imagem Logo */
  	.logo-img {
@@ -2554,7 +2557,8 @@ input, select, textarea {
 
 @media (max-width: 1280px) {
 	.scrolldown {
-	  display: none;
+	  display: flex;
+	  font-size: 12px;
 	}
   }
   
