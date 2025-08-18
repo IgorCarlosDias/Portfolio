@@ -1974,7 +1974,6 @@ input, select, textarea {
 
 			.wrapper.spotlight .image {
 				border-radius: 100%;
-				margin: 0 3em 2em 0;
 				width: 22em;
 				overflow: hidden;
 				-ms-flex: 1;
@@ -1999,7 +1998,7 @@ input, select, textarea {
 			}
 
 			.wrapper.spotlight:nth-child(2n - 1) .image {
-				margin: 0 0 2em 3em;
+				width: 20%
 			}
 
 			.wrapper.spotlight.style2 {
@@ -2079,34 +2078,11 @@ input, select, textarea {
 				}
 
 				.wrapper.spotlight:nth-child(2n - 1) .image {
-					margin: 0 0 2em 1.75em;
+					margin: 0;
+					width: 7rem;;
 				}
 
 		}
-
-		/*Retirado 
-		
-		@media screen and (max-width: 480px) {
-
-			.wrapper.spotlight .inner {
-				display: block;
-			}
-
-			.wrapper.spotlight .image {
-				margin: 0 0 1em 0 !important;
-				max-width: 85%;
-				width: 12em;
-			}
-
-		}
-
-		@media screen and (max-width: 360px) {
-
-			.wrapper .inner {
-				padding: 2em 1.5em 0.1em 1.5em ;
-			}
-
-		} */
 
 /* Footer */
 
