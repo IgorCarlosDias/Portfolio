@@ -2520,18 +2520,27 @@ input, select, textarea {
 	background-color: #6a419e; /* Nova cor do scrollbar ao passar o mouse */
 }
 
+/* Estilo padrão */
 .scrolldown {
-	display: flex;
-	justify-content: center;
-	margin-top: 30%;
-	text-decoration: none;
-	font-size: 18px;
-	font-weight: bold;
-	color: #dfdfdfb6;
-	transition: color 0.8s;
-	margin: 20%;
-	text-decoration: none;
-	cursor: pointer;
+    display: flex;
+    justify-content: center;
+    margin-top: 30%;
+    font-size: 18px;
+    font-weight: bold;
+    color: #dfdfdfb6;
+    transition: color 0.8s;
+    margin: 20%;
+    cursor: pointer;
+}
+
+@media screen and (max-width: 1280px) {
+    .scrolldown {
+        bottom: 5px;
+        font-size: 1rem;
+        justify-content: center;
+        align-items: center;
+        margin: auto
+    }
 }
 
 @keyframes moveUpDown {
@@ -2552,10 +2561,7 @@ input, select, textarea {
 	margin-left: 2%;
 	color: #dfdfdfb6;
 	animation: moveUpDown 2s infinite; /* Altere o tempo conforme necessário */
-
 }
-
-
   
   /* Botão Demo */
   .demo {
