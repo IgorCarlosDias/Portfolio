@@ -2297,10 +2297,12 @@ input, select, textarea {
 /* Responsivo */
 @media screen and (max-width: 768px) {
   .linguagens-logo {
-    gap: 1rem;       /* menor espaço entre ícones */
-    padding: 0.5rem; /* ajuste de padding */
-	flex-wrap: wrap;
-	transition: gap 0.5s ease, padding 0.5s ease;
+        display: grid; 
+        grid-template-columns: repeat(3, 1fr); /* 3 colunas */
+        gap: 1rem;
+        padding: 0.5rem;
+        transition: gap 0.5s ease, padding 0.5s ease;
+        width: 100%; 
   }
 }
 
