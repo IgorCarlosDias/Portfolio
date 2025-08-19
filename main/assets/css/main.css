@@ -197,6 +197,7 @@ input, select, textarea {
 			font-weight: 700;
 			letter-spacing: 0.1em;
 			margin: 0 0 2em 0;
+			margin-top: 2em;
 			text-transform: uppercase;
 		}
 
@@ -233,7 +234,7 @@ input, select, textarea {
 			}
 
 			a.special:not(.button):hover:before {
-				background-color: rgba(255, 255, 255, 0.025);
+				background-color: rgba(255, 255, 255, 0.229);
 			}
 
 			a.special:not(.button):active:before {
@@ -2306,7 +2307,43 @@ input, select, textarea {
   }
 }
 
+ /* Estilo para os ícones de linguagens nos projetos */
+.linguagens-projeto i {
+	margin: 0.5%;
+    padding: 1.2rem;
+    border-radius: 1.7rem;
+    background-color: #d4dbdd0e;
+    display: flex;
+    text-align: center;
+    flex-direction: column;
+    gap: 1rem;
+    max-width: 300px;
+    width: 100%;
+    justify-content: center;
+    align-items: center;
+}
 
+.linguagens-projeto i:hover{
+	transform: translateY(-10px); /* efeito de "levantar" */
+  	transition: transform 0.5s ease;
+}
+
+.linguagens-projeto {
+  display: flex;
+  transition: gap 0.5s ease, padding 0.5s ease;
+}
+
+/* Responsivo */
+@media screen and (max-width: 768px) {
+  .linguagens-projeto {
+        display: grid; 
+        grid-template-columns: repeat(2, 1fr); /* 3 colunas */
+        gap: 1rem;
+        padding: 0.5rem;
+        transition: gap 0.5s ease, padding 0.5s ease;
+        width: 100%; 
+  }
+}
 
 
 .hp-logo {
@@ -2622,4 +2659,10 @@ input, select, textarea {
 
 .text-muted{
   text-align: justify;
+}
+
+
+/* Descrição projeto */
+.descricao-projeto {
+	margin-bottom: 0%
 }
