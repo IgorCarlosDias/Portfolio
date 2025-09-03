@@ -2189,20 +2189,20 @@ input, select, textarea {
 
 	.desenvolvido {
 		text-align: center;
-		font-weight: 200;
+		font-weight: 400;
 		height: 0px;
 		font-size: medium;
 	}
 
 	.footer-span {
 		color: #616478;
-		font-weight: 600;
 		transition: color 0.8s, text-shadow 0.8s;
+		font-weight: inherit;
 	}
 
 	.footer-span:hover {
-		color: rgb(255, 255, 255);
-		text-shadow: 1px 1px 30px rgb(255, 255, 255);		
+		color: rgba(255, 255, 255, 0.44);
+		text-shadow: 1px 1px 20px rgba(255, 255, 255, 0.542);		
 	}
 
 
