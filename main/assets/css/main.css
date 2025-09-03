@@ -2189,12 +2189,13 @@ input, select, textarea {
 
 	.desenvolvido {
 		text-align: center;
-		font-weight: 500;
+		font-weight: 200;
 		height: 0px;
+		font-size: medium;
 	}
 
 	.footer-span {
-		color: #ccd4e6d2;
+		color: #616478;
 		font-weight: 600;
 		transition: color 0.8s, text-shadow 0.8s;
 	}
