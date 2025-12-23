@@ -2631,6 +2631,15 @@ input, select, textarea {
   box-shadow: 0 0 10px #f0db4f;
 }
 
+.fab.fa-sass {
+  color: #CC6699;
+  font-size: 16px;
+  transition: box-shadow 0.8s;
+}
+.fab.fa-sass:hover {
+  box-shadow: 0 0 10px #CC6699;
+}
+
 .fab.fa-react {
   color: #61dbfb;
   font-size: 16px;
