@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CineShorts - Conexão TikTok</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #0b0f19; color: #f8fafc; display: flex; align-items: center; justify-content: center; min-height: 100vh; margin: 0; padding: 20px; box-sizing: border-box; }
+    .card { background: #1e293b; border: 1px solid #334155; border-radius: 16px; padding: 32px; max-width: 500px; width: 100%; text-align: center; box-shadow: 0 10px 25px rgba(0,0,0,0.5); }
+    h1 { color: #22d3ee; margin-top: 0; font-size: 24px; }
+    p { color: #94a3b8; font-size: 14px; line-height: 1.5; }
+    .code-box { background: #0f172a; border: 1px solid #475569; border-radius: 8px; padding: 14px; font-family: monospace; font-size: 15px; color: #facc15; word-break: break-all; margin: 20px 0; user-select: all; }
+    .btn { background: #2563eb; color: white; border: none; border-radius: 8px; padding: 12px 24px; font-size: 14px; font-weight: bold; cursor: pointer; transition: 0.2s; }
+    .btn:hover { background: #1d4ed8; }
+    .badge { display: inline-block; background: rgba(34, 211, 238, 0.15); color: #22d3ee; border: 1px solid rgba(34, 211, 238, 0.3); border-radius: 20px; padding: 4px 12px; font-size: 12px; font-weight: bold; margin-bottom: 12px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="badge">TikTok for Developers</div>
+    <h1>Autorização Concluída!</h1>
+    <p>Sua conta do TikTok foi autorizada com sucesso pelo aplicativo CineShorts.</p>
+    
+    <div id="code-container">
+      <div id="code-val" class="code-box">Carregando código...</div>
+      <button class="btn" onclick="copyCode()">📋 Copiar Código</button>
+    </div>
+  </div>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const code = params.get('code');
+    const err = params.get('error') || params.get('error_description');
+
+    if (code) {
+      document.getElementById('code-val').innerText = code;
+    } else if (err) {
+      document.getElementById('code-val').style.color = '#f87171';
+      document.getElementById('code-val').innerText = 'Erro na autorização: ' + err;
+    } else {
+      document.getElementById('code-val').innerText = 'Nenhum código retornado.';
+    }
+
+    function copyCode() {
+      const text = document.getElementById('code-val').innerText;
+      navigator.clipboard.writeText(text).then(() => {
+        alert('Código copiado com sucesso! Agora basta colar no CineShorts.');
+      });
+    }
+  </script>
+</body>
+</html>
