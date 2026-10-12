@@ -161,11 +161,12 @@ document.addEventListener('DOMContentLoaded', () => {
     `,
     projetos: () => `
       <div class="term-resp">
-        1. <strong>eBirdNotification:</strong> Alertas ornitológicos via Telegram Bot + eBird API.<br>
-        2. <strong>Densidade Demográfica:</strong> Mapeamento geográfico de espécies via iNaturalist API.<br>
-        3. <strong>Rastreador da ISS:</strong> Telemetria orbital em tempo real com React &amp; Leaflet.<br>
-        4. <strong>Game Launcher:</strong> Catálogo de games com integração SteamGridDB API.<br>
-        5. <strong>Corpo e Vida:</strong> Portal responsivo de academia em Sass e JS.<br>
+        1. <strong>NuFinance:</strong> Gestão orçamentária (60/30/10), parser Nubank CSV, SQLite &amp; IA Gemini.<br>
+        2. <strong>eBirdNotification:</strong> Alertas ornitológicos via Telegram Bot + eBird API.<br>
+        3. <strong>Densidade Demográfica:</strong> Mapeamento geográfico de espécies via iNaturalist API.<br>
+        4. <strong>Rastreador da ISS:</strong> Telemetria orbital em tempo real com React &amp; Leaflet.<br>
+        5. <strong>Game Launcher:</strong> Catálogo de games com integração SteamGridDB API.<br>
+        6. <strong>Corpo e Vida:</strong> Portal responsivo de academia em Sass e JS.<br>
         <span style="color:var(--cyan); font-size:0.75rem;">&rarr; Role até a seção #projetos para testar as demos online!</span>
       </div>
     `,
@@ -405,7 +406,7 @@ document.addEventListener('DOMContentLoaded', () => {
         e.preventDefault();
         const headerOffset = 80;
         const elementPosition = targetEl.getBoundingClientRect().top;
-        const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+        const offsetPosition = elementPosition + window.scrollY - headerOffset;
 
         window.scrollTo({
           top: offsetPosition,

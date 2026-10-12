@@ -13,9 +13,8 @@
   <meta name="author" content="Igor Carlos Dias" />
   <meta name="robots" content="index, follow" />
   <meta name="theme-color" content="#08090e" />
-  <meta name="tiktok-developers-site-verification" content="tiktok-developers-site-verification=jdsrlJ8TZYYwGjw02jldBpTdEX89htbK">
-  <meta name="tiktok-developers-site-verification" content="tiktok-developers-site-verification=Y6ZrfH1NCgKrLOAavB71ldkuO91uhEF5">
-  <meta name="tiktok-developers-site-verification" content="Y6ZrfH1NCgKrLOAavB71ldkuO91uhEF5">
+  <meta name="tiktok-developers-site-verification" content="jdsrlJ8TZYYwGjw02jldBpTdEX89htbK" />
+  <meta name="tiktok-developers-site-verification" content="Y6ZrfH1NCgKrLOAavB71ldkuO91uhEF5" />
   <link rel="canonical" href="https://igor-dias.vercel.app/" />
 
   <!-- Open Graph / Facebook / LinkedIn -->
@@ -283,7 +282,10 @@
         <div class="about-grid">
           <div class="about-photo-wrapper">
             <div class="photo-frame">
-              <img src="images/foto.jpg" alt="Igor Carlos Dias sorrindo em São Paulo" class="about-photo" width="400" height="500" loading="eager" decoding="async" />
+              <picture>
+                <source srcset="images/foto.webp" type="image/webp" />
+                <img src="images/foto.jpg" alt="Igor Carlos Dias sorrindo em São Paulo" class="about-photo" width="400" height="500" loading="eager" decoding="async" />
+              </picture>
               <div class="photo-glow" aria-hidden="true"></div>
             </div>
             <div class="photo-meta">
@@ -408,7 +410,10 @@
             <div class="timeline-content">
               <div class="role-top">
                 <div class="company-brand">
-                  <img src="images/GTR-Consultoria.png" alt="GTR Consultoria Logo" class="company-logo" loading="lazy" decoding="async" />
+                  <picture>
+                    <source srcset="images/GTR-Consultoria.webp" type="image/webp" />
+                    <img src="images/GTR-Consultoria.png" alt="GTR Consultoria Logo" class="company-logo" loading="lazy" decoding="async" />
+                  </picture>
                   <div>
                     <h3 class="role-title">Analista de Sistemas MES</h3>
                     <span class="company-name">GTR Consultoria &bull; São Paulo, SP</span>
@@ -453,7 +458,10 @@
             <div class="timeline-content">
               <div class="role-top">
                 <div class="company-brand">
-                  <img src="images/dell-logo.png" alt="Dell Technologies Logo" class="company-logo" loading="lazy" decoding="async" />
+                  <picture>
+                    <source srcset="images/dell-logo.webp" type="image/webp" />
+                    <img src="images/dell-logo.png" alt="Dell Technologies Logo" class="company-logo" loading="lazy" decoding="async" />
+                  </picture>
                   <div>
                     <h3 class="role-title">Analista de Suporte de TI</h3>
                     <span class="company-name">Dell Technologies &bull; Remoto / Híbrido</span>
@@ -494,7 +502,10 @@
             <div class="timeline-content">
               <div class="role-top">
                 <div class="company-brand">
-                  <img src="images/HP-Logo.png" alt="Hewlett Packard Logo" class="company-logo" loading="lazy" decoding="async" />
+                  <picture>
+                    <source srcset="images/HP-Logo.webp" type="image/webp" />
+                    <img src="images/HP-Logo.png" alt="Hewlett Packard Logo" class="company-logo" loading="lazy" decoding="async" />
+                  </picture>
                   <div>
                     <h3 class="role-title">Analista de Suporte de TI</h3>
                     <span class="company-name">Hewlett Packard (HP) &bull; São Paulo, SP</span>
@@ -540,13 +551,13 @@
         <!-- Filter Controls -->
         <div class="projects-filters" role="tablist" aria-label="Filtros de Projetos">
           <button type="button" class="filter-btn active" data-filter="all" role="tab" aria-selected="true">
-            <i class="fa-solid fa-cubes"></i> Todos <span class="filter-count">(5)</span>
+            <i class="fa-solid fa-cubes"></i> Todos <span class="filter-count">(6)</span>
           </button>
           <button type="button" class="filter-btn" data-filter="backend" role="tab" aria-selected="false">
-            <i class="fa-solid fa-server"></i> Back-End &amp; APIs <span class="filter-count">(3)</span>
+            <i class="fa-solid fa-server"></i> Back-End &amp; APIs <span class="filter-count">(4)</span>
           </button>
           <button type="button" class="filter-btn" data-filter="frontend" role="tab" aria-selected="false">
-            <i class="fa-solid fa-code"></i> Full Stack &amp; Web <span class="filter-count">(4)</span>
+            <i class="fa-solid fa-code"></i> Full Stack &amp; Web <span class="filter-count">(5)</span>
           </button>
           <button type="button" class="filter-btn" data-filter="bio" role="tab" aria-selected="false">
             <i class="fa-solid fa-dna"></i> Ciência &amp; Telemetria <span class="filter-count">(3)</span>
@@ -556,17 +567,58 @@
         <!-- Responsive Projects Grid -->
         <div class="projects-grid" id="projectsGrid">
 
-          <!-- Projeto 01: eBirdNotification -->
+          <!-- Projeto 01: NuFinance -->
+          <article class="project-card" data-category="backend frontend">
+            <div class="project-thumb">
+              <picture>
+                <source srcset="images/NuFinancas.webp" type="image/webp" />
+                <img src="images/NuFinancas.png" alt="Dashboard do sistema NuFinance com metodologia 60/30/10 e fatura Nubank" class="project-img" width="600" height="340" loading="lazy" decoding="async" />
+              </picture>
+              <div class="thumb-badge">
+                <span class="badge-category"><i class="fa-solid fa-wallet"></i> Finanças &bull; Back-End</span>
+              </div>
+            </div>
+            <div class="project-content">
+              <div class="project-header-row">
+                <span class="project-num">01 / 06</span>
+                <span class="project-status-pill ok">Python &bull; SQLite &bull; IA</span>
+              </div>
+              <h3 class="project-title">NuFinance &bull; Gestão Orçamentária &amp; Nubank</h3>
+              <p class="project-desc">
+                Sistema inteligente de planejamento financeiro baseado na metodologia orçamentária <strong>60 / 30 / 10</strong> (Custos Essenciais, Pessoais e Reserva). Realiza <strong>parser automatizado de faturas Nubank (CSV)</strong>, conciliação de extratos, persistência em <strong>SQLite</strong> e categorização inteligente com <strong>Google Gemini AI</strong>.
+              </p>
+              <div class="project-stack">
+                <span class="stack-tag"><i class="fab fa-python"></i> Python</span>
+                <span class="stack-tag"><i class="fa-solid fa-database"></i> SQLite</span>
+                <span class="stack-tag"><i class="fa-solid fa-brain"></i> Gemini AI</span>
+                <span class="stack-tag"><i class="fa-solid fa-file-csv"></i> CSV Parser</span>
+                <span class="stack-tag"><i class="fab fa-js"></i> Dashboard Web</span>
+              </div>
+              <div class="project-links">
+                <span class="btn btn-sm btn-ghost" title="Aplicação pessoal em produção local">
+                  <i class="fa-solid fa-shield-halved"></i> App Pessoal
+                </span>
+                <a href="#contato" class="btn btn-sm btn-outline">
+                  <i class="fa-solid fa-circle-info"></i> Arquitetura &bull; Contato
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Projeto 02: eBirdNotification -->
           <article class="project-card" data-category="backend bio">
             <div class="project-thumb">
-              <img src="images/notifi_ebird.png" alt="Interface e arquitetura da aplicação eBirdNotification" class="project-img" width="600" height="340" loading="lazy" decoding="async" />
+              <picture>
+                <source srcset="images/notifi_ebird.webp" type="image/webp" />
+                <img src="images/notifi_ebird.png" alt="Interface e arquitetura da aplicação eBirdNotification" class="project-img" width="600" height="340" loading="lazy" decoding="async" />
+              </picture>
               <div class="thumb-badge">
                 <span class="badge-category"><i class="fa-solid fa-dove"></i> Bio &bull; Automação</span>
               </div>
             </div>
             <div class="project-content">
               <div class="project-header-row">
-                <span class="project-num">01 / 05</span>
+                <span class="project-num">02 / 06</span>
                 <span class="project-status-pill ok">API REST &bull; Bot</span>
               </div>
               <h3 class="project-title">eBirdNotification</h3>
@@ -587,17 +639,20 @@
             </div>
           </article>
 
-          <!-- Projeto 02: Densidade Demográfica -->
+          <!-- Projeto 03: Densidade Demográfica -->
           <article class="project-card" data-category="backend bio frontend">
             <div class="project-thumb">
-              <img src="images/densidade_demografica.png" alt="Mapa interativo de Densidade Demográfica com registros do iNaturalist" class="project-img" width="600" height="340" loading="lazy" decoding="async" />
+              <picture>
+                <source srcset="images/densidade_demografica.webp" type="image/webp" />
+                <img src="images/densidade_demografica.png" alt="Mapa interativo de Densidade Demográfica com registros do iNaturalist" class="project-img" width="600" height="340" loading="lazy" decoding="async" />
+              </picture>
               <div class="thumb-badge">
                 <span class="badge-category"><i class="fa-solid fa-map-location-dot"></i> GIS &bull; Dados</span>
               </div>
             </div>
             <div class="project-content">
               <div class="project-header-row">
-                <span class="project-num">02 / 05</span>
+                <span class="project-num">03 / 06</span>
                 <span class="project-status-pill ok">Demo Online</span>
               </div>
               <h3 class="project-title">Densidade Demográfica &bull; iNaturalist</h3>
@@ -621,17 +676,20 @@
             </div>
           </article>
 
-          <!-- Projeto 03: Rastreador da ISS -->
+          <!-- Projeto 04: Rastreador da ISS -->
           <article class="project-card" data-category="frontend bio">
             <div class="project-thumb">
-              <img src="images/rastreador_iss.png" alt="Painel em tempo real de rastreamento orbital da ISS" class="project-img" width="600" height="340" loading="lazy" decoding="async" />
+              <picture>
+                <source srcset="images/rastreador_iss.webp" type="image/webp" />
+                <img src="images/rastreador_iss.png" alt="Painel em tempo real de rastreamento orbital da ISS" class="project-img" width="600" height="340" loading="lazy" decoding="async" />
+              </picture>
               <div class="thumb-badge">
                 <span class="badge-category"><i class="fa-solid fa-satellite"></i> Órbita &bull; React</span>
               </div>
             </div>
             <div class="project-content">
               <div class="project-header-row">
-                <span class="project-num">03 / 05</span>
+                <span class="project-num">04 / 06</span>
                 <span class="project-status-pill ok">Demo Online</span>
               </div>
               <h3 class="project-title">Rastreador Orbital da ISS</h3>
@@ -655,17 +713,20 @@
             </div>
           </article>
 
-          <!-- Projeto 04: Game Launcher -->
+          <!-- Projeto 05: Game Launcher -->
           <article class="project-card" data-category="frontend backend">
             <div class="project-thumb">
-              <img src="images/gamelauncher.png" alt="Interface moderna do Game Launcher com capas SteamGridDB" class="project-img" width="600" height="340" loading="lazy" decoding="async" />
+              <picture>
+                <source srcset="images/gamelauncher.webp" type="image/webp" />
+                <img src="images/gamelauncher.png" alt="Interface moderna do Game Launcher com capas SteamGridDB" class="project-img" width="600" height="340" loading="lazy" decoding="async" />
+              </picture>
               <div class="thumb-badge">
                 <span class="badge-category"><i class="fa-solid fa-gamepad"></i> Full Stack &bull; Desktop UI</span>
               </div>
             </div>
             <div class="project-content">
               <div class="project-header-row">
-                <span class="project-num">04 / 05</span>
+                <span class="project-num">05 / 06</span>
                 <span class="project-status-pill">Full Stack</span>
               </div>
               <h3 class="project-title">Game Launcher &amp; Library Manager</h3>
@@ -686,17 +747,20 @@
             </div>
           </article>
 
-          <!-- Projeto 05: Corpo e Vida -->
+          <!-- Projeto 06: Corpo e Vida -->
           <article class="project-card" data-category="frontend">
             <div class="project-thumb">
-              <img src="images/corpoevida.png" alt="Site institucional Corpo e Vida" class="project-img" width="600" height="340" loading="lazy" decoding="async" />
+              <picture>
+                <source srcset="images/corpoevida.webp" type="image/webp" />
+                <img src="images/corpoevida.png" alt="Site institucional Corpo e Vida" class="project-img" width="600" height="340" loading="lazy" decoding="async" />
+              </picture>
               <div class="thumb-badge">
                 <span class="badge-category"><i class="fa-solid fa-dumbbell"></i> Front-End &bull; UI/UX</span>
               </div>
             </div>
             <div class="project-content">
               <div class="project-header-row">
-                <span class="project-num">05 / 05</span>
+                <span class="project-num">06 / 06</span>
                 <span class="project-status-pill ok">Demo Online</span>
               </div>
               <h3 class="project-title">Corpo e Vida &bull; Landing Page</h3>
