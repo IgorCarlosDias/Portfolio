@@ -150,7 +150,7 @@ document.addEventListener('DOMContentLoaded', () => {
     stack: () => `
       <div class="term-resp term-code">
         Back-End: [Python, FastAPI, SQL Server, MongoDB, Node.js]<br>
-        Indústria &amp; DevOps: [Sistemas MES, Node-RED, PowerShell, Docker, IIS]<br>
+        Indústria &amp; DevOps: [Sistemas MES, Node-RED, PowerShell, Docker, Tailscale, IIS]<br>
         Front-End: [React, JavaScript ES6+, Vite, Leaflet]
       </div>
     `,
