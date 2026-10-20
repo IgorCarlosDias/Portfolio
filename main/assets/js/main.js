@@ -8,55 +8,11 @@
 document.addEventListener('DOMContentLoaded', () => {
   'use strict';
 
-  // ==========================================================================
-  // 0. GERENCIADOR DE TEMAS (DARK / LIGHT DUAL THEME)
-  // ==========================================================================
-  const themeToggleBtn = document.getElementById('themeToggleBtn');
-  const themeIcon = document.getElementById('themeIcon');
-
-  const getPreferredTheme = () => {
-    const saved = localStorage.getItem('theme');
-    if (saved === 'light' || saved === 'dark') return saved;
-    return window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
-  };
-
-  const applyTheme = (theme) => {
-    document.documentElement.setAttribute('data-theme', theme);
-    localStorage.setItem('theme', theme);
-    if (themeIcon) {
-      if (theme === 'light') {
-        themeIcon.className = 'fa-solid fa-moon';
-        if (themeToggleBtn) {
-          themeToggleBtn.setAttribute('title', 'Mudar para tema escuro');
-          themeToggleBtn.setAttribute('aria-label', 'Mudar para tema escuro');
-        }
-      } else {
-        themeIcon.className = 'fa-solid fa-sun';
-        if (themeToggleBtn) {
-          themeToggleBtn.setAttribute('title', 'Mudar para tema claro');
-          themeToggleBtn.setAttribute('aria-label', 'Mudar para tema claro');
-        }
-      }
-    }
-  };
-
-  // Inicializa tema no carregamento
-  applyTheme(getPreferredTheme());
-
-  if (themeToggleBtn) {
-    themeToggleBtn.addEventListener('click', () => {
-      const currentTheme = document.documentElement.getAttribute('data-theme') || 'dark';
-      const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
-      applyTheme(newTheme);
-    });
-  }
-
-  // Ouve alterações de tema do SO caso não haja preferência manual persistida
-  window.matchMedia('(prefers-color-scheme: light)').addEventListener('change', (e) => {
-    if (!localStorage.getItem('theme')) {
-      applyTheme(e.matches ? 'light' : 'dark');
-    }
-  });
+  // Limpeza de preferências residuais de temas antigos
+  try {
+    localStorage.removeItem('theme');
+    document.documentElement.removeAttribute('data-theme');
+  } catch (e) {}
 
   // ==========================================================================
   // 1. ANO ATUAL DINÂMICO

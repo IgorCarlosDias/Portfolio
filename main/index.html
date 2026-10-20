@@ -63,15 +63,6 @@
   <!-- Stylesheet -->
   <link rel="stylesheet" href="assets/css/main.css" />
   <link rel="icon" type="image/png" href="images/avatar.png" />
-  <script>
-    (function () {
-      try {
-        var saved = localStorage.getItem('theme');
-        var theme = saved || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
-        document.documentElement.setAttribute('data-theme', theme);
-      } catch (e) {}
-    })();
-  </script>
 </head>
 <body>
 
@@ -102,11 +93,6 @@
       </ul>
 
       <div class="nav-right">
-        <!-- Theme Mode Toggle -->
-        <button type="button" class="theme-toggle-btn" id="themeToggleBtn" aria-label="Alternar tema claro e escuro" title="Alternar tema claro/escuro">
-          <i class="fa-solid fa-sun" id="themeIcon"></i>
-        </button>
-
         <a href="images/curriculo.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-ghost nav-cv-btn">
           <i class="fa-solid fa-file-arrow-down" aria-hidden="true"></i> Currículo
         </a>
