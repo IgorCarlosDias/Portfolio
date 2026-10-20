@@ -163,7 +163,7 @@ document.addEventListener('DOMContentLoaded', () => {
       <div class="term-resp">
         1. <strong>NuFinance:</strong> Gestão orçamentária (60/30/10), parser Nubank CSV, SQLite &amp; IA Gemini.<br>
         2. <strong>eBirdNotification:</strong> Alertas ornitológicos via Telegram Bot + eBird API.<br>
-        3. <strong>Densidade Demográfica:</strong> Mapeamento geográfico de espécies via iNaturalist API.<br>
+        3. <strong>BioAtlas (iNaturalist):</strong> Ciência cidadã e mapa de biodiversidade via FastAPI &amp; Leaflet.<br>
         4. <strong>Rastreador da ISS:</strong> Telemetria orbital em tempo real com React &amp; Leaflet.<br>
         5. <strong>Game Launcher:</strong> Catálogo de games com integração SteamGridDB API.<br>
         6. <strong>Corpo e Vida:</strong> Portal responsivo de academia em Sass e JS.<br>
