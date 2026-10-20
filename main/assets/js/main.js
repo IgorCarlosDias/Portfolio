@@ -9,6 +9,56 @@ document.addEventListener('DOMContentLoaded', () => {
   'use strict';
 
   // ==========================================================================
+  // 0. GERENCIADOR DE TEMAS (DARK / LIGHT DUAL THEME)
+  // ==========================================================================
+  const themeToggleBtn = document.getElementById('themeToggleBtn');
+  const themeIcon = document.getElementById('themeIcon');
+
+  const getPreferredTheme = () => {
+    const saved = localStorage.getItem('theme');
+    if (saved === 'light' || saved === 'dark') return saved;
+    return window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+  };
+
+  const applyTheme = (theme) => {
+    document.documentElement.setAttribute('data-theme', theme);
+    localStorage.setItem('theme', theme);
+    if (themeIcon) {
+      if (theme === 'light') {
+        themeIcon.className = 'fa-solid fa-moon';
+        if (themeToggleBtn) {
+          themeToggleBtn.setAttribute('title', 'Mudar para tema escuro');
+          themeToggleBtn.setAttribute('aria-label', 'Mudar para tema escuro');
+        }
+      } else {
+        themeIcon.className = 'fa-solid fa-sun';
+        if (themeToggleBtn) {
+          themeToggleBtn.setAttribute('title', 'Mudar para tema claro');
+          themeToggleBtn.setAttribute('aria-label', 'Mudar para tema claro');
+        }
+      }
+    }
+  };
+
+  // Inicializa tema no carregamento
+  applyTheme(getPreferredTheme());
+
+  if (themeToggleBtn) {
+    themeToggleBtn.addEventListener('click', () => {
+      const currentTheme = document.documentElement.getAttribute('data-theme') || 'dark';
+      const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+      applyTheme(newTheme);
+    });
+  }
+
+  // Ouve alterações de tema do SO caso não haja preferência manual persistida
+  window.matchMedia('(prefers-color-scheme: light)').addEventListener('change', (e) => {
+    if (!localStorage.getItem('theme')) {
+      applyTheme(e.matches ? 'light' : 'dark');
+    }
+  });
+
+  // ==========================================================================
   // 1. ANO ATUAL DINÂMICO
   // ==========================================================================
   const yearEl = document.getElementById('currentYear');
@@ -130,6 +180,7 @@ document.addEventListener('DOMContentLoaded', () => {
         &bull; <span style="color:var(--cyan)">whoami</span>: Identidade e perfil técnico.<br>
         &bull; <span style="color:var(--cyan)">bio</span>: Trajetória interdisciplinar (Biologia &bull; TI &bull; MES).<br>
         &bull; <span style="color:var(--cyan)">stack</span>: Tecnologias e ferramentas principais.<br>
+        &bull; <span style="color:var(--cyan)">tailscale</span>: Detalhes sobre Mesh VPN e infraestrutura segura.<br>
         &bull; <span style="color:var(--cyan)">status</span>: Situação profissional e foco de atuação.<br>
         &bull; <span style="color:var(--cyan)">projetos</span>: Lista dos principais projetos desenvolvidos.<br>
         &bull; <span style="color:var(--cyan)">contato</span>: Canais diretos e redes sociais.<br>
@@ -154,6 +205,12 @@ document.addEventListener('DOMContentLoaded', () => {
         Front-End: [React, JavaScript ES6+, Vite, Leaflet]
       </div>
     `,
+    tailscale: () => `
+      <div class="term-resp">
+        <i class="fa-solid fa-network-wired" style="color:var(--cyan)"></i> <strong>Tailscale &bull; WireGuard Mesh VPN:</strong><br>
+        Gerenciamento e orquestração de malhas privadas ponto a ponto (peer-to-peer) seguras, interconectando servidores industriais, bancos de dados, nós de desenvolvimento e automação sem expor portas públicas para a internet.
+      </div>
+    `,
     status: () => `
       <div class="term-resp term-ok">
         <i class="fa-solid fa-circle-check"></i> Analista de Sistemas MES na GTR Consultoria. Disponível para conexões profissionais e novos desafios em Back-End!
@@ -162,10 +219,10 @@ document.addEventListener('DOMContentLoaded', () => {
     projetos: () => `
       <div class="term-resp">
         1. <strong>NuFinance:</strong> Gestão orçamentária (60/30/10), parser Nubank CSV, SQLite &amp; IA Gemini.<br>
-        2. <strong>eBirdNotification:</strong> Alertas ornitológicos via Telegram Bot + eBird API.<br>
-        3. <strong>BioAtlas (iNaturalist):</strong> Ciência cidadã e mapa de biodiversidade via FastAPI &amp; Leaflet.<br>
-        4. <strong>Rastreador da ISS:</strong> Telemetria orbital em tempo real com React &amp; Leaflet.<br>
-        5. <strong>Game Launcher:</strong> Catálogo de games com integração SteamGridDB API.<br>
+        2. <strong>BioAtlas (iNaturalist):</strong> Ciência cidadã e mapa de biodiversidade via FastAPI &amp; Leaflet.<br>
+        3. <strong>Rastreador da ISS:</strong> Telemetria orbital em tempo real com React &amp; Leaflet.<br>
+        4. <strong>Game Launcher:</strong> Catálogo de games com integração SteamGridDB API.<br>
+        5. <strong>eBirdNotification:</strong> Alertas ornitológicos via Telegram Bot + eBird API.<br>
         6. <strong>Corpo e Vida:</strong> Portal responsivo de academia em Sass e JS.<br>
         <span style="color:var(--cyan); font-size:0.75rem;">&rarr; Role até a seção #projetos para testar as demos online!</span>
       </div>
@@ -277,6 +334,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // ==========================================================================
   const filterBtns = document.querySelectorAll('.filter-btn');
   const projectCards = document.querySelectorAll('.project-card');
+  const projectsGrid = document.getElementById('projectsGrid');
 
   filterBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -288,6 +346,14 @@ document.addEventListener('DOMContentLoaded', () => {
       });
       btn.classList.add('active');
       btn.setAttribute('aria-selected', 'true');
+
+      if (projectsGrid) {
+        if (filter !== 'all') {
+          projectsGrid.classList.add('is-filtered');
+        } else {
+          projectsGrid.classList.remove('is-filtered');
+        }
+      }
 
       projectCards.forEach((card) => {
         const categories = card.getAttribute('data-category') || '';

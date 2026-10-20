@@ -60,6 +60,145 @@
   --container-max: 1140px;
 }
 
+/* ==========================================================================
+   LIGHT THEME VARIABLES & OVERRIDES
+   ========================================================================== */
+[data-theme="light"] {
+  /* Core Color Palette */
+  --bg-base: #f8fafc;
+  --bg-surface: #ffffff;
+  --bg-card: #ffffff;
+  --bg-card-hover: #f8fafc;
+  --bg-darker: #f1f5f9;
+  --bg-glass: rgba(255, 255, 255, 0.88);
+
+  /* Accents */
+  --cyan: #0284c7;
+  --cyan-hover: #0369a1;
+  --cyan-glow: rgba(2, 132, 199, 0.18);
+  --emerald: #059669;
+  --emerald-hover: #047857;
+  --emerald-glow: rgba(5, 150, 105, 0.18);
+  --indigo: #4f46e5;
+  --purple: #7c3aed;
+  --amber: #d97706;
+
+  /* Gradients */
+  --grad-primary: linear-gradient(135deg, #0284c7 0%, #4f46e5 100%);
+  --grad-accent: linear-gradient(135deg, #059669 0%, #0284c7 100%);
+  --grad-card: linear-gradient(180deg, rgba(0, 0, 0, 0.02) 0%, rgba(0, 0, 0, 0) 100%);
+  --grad-glow: radial-gradient(circle, rgba(2, 132, 199, 0.1) 0%, transparent 70%);
+
+  /* Borders & Dividers */
+  --border-subtle: rgba(15, 23, 42, 0.08);
+  --border-light: rgba(15, 23, 42, 0.14);
+  --border-cyan: rgba(2, 132, 199, 0.35);
+  --border-emerald: rgba(5, 150, 105, 0.35);
+
+  /* Typography Colors */
+  --text-main: #0f172a;
+  --text-muted: #334155;
+  --text-dim: #64748b;
+  --text-faint: #94a3b8;
+
+  /* Transitions & Shadows */
+  --shadow-card: 0 10px 30px -10px rgba(15, 23, 42, 0.08), 0 2px 6px -1px rgba(15, 23, 42, 0.04);
+  --shadow-glow: 0 0 30px -5px rgba(2, 132, 199, 0.12);
+  --shadow-emerald: 0 0 30px -5px rgba(5, 150, 105, 0.12);
+}
+
+[data-theme="light"] body {
+  background-image: 
+    radial-gradient(rgba(15, 23, 42, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, #f8fafc 0%, #edf2f7 100%);
+}
+
+[data-theme="light"] ::selection {
+  background: #38bdf8;
+  color: #0f172a;
+}
+
+[data-theme="light"] ::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+[data-theme="light"] ::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border: 2px solid #f1f5f9;
+}
+[data-theme="light"] ::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+[data-theme="light"] .navbar {
+  border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+}
+[data-theme="light"] .navbar.scrolled {
+  box-shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.08);
+}
+
+[data-theme="light"] .btn-primary {
+  color: #ffffff;
+}
+[data-theme="light"] .btn-primary:hover {
+  color: #ffffff;
+}
+[data-theme="light"] .btn-ghost {
+  background: rgba(15, 23, 42, 0.04);
+}
+[data-theme="light"] .btn-ghost:hover {
+  background: rgba(15, 23, 42, 0.08);
+}
+
+[data-theme="light"] .section-darker {
+  background-color: #f1f5f9;
+}
+
+[data-theme="light"] .hero-terminal {
+  box-shadow: 0 25px 60px -15px rgba(15, 23, 42, 0.15), 0 0 30px rgba(2, 132, 199, 0.08);
+}
+
+[data-theme="light"] .badge-category {
+  background: rgba(255, 255, 255, 0.95);
+  border-color: rgba(15, 23, 42, 0.12);
+  color: var(--cyan);
+}
+
+[data-theme="light"] .footer-cta-card {
+  background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  box-shadow: 0 25px 50px -15px rgba(15, 23, 42, 0.08);
+}
+
+[data-theme="light"] .cta-contact-button {
+  background: #ffffff;
+  border-color: rgba(15, 23, 42, 0.1);
+}
+[data-theme="light"] .cta-contact-button:hover {
+  background: #f8fafc;
+  border-color: var(--cyan);
+  box-shadow: 0 10px 25px rgba(2, 132, 199, 0.12);
+}
+
+[data-theme="light"] .mobile-drawer {
+  background: #ffffff;
+}
+[data-theme="light"] .drawer-header {
+  border-bottom-color: rgba(15, 23, 42, 0.08);
+}
+[data-theme="light"] .drawer-link {
+  border-bottom-color: rgba(15, 23, 42, 0.05);
+  color: #334155;
+}
+[data-theme="light"] .drawer-brand span {
+  color: #0f172a;
+}
+[data-theme="light"] .drawer-close {
+  color: #0f172a;
+}
+[data-theme="light"] .ambient-glow {
+  opacity: 0.35;
+}
+
 /* Reset & Base Rules */
 *, *::before, *::after {
   box-sizing: border-box;
@@ -416,6 +555,37 @@ button {
   display: flex;
   align-items: center;
   gap: 1rem;
+}
+
+/* Theme Toggle Button */
+.theme-toggle-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 0.95rem;
+  transition: all var(--trans-smooth);
+}
+.theme-toggle-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--cyan);
+  border-color: var(--cyan);
+  transform: rotate(15deg);
+}
+[data-theme="light"] .theme-toggle-btn {
+  background: rgba(15, 23, 42, 0.05);
+  color: #475569;
+}
+[data-theme="light"] .theme-toggle-btn:hover {
+  background: rgba(15, 23, 42, 0.1);
+  color: #0284c7;
+  border-color: #0284c7;
 }
 
 /* Hamburger button */
@@ -1229,11 +1399,76 @@ button {
   color: var(--cyan);
 }
 
-/* Responsive Projects Grid */
+/* Bento Grid Projects */
 .projects-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 2.2rem;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 1.8rem;
+}
+
+.bento-col-7 {
+  grid-column: span 7;
+}
+
+.bento-col-5 {
+  grid-column: span 5;
+}
+
+.bento-col-4 {
+  grid-column: span 4;
+}
+
+.bento-col-12 {
+  grid-column: span 12;
+}
+
+@media (min-width: 992px) {
+  .bento-col-12 {
+    display: grid;
+    grid-template-columns: 1fr 1.25fr;
+    align-items: stretch;
+  }
+  .bento-col-12 .project-thumb {
+    aspect-ratio: auto;
+    height: 100%;
+    min-height: 280px;
+  }
+}
+
+.projects-grid.is-filtered .project-card {
+  grid-column: span 6;
+}
+
+@media (max-width: 991px) and (min-width: 680px) {
+  .projects-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+  }
+  .bento-col-7,
+  .bento-col-5,
+  .bento-col-4,
+  .bento-col-12,
+  .projects-grid.is-filtered .project-card {
+    grid-column: span 1;
+  }
+  .bento-col-7,
+  .bento-col-12 {
+    grid-column: span 2;
+  }
+}
+
+@media (max-width: 679px) {
+  .projects-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+  .bento-col-7,
+  .bento-col-5,
+  .bento-col-4,
+  .bento-col-12,
+  .projects-grid.is-filtered .project-card {
+    grid-column: span 1 !important;
+  }
 }
 
 .project-card {
@@ -1728,6 +1963,12 @@ button {
 
   .projects-grid {
     grid-template-columns: 1fr;
+  }
+  .bento-col-7,
+  .bento-col-5,
+  .bento-col-4,
+  .bento-col-12 {
+    grid-column: span 1 !important;
   }
 
   .academic-grid {

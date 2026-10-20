@@ -63,6 +63,15 @@
   <!-- Stylesheet -->
   <link rel="stylesheet" href="assets/css/main.css" />
   <link rel="icon" type="image/png" href="images/avatar.png" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('theme');
+        var theme = saved || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {}
+    })();
+  </script>
 </head>
 <body>
 
@@ -93,6 +102,11 @@
       </ul>
 
       <div class="nav-right">
+        <!-- Theme Mode Toggle -->
+        <button type="button" class="theme-toggle-btn" id="themeToggleBtn" aria-label="Alternar tema claro e escuro" title="Alternar tema claro/escuro">
+          <i class="fa-solid fa-sun" id="themeIcon"></i>
+        </button>
+
         <a href="images/curriculo.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-ghost nav-cv-btn">
           <i class="fa-solid fa-file-arrow-down" aria-hidden="true"></i> Currículo
         </a>
@@ -238,6 +252,7 @@
             <div class="chips-row">
               <button type="button" class="term-chip" data-cmd="bio">bio</button>
               <button type="button" class="term-chip" data-cmd="stack">stack</button>
+              <button type="button" class="term-chip" data-cmd="tailscale">tailscale</button>
               <button type="button" class="term-chip" data-cmd="projetos">projetos</button>
               <button type="button" class="term-chip" data-cmd="contato">contato</button>
               <button type="button" class="term-chip" data-cmd="clear">limpar</button>
@@ -569,7 +584,7 @@
         <div class="projects-grid" id="projectsGrid">
 
           <!-- Projeto 01: NuFinance -->
-          <article class="project-card" data-category="backend frontend">
+          <article class="project-card bento-col-7" data-category="backend frontend">
             <div class="project-thumb">
               <picture>
                 <source srcset="images/NuFinancas.webp" type="image/webp" />
@@ -606,42 +621,8 @@
             </div>
           </article>
 
-          <!-- Projeto 02: eBirdNotification -->
-          <article class="project-card" data-category="backend bio">
-            <div class="project-thumb">
-              <picture>
-                <source srcset="images/notifi_ebird.webp" type="image/webp" />
-                <img src="images/notifi_ebird.png" alt="Interface e arquitetura da aplicação eBirdNotification" class="project-img" width="600" height="340" loading="lazy" decoding="async" />
-              </picture>
-              <div class="thumb-badge">
-                <span class="badge-category"><i class="fa-solid fa-dove"></i> Bio &bull; Automação</span>
-              </div>
-            </div>
-            <div class="project-content">
-              <div class="project-header-row">
-                <span class="project-num">02 / 06</span>
-                <span class="project-status-pill ok">API REST &bull; Bot</span>
-              </div>
-              <h3 class="project-title">eBirdNotification</h3>
-              <p class="project-desc">
-                Solução de automação que conecta a API pública global do <strong>eBird (Cornell Lab of Ornithology)</strong> ao <strong>Telegram Bot API</strong>. Permite aos usuários filtrar avistamentos de espécies ornitológicas por região geográfica e receber alertas em tempo real assim que um novo registro é homologado.
-              </p>
-              <div class="project-stack">
-                <span class="stack-tag"><i class="fab fa-python"></i> Python</span>
-                <span class="stack-tag"><i class="fa-solid fa-robot"></i> Telegram API</span>
-                <span class="stack-tag"><i class="fa-solid fa-globe"></i> eBird API</span>
-                <span class="stack-tag"><i class="fab fa-js"></i> JavaScript</span>
-              </div>
-              <div class="project-links">
-                <a href="https://github.com/IgorCarlosDias/eBirdNotification" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-ghost">
-                  <i class="fab fa-github"></i> Repositório
-                </a>
-              </div>
-            </div>
-          </article>
-
-          <!-- Projeto 03: BioAtlas (Densidade Demográfica) -->
-          <article class="project-card" data-category="backend bio frontend">
+          <!-- Projeto 02: BioAtlas (Densidade Demográfica) -->
+          <article class="project-card bento-col-5" data-category="backend bio frontend">
             <div class="project-thumb">
               <picture>
                 <source srcset="images/densidade_demografica.webp" type="image/webp" />
@@ -653,7 +634,7 @@
             </div>
             <div class="project-content">
               <div class="project-header-row">
-                <span class="project-num">03 / 06</span>
+                <span class="project-num">02 / 06</span>
                 <span class="project-status-pill ok">FastAPI &bull; Demo Online</span>
               </div>
               <h3 class="project-title">BioAtlas &bull; Explorador de Biodiversidade</h3>
@@ -678,8 +659,8 @@
             </div>
           </article>
 
-          <!-- Projeto 04: Rastreador da ISS -->
-          <article class="project-card" data-category="frontend bio">
+          <!-- Projeto 03: Rastreador da ISS -->
+          <article class="project-card bento-col-4" data-category="frontend bio">
             <div class="project-thumb">
               <picture>
                 <source srcset="images/rastreador_iss.webp" type="image/webp" />
@@ -691,7 +672,7 @@
             </div>
             <div class="project-content">
               <div class="project-header-row">
-                <span class="project-num">04 / 06</span>
+                <span class="project-num">03 / 06</span>
                 <span class="project-status-pill ok">Demo Online</span>
               </div>
               <h3 class="project-title">Rastreador Orbital da ISS</h3>
@@ -715,8 +696,8 @@
             </div>
           </article>
 
-          <!-- Projeto 05: Game Launcher -->
-          <article class="project-card" data-category="frontend backend">
+          <!-- Projeto 04: Game Launcher -->
+          <article class="project-card bento-col-4" data-category="frontend backend">
             <div class="project-thumb">
               <picture>
                 <source srcset="images/gamelauncher.webp" type="image/webp" />
@@ -728,7 +709,7 @@
             </div>
             <div class="project-content">
               <div class="project-header-row">
-                <span class="project-num">05 / 06</span>
+                <span class="project-num">04 / 06</span>
                 <span class="project-status-pill">Full Stack</span>
               </div>
               <h3 class="project-title">Game Launcher &amp; Library Manager</h3>
@@ -749,8 +730,42 @@
             </div>
           </article>
 
+          <!-- Projeto 05: eBirdNotification -->
+          <article class="project-card bento-col-4" data-category="backend bio">
+            <div class="project-thumb">
+              <picture>
+                <source srcset="images/notifi_ebird.webp" type="image/webp" />
+                <img src="images/notifi_ebird.png" alt="Interface e arquitetura da aplicação eBirdNotification" class="project-img" width="600" height="340" loading="lazy" decoding="async" />
+              </picture>
+              <div class="thumb-badge">
+                <span class="badge-category"><i class="fa-solid fa-dove"></i> Bio &bull; Automação</span>
+              </div>
+            </div>
+            <div class="project-content">
+              <div class="project-header-row">
+                <span class="project-num">05 / 06</span>
+                <span class="project-status-pill ok">API REST &bull; Bot</span>
+              </div>
+              <h3 class="project-title">eBirdNotification</h3>
+              <p class="project-desc">
+                Solução de automação que conecta a API pública global do <strong>eBird (Cornell Lab of Ornithology)</strong> ao <strong>Telegram Bot API</strong>. Permite aos usuários filtrar avistamentos de espécies ornitológicas por região geográfica e receber alertas em tempo real assim que um novo registro é homologado.
+              </p>
+              <div class="project-stack">
+                <span class="stack-tag"><i class="fab fa-python"></i> Python</span>
+                <span class="stack-tag"><i class="fa-solid fa-robot"></i> Telegram API</span>
+                <span class="stack-tag"><i class="fa-solid fa-globe"></i> eBird API</span>
+                <span class="stack-tag"><i class="fab fa-js"></i> JavaScript</span>
+              </div>
+              <div class="project-links">
+                <a href="https://github.com/IgorCarlosDias/eBirdNotification" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-ghost">
+                  <i class="fab fa-github"></i> Repositório
+                </a>
+              </div>
+            </div>
+          </article>
+
           <!-- Projeto 06: Corpo e Vida -->
-          <article class="project-card" data-category="frontend">
+          <article class="project-card bento-col-12" data-category="frontend">
             <div class="project-thumb">
               <picture>
                 <source srcset="images/corpoevida.webp" type="image/webp" />
