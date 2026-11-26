@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="pt-BR" class="scroll-smooth">
+<html lang="pt-BR" class="scroll-smooth" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <meta name="google-site-verification" content="8Hg1et8xG8J1gLT2k1F5OSBPGsxUUlZmxr7YJim-jUU" />
 
@@ -12,7 +12,7 @@
   <meta name="keywords" content="Igor Carlos Dias, Igor Dias, Analista de Sistemas, Desenvolvedor Backend, Python, FastAPI, SQL Server, Docker, Tailscale, MES, Node-RED, React, Automação Industrial, São Paulo" />
   <meta name="author" content="Igor Carlos Dias" />
   <meta name="robots" content="index, follow" />
-  <meta name="theme-color" content="#0B0F17" />
+  <meta name="theme-color" content="#08090a" id="themeColorMeta" />
   <meta name="tiktok-developers-site-verification" content="jdsrlJ8TZYYwGjw02jldBpTdEX89htbK" />
   <meta name="tiktok-developers-site-verification" content="Y6ZrfH1NCgKrLOAavB71ldkuO91uhEF5" />
   <link rel="canonical" href="https://igor-dias.vercel.app/" />
@@ -50,410 +50,381 @@
       "https://github.com/IgorCarlosDias",
       "https://www.linkedin.com/in/igordias96/"
     ],
-    "knowsAbout": ["SQL Server", "Python", "Docker", "FastAPI", "Tailscale", "Manufacturing Execution Systems", "REST APIs", "Node-RED", "React"]
+    "knowsAbout": ["SQL Server", "Python", "FastAPI", "Flask", "Docker", "Tailscale", "Manufacturing Execution Systems", "REST APIs", "Node-RED", "n8n", "React"]
   }
   </script>
 
-  <!-- Typography & Icons -->
+  <!-- Theme initialization before paint -->
+  <script>
+    (function () {
+      document.documentElement.classList.add('js');
+      try {
+        var saved = localStorage.getItem('portfolio-theme');
+        var theme = (saved === 'light' || saved === 'dark') ? saved : 'dark';
+        document.documentElement.setAttribute('data-theme', theme);
+        var meta = document.getElementById('themeColorMeta');
+        if (meta) meta.setAttribute('content', theme === 'light' ? '#fafafa' : '#08090a');
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+
+  <!-- Typography & Icons (Geist + Geist Mono + Font Awesome) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
 
   <!-- Stylesheet -->
   <link rel="stylesheet" href="assets/css/main.css" />
   <link rel="icon" type="image/png" href="images/avatar.png" />
-  <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
 
   <!-- Accessibility Skip Link -->
   <a href="#main-content" class="skip-to-content">Pular para o conteúdo principal</a>
 
-  <!-- Navigation -->
-  <nav class="navbar" id="navbar" aria-label="Navegação Principal">
-    <div class="container nav-container">
-      <a href="#home" class="nav-brand" aria-label="Igor Carlos Dias - Início">
-        <span class="brand-mark">ID</span>
-        <span class="brand-name">Igor Dias</span>
-      </a>
+  <!-- Magic Portfolio Atmospheric Backdrop (Radial Dot Matrix + Subtle Cyan Ambient Glow) -->
+  <div class="magic-backdrop" aria-hidden="true">
+    <div class="backdrop-glow"></div>
+    <div class="backdrop-dots"></div>
+  </div>
 
-      <ul class="nav-menu" id="navMenu">
-        <li><a href="#sobre" class="nav-link">Sobre</a></li>
-        <li><a href="#exp" class="nav-link">Experiência</a></li>
-        <li><a href="#projetos" class="nav-link">Projetos</a></li>
-        <li><a href="#formacao" class="nav-link">Formação</a></li>
-        <li><a href="#contato" class="nav-link">Contato</a></li>
-      </ul>
+  <!-- Top & Bottom Edge Blur Fade -->
+  <div class="header-fade header-fade-top" aria-hidden="true"></div>
+  <div class="header-fade header-fade-bottom" aria-hidden="true"></div>
 
-      <div class="nav-right">
-        <a href="images/curriculo.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-ghost nav-cv-btn">
-          <i class="fa-solid fa-file-arrow-down" aria-hidden="true"></i> Currículo
+  <!-- Magic Portfolio Floating Pill Header -->
+  <header class="magic-header" id="navbar">
+    <div class="header-side header-location">
+      <i class="fa-solid fa-earth-americas" aria-hidden="true"></i>
+      <span>America/Sao_Paulo</span>
+    </div>
+
+    <nav class="header-pill-wrap" aria-label="Navegação Principal">
+      <div class="header-pill">
+        <a href="#home" class="pill-nav-link pill-icon-only active" data-section="home" aria-label="Início" title="Início">
+          <i class="fa-solid fa-house" aria-hidden="true"></i>
         </a>
 
-        <button class="hamburger-btn" id="hamburgerBtn" aria-label="Abrir menu de navegação" aria-expanded="false" aria-controls="mobileDrawer">
-          <span class="hamburger-bar"></span>
-          <span class="hamburger-bar"></span>
+        <span class="pill-divider" aria-hidden="true"></span>
+
+        <a href="#sobre" class="pill-nav-link" data-section="sobre" aria-label="Sobre">
+          <i class="fa-regular fa-circle-user" aria-hidden="true"></i>
+          <span class="pill-label">Sobre</span>
+        </a>
+        <a href="#exp" class="pill-nav-link" data-section="exp" aria-label="Experiência">
+          <i class="fa-solid fa-briefcase" aria-hidden="true"></i>
+          <span class="pill-label">Experiência</span>
+        </a>
+        <a href="#projetos" class="pill-nav-link" data-section="projetos" aria-label="Projetos">
+          <i class="fa-solid fa-table-cells-large" aria-hidden="true"></i>
+          <span class="pill-label">Projetos</span>
+        </a>
+        <a href="#competencias" class="pill-nav-link" data-section="competencias" aria-label="Skills">
+          <i class="fa-solid fa-layer-group" aria-hidden="true"></i>
+          <span class="pill-label">Skills</span>
+        </a>
+        <a href="#formacao" class="pill-nav-link" data-section="formacao" aria-label="Formação">
+          <i class="fa-solid fa-graduation-cap" aria-hidden="true"></i>
+          <span class="pill-label">Formação</span>
+        </a>
+        <a href="#contato" class="pill-nav-link" data-section="contato" aria-label="Contato">
+          <i class="fa-regular fa-envelope" aria-hidden="true"></i>
+          <span class="pill-label">Contato</span>
+        </a>
+
+        <span class="pill-divider" aria-hidden="true"></span>
+
+        <button type="button" class="pill-nav-link pill-icon-only" id="themeToggleBtn" aria-label="Alternar para modo claro" title="Alternar tema">
+          <i class="fa-solid fa-sun" id="themeToggleIcon" aria-hidden="true"></i>
         </button>
       </div>
-    </div>
-  </nav>
+    </nav>
 
-  <!-- Mobile Drawer Menu -->
-  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
-    <div class="drawer-header">
-      <div class="drawer-brand">
-        <span class="brand-mark">ID</span>
-        <span>Igor Dias</span>
-      </div>
-      <button class="drawer-close" id="drawerClose" aria-label="Fechar menu">
-        <i class="fa-solid fa-xmark"></i>
-      </button>
+    <div class="header-side header-time">
+      <time id="liveClock" datetime="2026-01-01T00:00:00-03:00" aria-label="Horário em São Paulo">--:--:--</time>
     </div>
-    <ul class="drawer-links">
-      <li><a href="#sobre" class="drawer-link">Sobre</a></li>
-      <li><a href="#exp" class="drawer-link">Experiência</a></li>
-      <li><a href="#projetos" class="drawer-link">Projetos</a></li>
-      <li><a href="#formacao" class="drawer-link">Formação &amp; Idiomas</a></li>
-      <li><a href="#contato" class="drawer-link">Contato</a></li>
-    </ul>
-    <div class="drawer-footer">
-      <a href="images/curriculo.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-block">
-        <i class="fa-solid fa-file-arrow-down"></i> Baixar Currículo
-      </a>
-      <div class="drawer-socials">
-        <a href="https://github.com/IgorCarlosDias" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github"></i></a>
-        <a href="https://www.linkedin.com/in/igordias96/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-        <a href="mailto:igor.carlos96@hotmail.com" aria-label="E-mail"><i class="fa-solid fa-envelope"></i></a>
-      </div>
-    </div>
-  </div>
-  <div class="drawer-overlay" id="drawerOverlay" aria-hidden="true"></div>
+  </header>
+
+  <!-- Left-Edge Minimal Table of Contents (Desktop >= 1280px) -->
+  <aside class="toc-rail" aria-label="Índice da página">
+    <a href="#home" class="toc-link active" data-section="home">
+      <span class="toc-line" aria-hidden="true"></span>
+      <span class="toc-text">Introdução</span>
+    </a>
+    <a href="#sobre" class="toc-link" data-section="sobre">
+      <span class="toc-line" aria-hidden="true"></span>
+      <span class="toc-text">Sobre</span>
+    </a>
+    <a href="#exp" class="toc-link" data-section="exp">
+      <span class="toc-line" aria-hidden="true"></span>
+      <span class="toc-text">Experiência</span>
+    </a>
+    <a href="#projetos" class="toc-link" data-section="projetos">
+      <span class="toc-line" aria-hidden="true"></span>
+      <span class="toc-text">Projetos</span>
+    </a>
+    <a href="#competencias" class="toc-link" data-section="competencias">
+      <span class="toc-line" aria-hidden="true"></span>
+      <span class="toc-text">Competências</span>
+    </a>
+    <a href="#formacao" class="toc-link" data-section="formacao">
+      <span class="toc-line" aria-hidden="true"></span>
+      <span class="toc-text">Formação</span>
+    </a>
+    <a href="#contato" class="toc-link" data-section="contato">
+      <span class="toc-line" aria-hidden="true"></span>
+      <span class="toc-text">Contato</span>
+    </a>
+  </aside>
 
   <!-- Main Content Wrapper -->
-  <main id="main-content">
+  <main id="main-content" class="page-shell">
 
-    <!-- Hero Section -->
-    <header class="hero" id="home">
-      <div class="container hero-container">
-        <div class="hero-content">
-          <div class="status-chip">
-            <span class="status-ping"></span>
-            <span>Disponível para novas oportunidades</span>
-          </div>
+    <!-- Hero / Profile Section (Magic Portfolio About + Home Fusion) -->
+    <header class="hero-section" id="home">
+      <div class="profile-layout">
 
-          <h1 class="hero-title">
-            Igor Carlos Dias
-            <span class="hero-role">Analista de Sistemas &amp; <span class="nowrap">Desenvolvedor Back-End</span></span>
-          </h1>
-
-          <p class="hero-subtitle">
-            Transformo regras de negócio e processos de fábrica em sistemas confiáveis, integrações entre plataformas e automações que economizam tempo das equipes.
-          </p>
-
-          <div class="hero-actions">
-            <a href="images/curriculo.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-              <i class="fa-solid fa-file-arrow-down" aria-hidden="true"></i> Baixar currículo
-            </a>
-            <a href="#projetos" class="btn btn-ghost">
-              Ver projetos <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-            </a>
-            <a href="https://www.linkedin.com/in/igordias96/" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">
-              <i class="fab fa-linkedin-in" aria-hidden="true"></i> LinkedIn
-            </a>
-          </div>
-
-          <p class="hero-location">
-            <i class="fa-solid fa-location-dot" aria-hidden="true"></i> São Paulo, Brasil
-          </p>
-        </div>
-
-        <!-- Executive Summary -->
-        <aside class="hero-summary" aria-label="Resumo profissional">
-          <div class="summary-head">
-            <span class="summary-label">Resumo profissional</span>
-            <span class="summary-now">Atualmente na GTR Consultoria</span>
-          </div>
-
-          <ul class="summary-list">
-            <li class="summary-item">
-              <span class="summary-icon"><i class="fa-solid fa-industry" aria-hidden="true"></i></span>
-              <div>
-                <h3>Indústria &amp; sistemas MES</h3>
-                <p>Implantação e suporte de sistemas que controlam a produção em fábricas, com banco de dados SQL Server e rastreabilidade.</p>
-              </div>
-            </li>
-            <li class="summary-item">
-              <span class="summary-icon"><i class="fa-solid fa-server" aria-hidden="true"></i></span>
-              <div>
-                <h3>Back-End &amp; integrações</h3>
-                <p>Criação de sistemas e APIs em Python, FastAPI e Docker que conectam aplicações, ERPs e bancos de dados.</p>
-              </div>
-            </li>
-            <li class="summary-item">
-              <span class="summary-icon"><i class="fa-solid fa-microscope" aria-hidden="true"></i></span>
-              <div>
-                <h3>Método científico</h3>
-                <p>Formação em Ciências Biológicas e Análise de Sistemas: rigor para investigar problemas e decidir com base em dados.</p>
-              </div>
-            </li>
-          </ul>
-        </aside>
-      </div>
-    </header>
-
-    <!-- Highlights -->
-    <section class="highlights" aria-label="Destaques profissionais">
-      <div class="container">
-        <div class="highlights-grid">
-          <div class="highlight-item reveal">
-            <div class="highlight-num">+5 anos</div>
-            <div class="highlight-label">de experiência em TI e suporte corporativo</div>
-          </div>
-          <div class="highlight-item reveal" style="--d:80ms">
-            <div class="highlight-num">Sistemas MES</div>
-            <div class="highlight-label">que controlam e monitoram a produção industrial</div>
-          </div>
-          <div class="highlight-item reveal" style="--d:160ms">
-            <div class="highlight-num">SQL &amp; APIs</div>
-            <div class="highlight-label">dados bem organizados e sistemas integrados</div>
-          </div>
-          <div class="highlight-item reveal" style="--d:240ms">
-            <div class="highlight-num">Bio + Tech</div>
-            <div class="highlight-label">olhar analítico de cientista, prática de engenharia</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Sobre Mim Section -->
-    <section id="sobre" class="section">
-      <div class="container">
-        <div class="section-header reveal">
-          <span class="section-tag">Sobre</span>
-          <h2 class="section-heading">Tecnologia com visão analítica, aplicada a problemas reais.</h2>
-        </div>
-
-        <div class="about-grid">
-          <div class="about-photo-wrapper reveal">
+        <!-- Sticky Avatar Rail (Left) -->
+        <aside class="profile-rail reveal" aria-label="Perfil">
+          <div class="avatar-ring">
             <picture>
               <source srcset="images/foto.webp" type="image/webp" />
-              <img src="images/foto.jpg" alt="Igor Carlos Dias sorrindo em São Paulo" class="about-photo" width="400" height="500" loading="eager" decoding="async" />
+              <img src="images/foto.jpg" alt="Igor Carlos Dias sorrindo em São Paulo" class="profile-avatar" width="160" height="160" loading="eager" decoding="async" />
             </picture>
           </div>
 
-          <div class="about-info">
-            <div class="about-text reveal">
-              <p class="lead-p">
-                Sou <strong>Igor Carlos Dias</strong>, profissional de Tecnologia da Informação com atuação entre <strong>bancos de dados, integração de sistemas e desenvolvimento de software</strong>.
-              </p>
-              <p>
-                Na <strong>GTR Consultoria</strong>, trabalho como <strong>Analista de Sistemas MES</strong>, garantindo que os sistemas que acompanham a produção industrial funcionem com estabilidade e entreguem informação útil para a operação. No dia a dia crio consultas em <strong>SQL Server</strong>, integro sistemas via <strong>APIs e Webhooks</strong> e automatizo rotinas com <strong>Node-RED e PowerShell</strong>.
-              </p>
-              <p>
-                Minha base em <strong>Ciências Biológicas</strong> e em <strong>Análise e Desenvolvimento de Sistemas</strong> me deu um jeito investigativo de resolver problemas, que aplico no desenvolvimento com <strong>Python, FastAPI e Docker</strong>.
-              </p>
+          <div class="rail-meta">
+            <div class="rail-location">
+              <i class="fa-solid fa-earth-americas" aria-hidden="true"></i>
+              <span>São Paulo, Brasil</span>
             </div>
 
-            <div class="skills reveal">
-              <h3 class="skills-title">Principais competências</h3>
-              <div class="skills-grid">
-                <div class="skill-card">
-                  <h4>Programação &amp; dados</h4>
-                  <div class="tags">
-                    <span class="tag">Python</span>
-                    <span class="tag">FastAPI</span>
-                    <span class="tag">Flask</span>
-                    <span class="tag">SQL Server</span>
-                    <span class="tag">MySQL</span>
-                    <span class="tag">SQLite</span>
-                    <span class="tag">MongoDB</span>
-                    <span class="tag">InfluxDB</span>
-                    <span class="tag">Node.js</span>
-                    <span class="tag">Express</span>
-                    <span class="tag">REST APIs</span>
-                    <span class="tag">Gemini AI</span>
-                    <span class="tag">Lua</span>
-                    <span class="tag">ZPL</span>
-                    <span class="tag">XML</span>
-                    <span class="tag">JSON</span>
-                    <span class="tag">Swagger</span>
-                    <span class="tag">ETL</span>
-                  </div>
-                </div>
-                <div class="skill-card">
-                  <h4>Automação &amp; indústria</h4>
-                  <div class="tags">
-                    <span class="tag">Sistemas MES</span>
-                    <span class="tag">Node-RED</span>
-                    <span class="tag">n8n</span>
-                    <span class="tag">PowerShell</span>
-                    <span class="tag">Webhooks</span>
-                    <span class="tag">ERP</span>
-                    <span class="tag">Docker</span>
-                    <span class="tag">Portainer</span>
-                    <span class="tag">IIS</span>
-                    <span class="tag">Unreal Engine</span>
-                  </div>
-                </div>
-                <div class="skill-card">
-                  <h4>Front-End</h4>
-                  <div class="tags">
-                    <span class="tag">React</span>
-                    <span class="tag">JavaScript</span>
-                    <span class="tag">HTML5 &amp; CSS</span>
-                    <span class="tag">Sass</span>
-                    <span class="tag">Vite</span>
-                    <span class="tag">Leaflet.js</span>
-                  </div>
-                </div>
-                <div class="skill-card">
-                  <h4>Infraestrutura &amp; métodos</h4>
-                  <div class="tags">
-                    <span class="tag">Linux &amp; Windows Server</span>
-                    <span class="tag">Supabase</span>
-                    <span class="tag">Tailscale</span>
-                    <span class="tag">Uptime Kuma</span>
-                    <span class="tag">Zabbix</span>
-                    <span class="tag">Grafana</span>
-                    <span class="tag">Metabase</span>
-                    <span class="tag">Power BI</span>
-                    <span class="tag">DBeaver</span>
-                    <span class="tag">Postman</span>
-                    <span class="tag">Inno Setup</span>
-                    <span class="tag">Git &amp; GitHub</span>
-                    <span class="tag">Redes TCP/IP</span>
-                    <span class="tag">Scrum &amp; Kanban</span>
-                    <span class="tag">Jira</span>
-                    <span class="tag">ITIL</span>
-                  </div>
-                </div>
-              </div>
+            <div class="rail-languages" aria-label="Idiomas">
+              <span class="ui-tag">Português</span>
+              <span class="ui-tag">Inglês</span>
+            </div>
+
+            <div class="availability-pill">
+              <span class="status-ping" aria-hidden="true"></span>
+              <span>Disponível para oportunidades</span>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Primary Editorial Intro (Right) -->
+        <div class="profile-main">
+          <div class="hero-top-pills reveal">
+            <a href="images/curriculo.pdf" target="_blank" rel="noopener noreferrer" class="featured-pill">
+              <i class="fa-solid fa-file-arrow-down pill-accent-icon" aria-hidden="true"></i>
+              <span class="featured-pill-text">Baixar currículo (PDF)</span>
+              <span class="featured-pill-chevron" aria-hidden="true">
+                <i class="fa-solid fa-chevron-right"></i>
+              </span>
+            </a>
+
+            <a href="#exp" class="featured-badge-subtle">
+              <strong>GTR Consultoria</strong>
+              <span class="badge-sep" aria-hidden="true"></span>
+              <span class="badge-accent">Sistemas MES · Atual</span>
+            </a>
+          </div>
+
+          <h1 class="hero-name reveal" style="--d:60ms">Igor Carlos Dias</h1>
+          <p class="hero-role reveal" style="--d:110ms">
+            Analista de Sistemas MES &amp; <span class="nowrap">Desenvolvedor Back-End</span>
+          </p>
+
+          <!-- Social & Action Pills -->
+          <div class="social-pills reveal" style="--d:160ms">
+            <a href="https://github.com/IgorCarlosDias" target="_blank" rel="noopener noreferrer" class="ui-pill-btn">
+              <i class="fab fa-github" aria-hidden="true"></i> GitHub
+            </a>
+            <a href="https://www.linkedin.com/in/igordias96/" target="_blank" rel="noopener noreferrer" class="ui-pill-btn">
+              <i class="fab fa-linkedin-in" aria-hidden="true"></i> LinkedIn
+            </a>
+            <a href="mailto:igor.carlos96@hotmail.com" class="ui-pill-btn">
+              <i class="fa-regular fa-envelope" aria-hidden="true"></i> E-mail
+            </a>
+            <button type="button" class="ui-pill-btn" id="heroCopyEmailBtn">
+              <i class="fa-regular fa-copy" aria-hidden="true"></i> Copiar e-mail
+            </button>
+            <a href="#projetos" class="ui-pill-btn ui-pill-btn-accent">
+              Ver projetos <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+            </a>
+          </div>
+
+          <p class="hero-lead reveal" style="--d:210ms">
+            Transformo regras de negócio e processos de fábrica em sistemas confiáveis, integrações entre plataformas e automações que economizam tempo das equipes.
+          </p>
+
+          <!-- Sobre (Introduction Block) -->
+          <section id="sobre" class="intro-block reveal" style="--d:260ms" aria-label="Sobre mim">
+            <p>
+              Sou <strong>Igor Carlos Dias</strong>, profissional de Tecnologia da Informação com atuação entre <strong>bancos de dados, integração de sistemas e desenvolvimento de software</strong>.
+            </p>
+            <p>
+              Na <strong>GTR Consultoria</strong>, trabalho como <strong>Analista de Sistemas MES</strong>, garantindo que os sistemas que acompanham a produção industrial funcionem com estabilidade e entreguem informação útil para a operação. No dia a dia crio consultas em <strong>SQL Server</strong>, integro sistemas via <strong>APIs e Webhooks</strong> e automatizo rotinas com <strong>Node-RED e PowerShell</strong>.
+            </p>
+            <p>
+              Minha base em <strong>Ciências Biológicas</strong> e em <strong>Análise e Desenvolvimento de Sistemas</strong> me deu um jeito investigativo de resolver problemas, que aplico no desenvolvimento com <strong>Python, FastAPI e Docker</strong>.
+            </p>
+          </section>
+
+          <!-- Compact Metric Strip -->
+          <div class="highlights-strip reveal" style="--d:310ms" aria-label="Destaques profissionais">
+            <div class="highlight-cell">
+              <span class="highlight-value">+5 anos</span>
+              <span class="highlight-desc">TI &amp; suporte corporativo</span>
+            </div>
+            <div class="highlight-cell">
+              <span class="highlight-value">Sistemas MES</span>
+              <span class="highlight-desc">Controle industrial 24/7</span>
+            </div>
+            <div class="highlight-cell">
+              <span class="highlight-value">SQL &amp; APIs</span>
+              <span class="highlight-desc">Dados &amp; integrações</span>
+            </div>
+            <div class="highlight-cell">
+              <span class="highlight-value">Bio + Tech</span>
+              <span class="highlight-desc">Método científico</span>
             </div>
           </div>
         </div>
       </div>
-    </section>
+    </header>
 
-    <!-- Experiência Section -->
-    <section id="exp" class="section section-alt">
-      <div class="container">
-        <div class="section-header reveal">
-          <span class="section-tag">Experiência</span>
-          <h2 class="section-heading">Trajetória profissional</h2>
-          <p class="section-sub">Atuação em infraestrutura corporativa, suporte enterprise e implantação de sistemas de manufatura.</p>
+    <!-- Work Experience Section -->
+    <section id="exp" class="content-section">
+      <div class="section-shell">
+        <div class="section-head reveal">
+          <span class="section-eyebrow">Trajetória</span>
+          <h2 class="section-title">Experiência profissional</h2>
+          <p class="section-subtitle">Atuação em infraestrutura corporativa, suporte enterprise e implantação de sistemas de manufatura.</p>
         </div>
 
-        <div class="jobs">
+        <div class="experience-list">
           <!-- GTR Consultoria -->
-          <article class="job job-current reveal">
-            <div class="job-head">
-              <div class="job-logo">
-                <picture>
-                  <source srcset="images/GTR-Consultoria.webp" type="image/webp" />
-                  <img src="images/GTR-Consultoria.png" alt="GTR Consultoria Logo" loading="lazy" decoding="async" />
-                </picture>
+          <article class="exp-entry exp-entry-current reveal">
+            <div class="exp-header">
+              <div class="exp-company-group">
+                <div class="exp-logo">
+                  <picture>
+                    <source srcset="images/GTR-Consultoria.webp" type="image/webp" />
+                    <img src="images/GTR-Consultoria.png" alt="GTR Consultoria Logo" loading="lazy" decoding="async" />
+                  </picture>
+                </div>
+                <div>
+                  <h3 class="exp-company">GTR Consultoria <span class="status-badge">Atual</span></h3>
+                  <p class="exp-role">Analista de Sistemas MES &bull; São Paulo, SP</p>
+                </div>
               </div>
-              <div class="job-title">
-                <h3>Analista de Sistemas MES <span class="pill">Atual</span></h3>
-                <span class="job-company">GTR Consultoria &bull; São Paulo, SP</span>
-              </div>
-              <span class="job-period">Dez 2022 — Presente</span>
+              <span class="exp-period">Dez 2022 — Presente</span>
             </div>
 
-            <p class="job-intro">
+            <p class="exp-intro">
               Responsável pela infraestrutura de TI, suporte e implantação de <strong>Sistemas MES</strong> (sistemas que controlam a produção) em ambiente industrial crítico, garantindo disponibilidade da linha de produção.
             </p>
-            <ul class="job-bullets">
+            <ul class="exp-bullets">
               <li><strong>Banco de dados SQL Server:</strong> criação e otimização de consultas, índices e procedimentos para relatórios rápidos e confiáveis.</li>
               <li><strong>Integração com ERP:</strong> troca automática de dados entre sistemas via APIs REST, Webhooks e JSON.</li>
               <li><strong>Automação:</strong> rotinas com Node-RED e PowerShell para sincronizar e monitorar serviços.</li>
               <li><strong>Publicação web:</strong> configuração de aplicações e dashboards corporativos em IIS.</li>
               <li><strong>Gestão ágil:</strong> organização de demandas e sprints com Scrum e Jira.</li>
             </ul>
-            <div class="tags">
-              <span class="tag">SQL Server</span>
-              <span class="tag">Sistemas MES</span>
-              <span class="tag">REST APIs</span>
-              <span class="tag">Node-RED</span>
-              <span class="tag">PowerShell</span>
-              <span class="tag">IIS</span>
-              <span class="tag">Jira / Scrum</span>
+            <div class="ui-tags">
+              <span class="ui-tag">SQL Server</span>
+              <span class="ui-tag">Sistemas MES</span>
+              <span class="ui-tag">REST APIs</span>
+              <span class="ui-tag">Node-RED</span>
+              <span class="ui-tag">PowerShell</span>
+              <span class="ui-tag">IIS</span>
+              <span class="ui-tag">Jira / Scrum</span>
             </div>
           </article>
 
           <!-- Dell Technologies -->
-          <article class="job reveal">
-            <div class="job-head">
-              <div class="job-logo">
-                <picture>
-                  <source srcset="images/dell-logo.webp" type="image/webp" />
-                  <img src="images/dell-logo.png" alt="Dell Technologies Logo" loading="lazy" decoding="async" />
-                </picture>
+          <article class="exp-entry reveal">
+            <div class="exp-header">
+              <div class="exp-company-group">
+                <div class="exp-logo">
+                  <picture>
+                    <source srcset="images/dell-logo.webp" type="image/webp" />
+                    <img src="images/dell-logo.png" alt="Dell Technologies Logo" loading="lazy" decoding="async" />
+                  </picture>
+                </div>
+                <div>
+                  <h3 class="exp-company">Dell Technologies</h3>
+                  <p class="exp-role">Analista de Suporte de TI &bull; Remoto / Híbrido</p>
+                </div>
               </div>
-              <div class="job-title">
-                <h3>Analista de Suporte de TI</h3>
-                <span class="job-company">Dell Technologies &bull; Remoto / Híbrido</span>
-              </div>
-              <span class="job-period">Jan 2021 — Set 2022</span>
+              <span class="exp-period">Jan 2021 — Set 2022</span>
             </div>
 
-            <p class="job-intro">Suporte técnico avançado para clientes corporativos de grande porte, em ambientes variados.</p>
-            <ul class="job-bullets">
+            <p class="exp-intro">Suporte técnico avançado para clientes corporativos de grande porte, em ambientes variados.</p>
+            <ul class="exp-bullets">
               <li>Diagnóstico e solução de incidentes de hardware e software em Windows (cliente e servidor) e Linux.</li>
               <li>Análise e configuração de redes corporativas (LAN, WAN e Wi-Fi), com validação de TCP/IP e DNS.</li>
               <li>Gestão de chamados e cumprimento de SLAs seguindo boas práticas ITIL.</li>
             </ul>
-            <div class="tags">
-              <span class="tag">Suporte Enterprise</span>
-              <span class="tag">Linux</span>
-              <span class="tag">Windows Server</span>
-              <span class="tag">Redes TCP/IP</span>
-              <span class="tag">ITIL</span>
+            <div class="ui-tags">
+              <span class="ui-tag">Suporte Enterprise</span>
+              <span class="ui-tag">Linux</span>
+              <span class="ui-tag">Windows Server</span>
+              <span class="ui-tag">Redes TCP/IP</span>
+              <span class="ui-tag">ITIL</span>
             </div>
           </article>
 
           <!-- Hewlett Packard -->
-          <article class="job reveal">
-            <div class="job-head">
-              <div class="job-logo">
-                <picture>
-                  <source srcset="images/HP-Logo.webp" type="image/webp" />
-                  <img src="images/HP-Logo.png" alt="Hewlett Packard Logo" loading="lazy" decoding="async" />
-                </picture>
+          <article class="exp-entry reveal">
+            <div class="exp-header">
+              <div class="exp-company-group">
+                <div class="exp-logo">
+                  <picture>
+                    <source srcset="images/HP-Logo.webp" type="image/webp" />
+                    <img src="images/HP-Logo.png" alt="Hewlett Packard Logo" loading="lazy" decoding="async" />
+                  </picture>
+                </div>
+                <div>
+                  <h3 class="exp-company">Hewlett Packard (HP)</h3>
+                  <p class="exp-role">Analista de Suporte de TI &bull; São Paulo, SP</p>
+                </div>
               </div>
-              <div class="job-title">
-                <h3>Analista de Suporte de TI</h3>
-                <span class="job-company">Hewlett Packard (HP) &bull; São Paulo, SP</span>
-              </div>
-              <span class="job-period">Fev 2018 — Jun 2018</span>
+              <span class="exp-period">Fev 2018 — Jun 2018</span>
             </div>
 
-            <p class="job-intro">Atendimento especializado a usuários de equipamentos e soluções corporativas HP.</p>
-            <ul class="job-bullets">
+            <p class="exp-intro">Atendimento especializado a usuários de equipamentos e soluções corporativas HP.</p>
+            <ul class="exp-bullets">
               <li>Diagnóstico remoto de falhas em hardware, firmware e periféricos.</li>
               <li>Instalação, recuperação e configuração de sistemas operacionais e drivers.</li>
               <li>Orientação técnica e prevenção de incidentes operacionais.</li>
             </ul>
-            <div class="tags">
-              <span class="tag">Diagnóstico de Hardware</span>
-              <span class="tag">Sistemas Operacionais</span>
-              <span class="tag">Suporte Remoto</span>
-              <span class="tag">Gestão de Incidentes</span>
+            <div class="ui-tags">
+              <span class="ui-tag">Diagnóstico de Hardware</span>
+              <span class="ui-tag">Sistemas Operacionais</span>
+              <span class="ui-tag">Suporte Remoto</span>
+              <span class="ui-tag">Gestão de Incidentes</span>
             </div>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- Projetos Section -->
-    <section id="projetos" class="section">
-      <div class="container">
-        <div class="section-head-bar reveal">
-          <div class="section-header">
-            <span class="section-tag">Projetos</span>
-            <h2 class="section-heading">Projetos em destaque</h2>
-            <p class="section-sub">Aplicações reais que criei para resolver problemas concretos. Onde há demonstração online, você pode testar na hora.</p>
+    <div class="section-divider" aria-hidden="true">
+      <span class="divider-line"></span>
+    </div>
+
+    <!-- Projects Showcase Section (Magic Portfolio ProjectCard + Interactive Carousel) -->
+    <section id="projetos" class="content-section">
+      <div class="section-shell">
+        <div class="projects-head-bar reveal">
+          <div class="section-head">
+            <span class="section-eyebrow">Trabalho &amp; Estudo de Caso</span>
+            <h2 class="section-title">Projetos em destaque</h2>
+            <p class="section-subtitle">Aplicações reais criadas para resolver problemas concretos. Onde há demonstração online, você pode testar na hora.</p>
           </div>
 
           <div class="carousel-controls" aria-label="Controles do carrossel de projetos">
@@ -476,204 +447,234 @@
 
               <!-- Controla Conta -->
               <article class="project-card">
-                <div class="project-thumb">
+                <div class="project-media">
                   <picture>
                     <source srcset="images/controlaconta.webp" type="image/webp" />
                     <img src="images/controlaconta.jpg" alt="Controla Conta — Controle Financeiro Pessoal Inteligente com regra 60/30/10" class="project-img" width="600" height="340" decoding="async" />
                   </picture>
                 </div>
-                <div class="project-content">
-                  <span class="project-kind">Finanças pessoais</span>
-                  <h3 class="project-title">Controla Conta</h3>
-                  <p class="project-desc">
-                    Organiza as finanças pessoais na regra <strong>60/30/10</strong> (essenciais, pessoais e reserva). Lê automaticamente a fatura do Nubank e classifica cada gasto com <strong>inteligência artificial</strong>.
-                  </p>
-                  <div class="tags">
-                    <span class="tag">Python</span>
-                    <span class="tag">SQLite</span>
-                    <span class="tag">Gemini AI</span>
+                <div class="project-body">
+                  <div class="project-meta-col">
+                    <span class="project-kind">Finanças pessoais</span>
+                    <h3 class="project-title">Controla Conta</h3>
                   </div>
-                  <div class="project-links">
-                    <a href="https://controlaconta.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary">
-                      Acessar projeto <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
-                    </a>
-                    <a href="#contato" class="link-arrow">Falar sobre o projeto <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                  <div class="project-detail-col">
+                    <p class="project-desc">
+                      Organiza as finanças pessoais na regra <strong>60/30/10</strong> (essenciais, pessoais e reserva). Lê automaticamente a fatura do Nubank e classifica cada gasto com <strong>inteligência artificial</strong>.
+                    </p>
+                    <div class="ui-tags">
+                      <span class="ui-tag">Python</span>
+                      <span class="ui-tag">SQLite</span>
+                      <span class="ui-tag">Gemini AI</span>
+                    </div>
+                    <div class="project-links">
+                      <a href="https://controlaconta.vercel.app/" target="_blank" rel="noopener noreferrer" class="smart-link smart-link-primary">
+                        Acessar projeto <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                      </a>
+                      <a href="#contato" class="smart-link">
+                        Falar sobre o projeto <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                      </a>
+                    </div>
                   </div>
                 </div>
               </article>
 
               <!-- BioAtlas -->
               <article class="project-card">
-                <div class="project-thumb">
+                <div class="project-media">
                   <picture>
                     <source srcset="images/densidade_demografica.webp" type="image/webp" />
                     <img src="images/densidade_demografica.png" alt="BioAtlas - Descubra onde a vida acontece com dados de ciência cidadã do iNaturalist" class="project-img" width="600" height="340" decoding="async" />
                   </picture>
                 </div>
-                <div class="project-content">
-                  <span class="project-kind">Ciência cidadã &bull; Mapas</span>
-                  <h3 class="project-title">BioAtlas</h3>
-                  <p class="project-desc">
-                    Mapa interativo de biodiversidade: pesquise qualquer animal ou planta e veja <strong>onde ela já foi observada no mundo</strong>, com fotos e dados abertos do iNaturalist.
-                  </p>
-                  <div class="tags">
-                    <span class="tag">Python / FastAPI</span>
-                    <span class="tag">Leaflet</span>
-                    <span class="tag">iNaturalist API</span>
+                <div class="project-body">
+                  <div class="project-meta-col">
+                    <span class="project-kind">Ciência cidadã &bull; Mapas</span>
+                    <h3 class="project-title">BioAtlas</h3>
                   </div>
-                  <div class="project-links">
-                    <a href="https://densidade-demografica.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary">
-                      Testar demo <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
-                    </a>
-                    <a href="https://github.com/IgorCarlosDias/densidade-demografica" target="_blank" rel="noopener noreferrer" class="link-arrow">
-                      <i class="fab fa-github" aria-hidden="true"></i> Código
-                    </a>
+                  <div class="project-detail-col">
+                    <p class="project-desc">
+                      Mapa interativo de biodiversidade: pesquise qualquer animal ou planta e veja <strong>onde ela já foi observada no mundo</strong>, com fotos e dados abertos do iNaturalist.
+                    </p>
+                    <div class="ui-tags">
+                      <span class="ui-tag">Python / FastAPI</span>
+                      <span class="ui-tag">Leaflet</span>
+                      <span class="ui-tag">iNaturalist API</span>
+                    </div>
+                    <div class="project-links">
+                      <a href="https://densidade-demografica.vercel.app/" target="_blank" rel="noopener noreferrer" class="smart-link smart-link-primary">
+                        Testar demo <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                      </a>
+                      <a href="https://github.com/IgorCarlosDias/densidade-demografica" target="_blank" rel="noopener noreferrer" class="smart-link">
+                        <i class="fab fa-github" aria-hidden="true"></i> Código <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                      </a>
+                    </div>
                   </div>
                 </div>
               </article>
 
               <!-- Rastreador ISS -->
               <article class="project-card">
-                <div class="project-thumb">
+                <div class="project-media">
                   <picture>
                     <source srcset="images/rastreador_iss.webp" type="image/webp" />
                     <img src="images/rastreador_iss.png" alt="Painel em tempo real de rastreamento orbital da ISS" class="project-img" width="600" height="340" decoding="async" />
                   </picture>
                 </div>
-                <div class="project-content">
-                  <span class="project-kind">Tempo real &bull; Espaço</span>
-                  <h3 class="project-title">Rastreador da Estação Espacial</h3>
-                  <p class="project-desc">
-                    Painel que mostra <strong>em tempo real onde a Estação Espacial Internacional (ISS) está</strong>, com altitude, velocidade e rota estimada em um mapa.
-                  </p>
-                  <div class="tags">
-                    <span class="tag">React</span>
-                    <span class="tag">Leaflet</span>
-                    <span class="tag">API pública</span>
+                <div class="project-body">
+                  <div class="project-meta-col">
+                    <span class="project-kind">Tempo real &bull; Espaço</span>
+                    <h3 class="project-title">Rastreador da Estação Espacial</h3>
                   </div>
-                  <div class="project-links">
-                    <a href="https://rastreador-satelites.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary">
-                      Testar demo <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
-                    </a>
-                    <a href="https://github.com/IgorCarlosDias/rastreador-satelites" target="_blank" rel="noopener noreferrer" class="link-arrow">
-                      <i class="fab fa-github" aria-hidden="true"></i> Código
-                    </a>
+                  <div class="project-detail-col">
+                    <p class="project-desc">
+                      Painel que mostra <strong>em tempo real onde a Estação Espacial Internacional (ISS) está</strong>, com altitude, velocidade e rota estimada em um mapa.
+                    </p>
+                    <div class="ui-tags">
+                      <span class="ui-tag">React</span>
+                      <span class="ui-tag">Leaflet</span>
+                      <span class="ui-tag">API pública</span>
+                    </div>
+                    <div class="project-links">
+                      <a href="https://rastreador-satelites.vercel.app/" target="_blank" rel="noopener noreferrer" class="smart-link smart-link-primary">
+                        Testar demo <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                      </a>
+                      <a href="https://github.com/IgorCarlosDias/rastreador-satelites" target="_blank" rel="noopener noreferrer" class="smart-link">
+                        <i class="fab fa-github" aria-hidden="true"></i> Código <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                      </a>
+                    </div>
                   </div>
                 </div>
               </article>
 
               <!-- Game Launcher -->
               <article class="project-card">
-                <div class="project-thumb">
+                <div class="project-media">
                   <picture>
                     <source srcset="images/gamelauncher.webp" type="image/webp" />
                     <img src="images/gamelauncher.png" alt="Interface moderna do Game Launcher com capas SteamGridDB" class="project-img" width="600" height="340" decoding="async" />
                   </picture>
                 </div>
-                <div class="project-content">
-                  <span class="project-kind">Aplicação completa</span>
-                  <h3 class="project-title">Game Launcher</h3>
-                  <p class="project-desc">
-                    Reúne a <strong>biblioteca de jogos do computador em um só lugar</strong>: mostra o que está em execução, organiza atalhos e busca capas em alta resolução automaticamente.
-                  </p>
-                  <div class="tags">
-                    <span class="tag">React + Vite</span>
-                    <span class="tag">Node.js</span>
-                    <span class="tag">Express</span>
-                    <span class="tag">SteamGridDB</span>
+                <div class="project-body">
+                  <div class="project-meta-col">
+                    <span class="project-kind">Aplicação completa</span>
+                    <h3 class="project-title">Game Launcher</h3>
                   </div>
-                  <div class="project-links">
-                    <a href="https://game-launcher-demo.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary">
-                      Testar demo <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
-                    </a>
-                    <a href="https://github.com/IgorCarlosDias/GameLauncher" target="_blank" rel="noopener noreferrer" class="link-arrow">
-                      <i class="fab fa-github" aria-hidden="true"></i> Código
-                    </a>
+                  <div class="project-detail-col">
+                    <p class="project-desc">
+                      Reúne a <strong>biblioteca de jogos do computador em um só lugar</strong>: mostra o que está em execução, organiza atalhos e busca capas em alta resolução automaticamente.
+                    </p>
+                    <div class="ui-tags">
+                      <span class="ui-tag">React + Vite</span>
+                      <span class="ui-tag">Node.js</span>
+                      <span class="ui-tag">Express</span>
+                      <span class="ui-tag">SteamGridDB</span>
+                    </div>
+                    <div class="project-links">
+                      <a href="https://game-launcher-demo.vercel.app/" target="_blank" rel="noopener noreferrer" class="smart-link smart-link-primary">
+                        Testar demo <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                      </a>
+                      <a href="https://github.com/IgorCarlosDias/GameLauncher" target="_blank" rel="noopener noreferrer" class="smart-link">
+                        <i class="fab fa-github" aria-hidden="true"></i> Código <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                      </a>
+                    </div>
                   </div>
                 </div>
               </article>
 
               <!-- Battle Fatigue (DBZ: Sparking! ZERO) -->
               <article class="project-card">
-                <div class="project-thumb">
+                <div class="project-media">
                   <picture>
                     <source srcset="images/battle_fatigue.webp" type="image/webp" />
                     <img src="images/battle_fatigue.jpg" alt="Mod Battle Fatigue em Dragon Ball: Sparking! ZERO mostrando personagem em postura de cansaço com pouca vida" class="project-img" width="600" height="340" decoding="async" />
                   </picture>
                 </div>
-                <div class="project-content">
-                  <span class="project-kind">Mod de Jogo &bull; Unreal Engine</span>
-                  <h3 class="project-title">Battle Fatigue — DBZ: Sparking! ZERO</h3>
-                  <p class="project-desc">
-                    Mod para <strong>Dragon Ball: Sparking! ZERO</strong> que altera dinamicamente a postura dos personagens para uma animação de <strong>cansaço/ofegante</strong> ao atingir a última barra de vida (vermelha), 100% visual e compatível com todo o elenco.
-                  </p>
-                  <div class="tags">
-                    <span class="tag">Lua</span>
-                    <span class="tag">UE4SS</span>
-                    <span class="tag">Unreal Engine</span>
-                    <span class="tag">Python</span>
+                <div class="project-body">
+                  <div class="project-meta-col">
+                    <span class="project-kind">Mod de Jogo &bull; Unreal Engine</span>
+                    <h3 class="project-title">Battle Fatigue — DBZ: Sparking! ZERO</h3>
                   </div>
-                  <div class="project-links">
-                    <a href="https://gamebanana.com/mods/745896" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary">
-                      GameBanana <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
-                    </a>
-                    <a href="https://github.com/IgorCarlosDias/Battle-Fatigue-Low-HP-Stance-" target="_blank" rel="noopener noreferrer" class="link-arrow">
-                      <i class="fab fa-github" aria-hidden="true"></i> Código
-                    </a>
+                  <div class="project-detail-col">
+                    <p class="project-desc">
+                      Mod para <strong>Dragon Ball: Sparking! ZERO</strong> que altera dinamicamente a postura dos personagens para uma animação de <strong>cansaço/ofegante</strong> ao atingir a última barra de vida (vermelha), 100% visual e compatível com todo o elenco.
+                    </p>
+                    <div class="ui-tags">
+                      <span class="ui-tag">Lua</span>
+                      <span class="ui-tag">UE4SS</span>
+                      <span class="ui-tag">Unreal Engine</span>
+                      <span class="ui-tag">Python</span>
+                    </div>
+                    <div class="project-links">
+                      <a href="https://gamebanana.com/mods/745896" target="_blank" rel="noopener noreferrer" class="smart-link smart-link-primary">
+                        GameBanana <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                      </a>
+                      <a href="https://github.com/IgorCarlosDias/Battle-Fatigue-Low-HP-Stance-" target="_blank" rel="noopener noreferrer" class="smart-link">
+                        <i class="fab fa-github" aria-hidden="true"></i> Código <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                      </a>
+                    </div>
                   </div>
                 </div>
               </article>
 
               <!-- eBirdNotification -->
               <article class="project-card">
-                <div class="project-thumb">
+                <div class="project-media">
                   <picture>
                     <source srcset="images/notifi_ebird.webp" type="image/webp" />
                     <img src="images/notifi_ebird.png" alt="Interface e arquitetura da aplicação eBirdNotification" class="project-img" width="600" height="340" decoding="async" />
                   </picture>
                 </div>
-                <div class="project-content">
-                  <span class="project-kind">Automação &bull; Natureza</span>
-                  <h3 class="project-title">eBirdNotification</h3>
-                  <p class="project-desc">
-                    Envia <strong>alertas no Telegram</strong> quando uma ave é avistada na região escolhida, usando os dados públicos do eBird (Cornell Lab of Ornithology).
-                  </p>
-                  <div class="tags">
-                    <span class="tag">Python</span>
-                    <span class="tag">Telegram API</span>
-                    <span class="tag">eBird API</span>
+                <div class="project-body">
+                  <div class="project-meta-col">
+                    <span class="project-kind">Automação &bull; Natureza</span>
+                    <h3 class="project-title">eBirdNotification</h3>
                   </div>
-                  <div class="project-links">
-                    <a href="https://github.com/IgorCarlosDias/eBirdNotification" target="_blank" rel="noopener noreferrer" class="link-arrow">
-                      <i class="fab fa-github" aria-hidden="true"></i> Ver repositório
-                    </a>
+                  <div class="project-detail-col">
+                    <p class="project-desc">
+                      Envia <strong>alertas no Telegram</strong> quando uma ave é avistada na região escolhida, usando os dados públicos do eBird (Cornell Lab of Ornithology).
+                    </p>
+                    <div class="ui-tags">
+                      <span class="ui-tag">Python</span>
+                      <span class="ui-tag">Telegram API</span>
+                      <span class="ui-tag">eBird API</span>
+                    </div>
+                    <div class="project-links">
+                      <a href="https://github.com/IgorCarlosDias/eBirdNotification" target="_blank" rel="noopener noreferrer" class="smart-link">
+                        <i class="fab fa-github" aria-hidden="true"></i> Ver repositório <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                      </a>
+                    </div>
                   </div>
                 </div>
               </article>
 
               <!-- Corpo e Vida -->
               <article class="project-card">
-                <div class="project-thumb">
+                <div class="project-media">
                   <picture>
                     <source srcset="images/corpoevida.webp" type="image/webp" />
                     <img src="images/corpoevida.png" alt="Site institucional Corpo e Vida" class="project-img" width="600" height="340" decoding="async" />
                   </picture>
                 </div>
-                <div class="project-content">
-                  <span class="project-kind">Site institucional</span>
-                  <h3 class="project-title">Corpo e Vida</h3>
-                  <p class="project-desc">
-                    Site para uma academia, com <strong>design responsivo</strong> e carregamento rápido, pensado para funcionar bem tanto no celular quanto no computador.
-                  </p>
-                  <div class="tags">
-                    <span class="tag">HTML5</span>
-                    <span class="tag">Sass</span>
-                    <span class="tag">JavaScript</span>
+                <div class="project-body">
+                  <div class="project-meta-col">
+                    <span class="project-kind">Site institucional</span>
+                    <h3 class="project-title">Corpo e Vida</h3>
                   </div>
-                  <div class="project-links">
-                    <a href="https://corpoevida.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary">
-                      Testar demo <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
-                    </a>
+                  <div class="project-detail-col">
+                    <p class="project-desc">
+                      Site para uma academia, com <strong>design responsivo</strong> e carregamento rápido, pensado para funcionar bem tanto no celular quanto no computador.
+                    </p>
+                    <div class="ui-tags">
+                      <span class="ui-tag">HTML5</span>
+                      <span class="ui-tag">Sass</span>
+                      <span class="ui-tag">JavaScript</span>
+                    </div>
+                    <div class="project-links">
+                      <a href="https://corpoevida.vercel.app/" target="_blank" rel="noopener noreferrer" class="smart-link smart-link-primary">
+                        Testar demo <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                      </a>
+                    </div>
                   </div>
                 </div>
               </article>
@@ -688,124 +689,255 @@
       </div>
     </section>
 
-    <!-- Formação & Idiomas Section -->
-    <section id="formacao" class="section section-alt">
-      <div class="container">
-        <div class="section-header reveal">
-          <span class="section-tag">Formação</span>
-          <h2 class="section-heading">Formação acadêmica &amp; idiomas</h2>
-          <p class="section-sub">A combinação entre tecnologia da informação e a visão científica da natureza.</p>
+    <div class="section-divider" aria-hidden="true">
+      <span class="divider-line"></span>
+    </div>
+
+    <!-- Technical Skills Section (Magic Portfolio About Technical Skills) -->
+    <section id="competencias" class="content-section">
+      <div class="section-shell">
+        <div class="section-head reveal">
+          <span class="section-eyebrow">Stack &amp; Especialidades</span>
+          <h2 class="section-title">Principais competências</h2>
+          <p class="section-subtitle">Tecnologias, bancos de dados, ferramentas industriais e práticas aplicadas em produção.</p>
         </div>
 
-        <div class="academic-grid">
-          <div class="academic-card reveal">
-            <h3 class="card-title">Graduações &amp; Pós-graduação</h3>
-
-            <div class="degrees">
-              <div class="degree">
-                <span class="degree-badge">Tecnologia &bull; 2023 — 2025</span>
-                <h4>Análise e Desenvolvimento de Sistemas</h4>
-                <span class="degree-school">USJT &bull; Universidade São Judas Tadeu</span>
-                <p>Engenharia de software, modelagem de banco de dados, arquitetura de sistemas e boas práticas de desenvolvimento.</p>
-              </div>
-
-              <div class="degree">
-                <span class="degree-badge">Pós-graduação &bull; 2020 — 2022</span>
-                <h4>Recuperação e Manejo de Fauna e Flora</h4>
-                <span class="degree-school">UNISA &bull; Universidade Santo Amaro</span>
-                <p>Metodologias analíticas, coleta e amostragem de dados quantitativos de biodiversidade.</p>
-              </div>
-
-              <div class="degree">
-                <span class="degree-badge">Bacharelado &bull; 2016 — 2020</span>
-                <h4>Ciências Biológicas</h4>
-                <span class="degree-school">UNINOVE &bull; Universidade Nove de Julho</span>
-                <p>Método científico, estatística aplicada e pensamento crítico para resolver problemas com evidências.</p>
-              </div>
+        <div class="skills-stack">
+          <article class="skill-group reveal">
+            <div class="skill-group-head">
+              <h3>Programação &amp; dados</h3>
+              <p>Desenvolvimento back-end, modelagem relacional/NoSQL, APIs REST e integração com IA.</p>
             </div>
+            <div class="ui-tags">
+              <span class="ui-tag">Python</span>
+              <span class="ui-tag">FastAPI</span>
+              <span class="ui-tag">Flask</span>
+              <span class="ui-tag">SQL Server</span>
+              <span class="ui-tag">MySQL</span>
+              <span class="ui-tag">SQLite</span>
+              <span class="ui-tag">MongoDB</span>
+              <span class="ui-tag">InfluxDB</span>
+              <span class="ui-tag">Node.js</span>
+              <span class="ui-tag">Express</span>
+              <span class="ui-tag">REST APIs</span>
+              <span class="ui-tag">Gemini AI</span>
+              <span class="ui-tag">Lua</span>
+              <span class="ui-tag">ZPL</span>
+              <span class="ui-tag">XML</span>
+              <span class="ui-tag">JSON</span>
+              <span class="ui-tag">Swagger</span>
+              <span class="ui-tag">ETL</span>
+            </div>
+          </article>
+
+          <article class="skill-group reveal" style="--d:60ms">
+            <div class="skill-group-head">
+              <h3>Automação &amp; indústria</h3>
+              <p>Orquestração de processos de chão de fábrica, mensageria entre ERP e MES e conteinerização.</p>
+            </div>
+            <div class="ui-tags">
+              <span class="ui-tag">Sistemas MES</span>
+              <span class="ui-tag">Node-RED</span>
+              <span class="ui-tag">n8n</span>
+              <span class="ui-tag">PowerShell</span>
+              <span class="ui-tag">Webhooks</span>
+              <span class="ui-tag">ERP</span>
+              <span class="ui-tag">Docker</span>
+              <span class="ui-tag">Portainer</span>
+              <span class="ui-tag">IIS</span>
+              <span class="ui-tag">Unreal Engine</span>
+            </div>
+          </article>
+
+          <article class="skill-group reveal" style="--d:120ms">
+            <div class="skill-group-head">
+              <h3>Front-End</h3>
+              <p>Interfaces web responsivas, painéis em tempo real e mapas georreferenciados.</p>
+            </div>
+            <div class="ui-tags">
+              <span class="ui-tag">React</span>
+              <span class="ui-tag">JavaScript</span>
+              <span class="ui-tag">HTML5 &amp; CSS</span>
+              <span class="ui-tag">Sass</span>
+              <span class="ui-tag">Vite</span>
+              <span class="ui-tag">Leaflet.js</span>
+            </div>
+          </article>
+
+          <article class="skill-group reveal" style="--d:180ms">
+            <div class="skill-group-head">
+              <h3>Infraestrutura &amp; métodos</h3>
+              <p>Observabilidade, redes corporativas, bancos na nuvem e entrega ágil orientada a SLA.</p>
+            </div>
+            <div class="ui-tags">
+              <span class="ui-tag">Linux &amp; Windows Server</span>
+              <span class="ui-tag">Supabase</span>
+              <span class="ui-tag">Tailscale</span>
+              <span class="ui-tag">Uptime Kuma</span>
+              <span class="ui-tag">Zabbix</span>
+              <span class="ui-tag">Grafana</span>
+              <span class="ui-tag">Metabase</span>
+              <span class="ui-tag">Power BI</span>
+              <span class="ui-tag">DBeaver</span>
+              <span class="ui-tag">Postman</span>
+              <span class="ui-tag">Inno Setup</span>
+              <span class="ui-tag">Git &amp; GitHub</span>
+              <span class="ui-tag">Redes TCP/IP</span>
+              <span class="ui-tag">Scrum &amp; Kanban</span>
+              <span class="ui-tag">Jira</span>
+              <span class="ui-tag">ITIL</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider" aria-hidden="true">
+      <span class="divider-line"></span>
+    </div>
+
+    <!-- Studies & Languages Section -->
+    <section id="formacao" class="content-section">
+      <div class="section-shell">
+        <div class="section-head reveal">
+          <span class="section-eyebrow">Formação</span>
+          <h2 class="section-title">Formação acadêmica &amp; pilares</h2>
+          <p class="section-subtitle">A combinação entre tecnologia da informação e a visão científica da natureza.</p>
+        </div>
+
+        <div class="studies-grid">
+          <div class="studies-list reveal">
+            <article class="study-item">
+              <span class="study-meta">Tecnologia &bull; 2023 — 2025</span>
+              <h3>Análise e Desenvolvimento de Sistemas</h3>
+              <span class="study-school">USJT &bull; Universidade São Judas Tadeu</span>
+              <p>Engenharia de software, modelagem de banco de dados, arquitetura de sistemas e boas práticas de desenvolvimento.</p>
+            </article>
+
+            <article class="study-item">
+              <span class="study-meta">Pós-graduação &bull; 2020 — 2022</span>
+              <h3>Recuperação e Manejo de Fauna e Flora</h3>
+              <span class="study-school">UNISA &bull; Universidade Santo Amaro</span>
+              <p>Metodologias analíticas, coleta e amostragem de dados quantitativos de biodiversidade.</p>
+            </article>
+
+            <article class="study-item">
+              <span class="study-meta">Bacharelado &bull; 2016 — 2020</span>
+              <h3>Ciências Biológicas</h3>
+              <span class="study-school">UNINOVE &bull; Universidade Nove de Julho</span>
+              <p>Método científico, estatística aplicada e pensamento crítico para resolver problemas com evidências.</p>
+            </article>
           </div>
 
-          <div class="academic-card reveal" style="--d:80ms">
-            <h3 class="card-title">Idiomas</h3>
-            <ul class="languages">
-              <li>
-                <span class="lang-name">Português</span>
-                <span class="lang-level">Nativo / Fluente</span>
-              </li>
-              <li>
-                <span class="lang-name">Inglês</span>
-                <span class="lang-level">Intermediário &bull; Leitura técnica e documentação</span>
-              </li>
-            </ul>
+          <aside class="pillars-panel reveal" style="--d:80ms">
+            <div class="panel-group">
+              <h3 class="panel-heading">Idiomas</h3>
+              <ul class="lang-list">
+                <li>
+                  <span class="lang-name">Português</span>
+                  <span class="lang-level">Nativo / Fluente</span>
+                </li>
+                <li>
+                  <span class="lang-name">Inglês</span>
+                  <span class="lang-level">Intermediário &bull; Leitura técnica e documentação</span>
+                </li>
+              </ul>
+            </div>
 
-            <h3 class="card-title card-title-spaced">Pilares de atuação</h3>
-            <ul class="pillars">
-              <li><i class="fa-solid fa-check" aria-hidden="true"></i><span><strong>Rigor investigativo:</strong> facilidade para encontrar a causa de problemas complexos em infraestrutura e código.</span></li>
-              <li><i class="fa-solid fa-check" aria-hidden="true"></i><span><strong>Resiliência em missão crítica:</strong> experiência com sistemas que operam 24/7 em linhas de produção.</span></li>
-              <li><i class="fa-solid fa-check" aria-hidden="true"></i><span><strong>Aprendizado contínuo:</strong> foco constante em novas tecnologias e padrões de arquitetura.</span></li>
-            </ul>
+            <div class="panel-group">
+              <h3 class="panel-heading">Pilares de atuação</h3>
+              <ul class="pillar-list">
+                <li><i class="fa-solid fa-check" aria-hidden="true"></i><span><strong>Rigor investigativo:</strong> facilidade para encontrar a causa de problemas complexos em infraestrutura e código.</span></li>
+                <li><i class="fa-solid fa-check" aria-hidden="true"></i><span><strong>Resiliência em missão crítica:</strong> experiência com sistemas que operam 24/7 em linhas de produção.</span></li>
+                <li><i class="fa-solid fa-check" aria-hidden="true"></i><span><strong>Aprendizado contínuo:</strong> foco constante em novas tecnologias e padrões de arquitetura.</span></li>
+              </ul>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Surface Banner (Magic Portfolio Newsletter Card Style) -->
+    <section id="contato" class="content-section contact-section">
+      <div class="section-shell">
+        <div class="magic-contact-card reveal">
+          <div class="card-glow-fx" aria-hidden="true"></div>
+          <div class="card-dots-fx" aria-hidden="true"></div>
+
+          <div class="contact-inner">
+            <div class="contact-header">
+              <span class="section-eyebrow">Contato</span>
+              <h2 class="contact-title">Vamos conversar?</h2>
+              <p class="contact-desc">
+                Aberto a oportunidades como Analista de Sistemas e Desenvolvedor Back-End. Fique à vontade para entrar em contato por qualquer um dos canais abaixo.
+              </p>
+            </div>
+
+            <div class="contact-grid">
+              <a href="mailto:igor.carlos96@hotmail.com" class="contact-tile">
+                <span class="contact-icon"><i class="fa-regular fa-envelope" aria-hidden="true"></i></span>
+                <span class="contact-text">
+                  <span class="contact-sub">E-mail</span>
+                  <span class="contact-main">igor.carlos96@hotmail.com</span>
+                </span>
+              </a>
+
+              <button type="button" class="contact-tile" id="footerCopyEmailBtn">
+                <span class="contact-icon"><i class="fa-regular fa-copy" aria-hidden="true"></i></span>
+                <span class="contact-text">
+                  <span class="contact-sub">Área de transferência</span>
+                  <span class="contact-main">Copiar e-mail</span>
+                </span>
+              </button>
+
+              <a href="https://www.linkedin.com/in/igordias96/" target="_blank" rel="noopener noreferrer" class="contact-tile">
+                <span class="contact-icon"><i class="fab fa-linkedin-in" aria-hidden="true"></i></span>
+                <span class="contact-text">
+                  <span class="contact-sub">LinkedIn</span>
+                  <span class="contact-main">/in/igordias96</span>
+                </span>
+              </a>
+
+              <a href="https://github.com/IgorCarlosDias" target="_blank" rel="noopener noreferrer" class="contact-tile">
+                <span class="contact-icon"><i class="fab fa-github" aria-hidden="true"></i></span>
+                <span class="contact-text">
+                  <span class="contact-sub">GitHub</span>
+                  <span class="contact-main">github.com/IgorCarlosDias</span>
+                </span>
+              </a>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Contato -->
-    <footer id="contato" class="footer">
-      <div class="container">
-        <div class="contact-card reveal">
-          <div class="contact-header">
-            <span class="section-tag">Contato</span>
-            <h2 class="contact-title">Vamos conversar?</h2>
-            <p class="contact-desc">
-              Aberto a oportunidades como Analista de Sistemas e Desenvolvedor Back-End. Fique à vontade para entrar em contato por qualquer um dos canais abaixo.
-            </p>
-          </div>
-
-          <div class="contact-grid">
-            <a href="mailto:igor.carlos96@hotmail.com" class="contact-link">
-              <span class="contact-icon"><i class="fa-solid fa-envelope" aria-hidden="true"></i></span>
-              <span class="contact-text">
-                <span class="contact-sub">E-mail</span>
-                <span class="contact-main">igor.carlos96@hotmail.com</span>
-              </span>
-            </a>
-
-            <button type="button" class="contact-link" id="footerCopyEmailBtn">
-              <span class="contact-icon"><i class="fa-solid fa-copy" aria-hidden="true"></i></span>
-              <span class="contact-text">
-                <span class="contact-sub">Área de transferência</span>
-                <span class="contact-main">Copiar e-mail</span>
-              </span>
-            </button>
-
-            <a href="https://www.linkedin.com/in/igordias96/" target="_blank" rel="noopener noreferrer" class="contact-link">
-              <span class="contact-icon"><i class="fab fa-linkedin-in" aria-hidden="true"></i></span>
-              <span class="contact-text">
-                <span class="contact-sub">LinkedIn</span>
-                <span class="contact-main">/in/igordias96</span>
-              </span>
-            </a>
-
-            <a href="https://github.com/IgorCarlosDias" target="_blank" rel="noopener noreferrer" class="contact-link">
-              <span class="contact-icon"><i class="fab fa-github" aria-hidden="true"></i></span>
-              <span class="contact-text">
-                <span class="contact-sub">GitHub</span>
-                <span class="contact-main">github.com/IgorCarlosDias</span>
-              </span>
-            </a>
-          </div>
-        </div>
-
-        <div class="footer-bottom">
-          <p>&copy; <span id="currentYear">2025</span> Igor Carlos Dias &bull; São Paulo, Brasil</p>
-          <button type="button" id="backToTopBtn" class="back-top-btn" aria-label="Voltar ao início da página">
-            <i class="fa-solid fa-arrow-up" aria-hidden="true"></i> Topo
-          </button>
-        </div>
-      </div>
-    </footer>
-
   </main>
+
+  <!-- Minimal Magic Portfolio Footer -->
+  <footer class="magic-footer">
+    <div class="footer-shell">
+      <p class="footer-copy">
+        <span class="text-weak">&copy; <span id="currentYear">2026</span> /</span>
+        <strong>Igor Carlos Dias</strong>
+        <span class="text-weak">/ São Paulo, Brasil</span>
+      </p>
+
+      <div class="footer-actions">
+        <a href="https://github.com/IgorCarlosDias" target="_blank" rel="noopener noreferrer" class="footer-icon-btn" aria-label="GitHub" title="GitHub">
+          <i class="fab fa-github" aria-hidden="true"></i>
+        </a>
+        <a href="https://www.linkedin.com/in/igordias96/" target="_blank" rel="noopener noreferrer" class="footer-icon-btn" aria-label="LinkedIn" title="LinkedIn">
+          <i class="fab fa-linkedin-in" aria-hidden="true"></i>
+        </a>
+        <a href="mailto:igor.carlos96@hotmail.com" class="footer-icon-btn" aria-label="E-mail" title="E-mail">
+          <i class="fa-regular fa-envelope" aria-hidden="true"></i>
+        </a>
+        <button type="button" id="backToTopBtn" class="back-top-btn" aria-label="Voltar ao início da página">
+          <i class="fa-solid fa-arrow-up" aria-hidden="true"></i> Topo
+        </button>
+      </div>
+    </div>
+  </footer>
 
   <!-- Toast Notification for Copy -->
   <div id="toastNotification" class="toast-notification" role="status" aria-live="polite">

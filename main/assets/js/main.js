@@ -1,8 +1,12 @@
 /**
  * Portfólio Profissional - Igor Carlos Dias
- * JavaScript Vanilla Puro (ES6+) - Zero Dependências
- * Funcionalidades: navbar com scroll spy, menu mobile, scroll reveal suave,
- * carrossel animado de projetos, cópia de e-mail para a área de transferência e voltar ao topo.
+ * JavaScript Vanilla ES6+ (Zero Dependências)
+ * Inspirado no Magic Portfolio (Once UI):
+ * - Alternância de tema Dark/Light persistente
+ * - Relógio em tempo real no fuso America/Sao_Paulo
+ * - Scroll Spy sincronizado entre header pill e Table of Contents
+ * - Scroll Reveal suave e cópia de e-mail com toast
+ * - Carrossel animado de projetos (loop infinito, autoplay, swipe e dots)
  */
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -11,39 +15,99 @@ document.addEventListener('DOMContentLoaded', () => {
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // ==========================================================================
-  // 1. ANO ATUAL DINÂMICO
+  // 1. ANO ATUAL DINÂMICO & RELÓGIO EM SÃO PAULO
   // ==========================================================================
   const yearEl = document.getElementById('currentYear');
   if (yearEl) {
     yearEl.textContent = new Date().getFullYear();
   }
 
-  // ==========================================================================
-  // 2. NAVBAR SCROLL & SCROLL SPY
-  // ==========================================================================
-  const navbar = document.getElementById('navbar');
-  const navLinks = document.querySelectorAll('.nav-link');
-  const sections = document.querySelectorAll('header.hero, section[id]');
-
-  const handleNavbarScroll = () => {
-    if (!navbar) return;
-    navbar.classList.toggle('scrolled', window.scrollY > 24);
-  };
-
-  const updateActiveNavLink = () => {
-    let currentId = 'home';
-    const scrollPosition = window.scrollY + 140;
-
-    sections.forEach((section) => {
-      const top = section.offsetTop;
-      const height = section.offsetHeight;
-      if (scrollPosition >= top && scrollPosition < top + height) {
-        currentId = section.getAttribute('id') || 'home';
-      }
+  const clockEl = document.getElementById('liveClock');
+  if (clockEl) {
+    const timeFormatter = new Intl.DateTimeFormat('pt-BR', {
+      timeZone: 'America/Sao_Paulo',
+      hour: '2-digit',
+      minute: '2-digit',
+      second: '2-digit',
+      hour12: false
     });
 
+    const updateClock = () => {
+      const now = new Date();
+      clockEl.textContent = timeFormatter.format(now);
+      clockEl.setAttribute('datetime', now.toISOString());
+    };
+
+    updateClock();
+    setInterval(updateClock, 1000);
+  }
+
+  // ==========================================================================
+  // 2. THEME SWITCHER (DARK / LIGHT)
+  // ==========================================================================
+  const themeToggleBtn = document.getElementById('themeToggleBtn');
+  const themeToggleIcon = document.getElementById('themeToggleIcon');
+  const themeColorMeta = document.getElementById('themeColorMeta');
+
+  const applyTheme = (theme) => {
+    const resolved = theme === 'light' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', resolved);
+
+    if (themeColorMeta) {
+      themeColorMeta.setAttribute('content', resolved === 'light' ? '#fafafa' : '#08090a');
+    }
+    if (themeToggleIcon) {
+      themeToggleIcon.className = resolved === 'dark' ? 'fa-solid fa-sun' : 'fa-solid fa-moon';
+    }
+    if (themeToggleBtn) {
+      const nextLabel = resolved === 'dark' ? 'Alternar para modo claro' : 'Alternar para modo escuro';
+      themeToggleBtn.setAttribute('aria-label', nextLabel);
+      themeToggleBtn.setAttribute('title', nextLabel);
+    }
+  };
+
+  applyTheme(document.documentElement.getAttribute('data-theme') || 'dark');
+
+  if (themeToggleBtn) {
+    themeToggleBtn.addEventListener('click', () => {
+      const current = document.documentElement.getAttribute('data-theme') || 'dark';
+      const next = current === 'dark' ? 'light' : 'dark';
+      applyTheme(next);
+      try {
+        localStorage.setItem('portfolio-theme', next);
+      } catch (e) {
+        // Ignora caso o storage esteja bloqueado
+      }
+    });
+  }
+
+  // ==========================================================================
+  // 3. SCROLL SPY (HEADER PILL + TABLE OF CONTENTS)
+  // ==========================================================================
+  const navLinks = document.querySelectorAll('.pill-nav-link[data-section], .toc-link[data-section]');
+  const trackedIds = ['home', 'sobre', 'exp', 'projetos', 'competencias', 'formacao', 'contato'];
+  const trackedEls = trackedIds
+    .map((id) => document.getElementById(id))
+    .filter(Boolean);
+
+  const updateActiveSection = () => {
+    const probeY = window.scrollY + 180;
+    let currentId = 'home';
+
+    for (const el of trackedEls) {
+      const top = el.getBoundingClientRect().top + window.scrollY;
+      if (probeY >= top) {
+        currentId = el.id;
+      }
+    }
+
+    const nearBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 48;
+    if (nearBottom) {
+      currentId = 'contato';
+    }
+
     navLinks.forEach((link) => {
-      link.classList.toggle('active', link.getAttribute('href') === `#${currentId}`);
+      link.classList.toggle('active', link.getAttribute('data-section') === currentId);
     });
   };
 
@@ -52,67 +116,12 @@ document.addEventListener('DOMContentLoaded', () => {
     if (scrollTicking) return;
     scrollTicking = true;
     window.requestAnimationFrame(() => {
-      handleNavbarScroll();
-      updateActiveNavLink();
+      updateActiveSection();
       scrollTicking = false;
     });
   }, { passive: true });
 
-  handleNavbarScroll();
-  updateActiveNavLink();
-
-  // ==========================================================================
-  // 3. MENU MOBILE DRAWER
-  // ==========================================================================
-  const hamburgerBtn = document.getElementById('hamburgerBtn');
-  const mobileDrawer = document.getElementById('mobileDrawer');
-  const drawerOverlay = document.getElementById('drawerOverlay');
-  const drawerClose = document.getElementById('drawerClose');
-  const drawerLinks = document.querySelectorAll('.drawer-link');
-
-  const openDrawer = () => {
-    if (!mobileDrawer || !drawerOverlay || !hamburgerBtn) return;
-    mobileDrawer.classList.add('open');
-    drawerOverlay.classList.add('visible');
-    hamburgerBtn.classList.add('is-active');
-    hamburgerBtn.setAttribute('aria-expanded', 'true');
-    mobileDrawer.setAttribute('aria-hidden', 'false');
-    document.body.style.overflow = 'hidden';
-  };
-
-  const closeDrawer = () => {
-    if (!mobileDrawer || !drawerOverlay || !hamburgerBtn) return;
-    mobileDrawer.classList.remove('open');
-    drawerOverlay.classList.remove('visible');
-    hamburgerBtn.classList.remove('is-active');
-    hamburgerBtn.setAttribute('aria-expanded', 'false');
-    mobileDrawer.setAttribute('aria-hidden', 'true');
-    document.body.style.overflow = '';
-  };
-
-  if (hamburgerBtn) {
-    hamburgerBtn.addEventListener('click', () => {
-      const isOpen = mobileDrawer && mobileDrawer.classList.contains('open');
-      if (isOpen) {
-        closeDrawer();
-      } else {
-        openDrawer();
-      }
-    });
-  }
-
-  if (drawerClose) drawerClose.addEventListener('click', closeDrawer);
-  if (drawerOverlay) drawerOverlay.addEventListener('click', closeDrawer);
-
-  drawerLinks.forEach((link) => {
-    link.addEventListener('click', closeDrawer);
-  });
-
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && mobileDrawer && mobileDrawer.classList.contains('open')) {
-      closeDrawer();
-    }
-  });
+  updateActiveSection();
 
   // ==========================================================================
   // 4. SCROLL REVEAL SUAVE
@@ -127,7 +136,7 @@ document.addEventListener('DOMContentLoaded', () => {
           observer.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+    }, { threshold: 0.08, rootMargin: '0px 0px -4% 0px' });
 
     revealEls.forEach((el) => revealObserver.observe(el));
   } else {
@@ -138,7 +147,11 @@ document.addEventListener('DOMContentLoaded', () => {
   // 5. CÓPIA RÁPIDA DE E-MAIL COM FEEDBACK VISUAL (TOAST)
   // ==========================================================================
   const emailToCopy = 'igor.carlos96@hotmail.com';
-  const footerCopyBtn = document.getElementById('footerCopyEmailBtn');
+  const copyBtns = [
+    document.getElementById('heroCopyEmailBtn'),
+    document.getElementById('footerCopyEmailBtn')
+  ].filter(Boolean);
+
   const toast = document.getElementById('toastNotification');
   const toastMessage = document.getElementById('toastMessage');
   let toastTimer = null;
@@ -175,10 +188,10 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   };
 
-  if (footerCopyBtn) footerCopyBtn.addEventListener('click', copyEmailToClipboard);
+  copyBtns.forEach((btn) => btn.addEventListener('click', copyEmailToClipboard));
 
   // ==========================================================================
-  // 6. BOTÃO VOLTAR AO TOPO
+  // 6. BOTÃO VOLTAR AO TOPO & SMOOTH SCROLL
   // ==========================================================================
   const backToTopBtn = document.getElementById('backToTopBtn');
   if (backToTopBtn) {
@@ -190,9 +203,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // ==========================================================================
-  // 7. SMOOTH SCROLL PARA TODOS OS LINKS COM ÂNCORA
-  // ==========================================================================
   document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
     anchor.addEventListener('click', function (e) {
       const targetId = this.getAttribute('href');
@@ -201,9 +211,9 @@ document.addEventListener('DOMContentLoaded', () => {
       const targetEl = document.querySelector(targetId);
       if (targetEl) {
         e.preventDefault();
-        const headerOffset = 72;
+        const headerOffset = targetId === '#home' ? 120 : 80;
         const elementPosition = targetEl.getBoundingClientRect().top;
-        const offsetPosition = elementPosition + window.scrollY - headerOffset;
+        const offsetPosition = Math.max(0, elementPosition + window.scrollY - headerOffset);
 
         window.scrollTo({
           top: offsetPosition,
@@ -214,7 +224,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // ==========================================================================
-  // 8. CARROSSEL ANIMADO DE PROJETOS (LOOP INFINITO, AUTOPLAY, SWIPE & DOTS)
+  // 7. CARROSSEL ANIMADO DE PROJETOS (LOOP INFINITO, AUTOPLAY, SWIPE & DOTS)
   // ==========================================================================
   const initProjectsCarousel = () => {
     const carousel = document.getElementById('projectsCarousel');
@@ -235,7 +245,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const AUTOPLAY_MS = 4200;
     const CLONES = Math.min(2, total);
 
-    // Clona slides das extremidades para loop infinito sem salto visual
     const headClones = origSlides.slice(-CLONES).map((el) => {
       const clone = el.cloneNode(true);
       clone.classList.add('is-clone');
@@ -259,14 +268,12 @@ document.addEventListener('DOMContentLoaded', () => {
     let isAnimating = false;
     let snapTimer = null;
 
-    // Controle de rotação automática
     let userPaused = prefersReducedMotion;
     let hoverPaused = false;
     let remainingMs = AUTOPLAY_MS;
     let lastTickStart = 0;
     let autoplayTimer = null;
 
-    // Indicadores (dots)
     const dots = [];
     if (dotsWrap) {
       dotsWrap.innerHTML = '';
@@ -474,7 +481,6 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     }
 
-    // Arraste por mouse / toque (swipe)
     let pointerDown = false;
     let startX = 0;
     let startY = 0;
@@ -570,5 +576,4 @@ document.addEventListener('DOMContentLoaded', () => {
   };
 
   initProjectsCarousel();
-
 });
