@@ -829,15 +829,97 @@ h1, h2, h3, h4 {
 }
 
 /* ==========================================================================
-   PROJECTS
+   PROJECTS CAROUSEL
    ========================================================================== */
-.projects-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.75rem;
+.section-head-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-bottom: 2.5rem;
+}
+.section-head-bar .section-header {
+  margin-bottom: 0;
+}
+
+.carousel-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.carousel-counter {
+  margin-right: 0.4rem;
+  font-size: 0.84rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-3);
+}
+
+.carousel-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  color: var(--text-2);
+  font-size: 0.85rem;
+  transition: background var(--t-fast), border-color var(--t-fast), color var(--t-fast), transform var(--t-fast), box-shadow var(--t-fast);
+}
+.carousel-btn:hover {
+  background: var(--surface-hover);
+  border-color: var(--accent-line);
+  color: var(--accent);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px -12px rgba(56, 189, 248, 0.45);
+}
+.carousel-btn:active {
+  transform: translateY(0);
+}
+.carousel-btn.is-paused {
+  border-color: var(--accent-line);
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.projects-carousel {
+  --carousel-gap: 1.75rem;
+  --cards-per-view: 2;
+  --autoplay-ms: 4200ms;
+  position: relative;
+}
+
+.carousel-viewport {
+  overflow: hidden;
+  padding: 6px 2px 14px;
+  margin: -6px -2px -14px;
+  cursor: grab;
+  touch-action: pan-y pinch-zoom;
+}
+.carousel-viewport.is-dragging {
+  cursor: grabbing;
+  user-select: none;
+}
+
+.carousel-track {
+  display: flex;
+  align-items: stretch;
+  gap: var(--carousel-gap);
+  will-change: transform;
+  transition: transform 0.68s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.carousel-track.no-transition {
+  transition: none !important;
 }
 
 .project-card {
+  flex: 0 0 calc((100% - (var(--cards-per-view) - 1) * var(--carousel-gap)) / var(--cards-per-view));
+  min-width: 0;
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -850,6 +932,55 @@ h1, h2, h3, h4 {
   border-color: var(--line-strong);
   transform: translateY(-4px);
   box-shadow: var(--shadow);
+}
+
+.carousel-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 2rem;
+}
+
+.carousel-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.carousel-dot {
+  position: relative;
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  overflow: hidden;
+  transition: width 0.4s var(--ease), background var(--t-fast);
+}
+.carousel-dot:hover {
+  background: rgba(255, 255, 255, 0.32);
+}
+.carousel-dot.active {
+  width: 34px;
+  background: rgba(56, 189, 248, 0.22);
+}
+.carousel-dot.active::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--accent);
+  transform-origin: left center;
+  animation: carouselProgress var(--autoplay-ms) linear forwards;
+}
+.projects-carousel.is-paused .carousel-dot.active::after {
+  animation-play-state: paused;
+}
+
+@keyframes carouselProgress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
 }
 
 .project-thumb {
@@ -1162,7 +1293,10 @@ h1, h2, h3, h4 {
   .hamburger-btn { display: flex; }
 
   .section { padding: 4.5rem 0; }
-  .projects-grid { grid-template-columns: 1fr; }
+  .projects-carousel {
+    --cards-per-view: 1;
+    --carousel-gap: 1.25rem;
+  }
   .skills-grid { grid-template-columns: 1fr; }
   .contact-card { padding: 2rem 1.5rem; }
   .contact-grid { grid-template-columns: 1fr; }

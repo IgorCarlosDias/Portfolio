@@ -422,215 +422,241 @@
     <!-- Projetos Section -->
     <section id="projetos" class="section">
       <div class="container">
-        <div class="section-header reveal">
-          <span class="section-tag">Projetos</span>
-          <h2 class="section-heading">Projetos em destaque</h2>
-          <p class="section-sub">Aplicações reais que criei para resolver problemas concretos. Onde há demonstração online, você pode testar na hora.</p>
+        <div class="section-head-bar reveal">
+          <div class="section-header">
+            <span class="section-tag">Projetos</span>
+            <h2 class="section-heading">Projetos em destaque</h2>
+            <p class="section-sub">Aplicações reais que criei para resolver problemas concretos. Onde há demonstração online, você pode testar na hora.</p>
+          </div>
+
+          <div class="carousel-controls" aria-label="Controles do carrossel de projetos">
+            <span class="carousel-counter" id="carouselCounter" aria-live="polite">01 / 07</span>
+            <button type="button" class="carousel-btn" id="carouselToggle" aria-label="Pausar rotação automática" title="Pausar/retomar animação">
+              <i class="fa-solid fa-pause" aria-hidden="true"></i>
+            </button>
+            <button type="button" class="carousel-btn" id="carouselPrev" aria-label="Projeto anterior">
+              <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+            </button>
+            <button type="button" class="carousel-btn" id="carouselNext" aria-label="Próximo projeto">
+              <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+            </button>
+          </div>
         </div>
 
-        <div class="projects-grid" id="projectsGrid">
+        <div class="projects-carousel reveal" id="projectsCarousel" aria-roledescription="carousel" aria-label="Projetos em destaque">
+          <div class="carousel-viewport" id="carouselViewport">
+            <div class="carousel-track" id="projectsGrid">
 
-          <!-- Controla Conta -->
-          <article class="project-card reveal">
-            <div class="project-thumb">
-              <picture>
-                <source srcset="images/controlaconta.webp" type="image/webp" />
-                <img src="images/controlaconta.jpg" alt="Controla Conta — Controle Financeiro Pessoal Inteligente com regra 60/30/10" class="project-img" width="600" height="340" loading="lazy" decoding="async" />
-              </picture>
-            </div>
-            <div class="project-content">
-              <span class="project-kind">Finanças pessoais</span>
-              <h3 class="project-title">Controla Conta</h3>
-              <p class="project-desc">
-                Organiza as finanças pessoais na regra <strong>60/30/10</strong> (essenciais, pessoais e reserva). Lê automaticamente a fatura do Nubank e classifica cada gasto com <strong>inteligência artificial</strong>.
-              </p>
-              <div class="tags">
-                <span class="tag">Python</span>
-                <span class="tag">SQLite</span>
-                <span class="tag">Gemini AI</span>
-              </div>
-              <div class="project-links">
-                <a href="https://controlaconta.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary">
-                  Acessar projeto <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
-                </a>
-                <a href="#contato" class="link-arrow">Falar sobre o projeto <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
-              </div>
-            </div>
-          </article>
+              <!-- Controla Conta -->
+              <article class="project-card">
+                <div class="project-thumb">
+                  <picture>
+                    <source srcset="images/controlaconta.webp" type="image/webp" />
+                    <img src="images/controlaconta.jpg" alt="Controla Conta — Controle Financeiro Pessoal Inteligente com regra 60/30/10" class="project-img" width="600" height="340" decoding="async" />
+                  </picture>
+                </div>
+                <div class="project-content">
+                  <span class="project-kind">Finanças pessoais</span>
+                  <h3 class="project-title">Controla Conta</h3>
+                  <p class="project-desc">
+                    Organiza as finanças pessoais na regra <strong>60/30/10</strong> (essenciais, pessoais e reserva). Lê automaticamente a fatura do Nubank e classifica cada gasto com <strong>inteligência artificial</strong>.
+                  </p>
+                  <div class="tags">
+                    <span class="tag">Python</span>
+                    <span class="tag">SQLite</span>
+                    <span class="tag">Gemini AI</span>
+                  </div>
+                  <div class="project-links">
+                    <a href="https://controlaconta.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary">
+                      Acessar projeto <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                    </a>
+                    <a href="#contato" class="link-arrow">Falar sobre o projeto <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                  </div>
+                </div>
+              </article>
 
-          <!-- BioAtlas -->
-          <article class="project-card reveal" style="--d:80ms">
-            <div class="project-thumb">
-              <picture>
-                <source srcset="images/densidade_demografica.webp" type="image/webp" />
-                <img src="images/densidade_demografica.png" alt="BioAtlas - Descubra onde a vida acontece com dados de ciência cidadã do iNaturalist" class="project-img" width="600" height="340" loading="lazy" decoding="async" />
-              </picture>
-            </div>
-            <div class="project-content">
-              <span class="project-kind">Ciência cidadã &bull; Mapas</span>
-              <h3 class="project-title">BioAtlas</h3>
-              <p class="project-desc">
-                Mapa interativo de biodiversidade: pesquise qualquer animal ou planta e veja <strong>onde ela já foi observada no mundo</strong>, com fotos e dados abertos do iNaturalist.
-              </p>
-              <div class="tags">
-                <span class="tag">Python / FastAPI</span>
-                <span class="tag">Leaflet</span>
-                <span class="tag">iNaturalist API</span>
-              </div>
-              <div class="project-links">
-                <a href="https://densidade-demografica.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary">
-                  Testar demo <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
-                </a>
-                <a href="https://github.com/IgorCarlosDias/densidade-demografica" target="_blank" rel="noopener noreferrer" class="link-arrow">
-                  <i class="fab fa-github" aria-hidden="true"></i> Código
-                </a>
-              </div>
-            </div>
-          </article>
+              <!-- BioAtlas -->
+              <article class="project-card">
+                <div class="project-thumb">
+                  <picture>
+                    <source srcset="images/densidade_demografica.webp" type="image/webp" />
+                    <img src="images/densidade_demografica.png" alt="BioAtlas - Descubra onde a vida acontece com dados de ciência cidadã do iNaturalist" class="project-img" width="600" height="340" decoding="async" />
+                  </picture>
+                </div>
+                <div class="project-content">
+                  <span class="project-kind">Ciência cidadã &bull; Mapas</span>
+                  <h3 class="project-title">BioAtlas</h3>
+                  <p class="project-desc">
+                    Mapa interativo de biodiversidade: pesquise qualquer animal ou planta e veja <strong>onde ela já foi observada no mundo</strong>, com fotos e dados abertos do iNaturalist.
+                  </p>
+                  <div class="tags">
+                    <span class="tag">Python / FastAPI</span>
+                    <span class="tag">Leaflet</span>
+                    <span class="tag">iNaturalist API</span>
+                  </div>
+                  <div class="project-links">
+                    <a href="https://densidade-demografica.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary">
+                      Testar demo <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                    </a>
+                    <a href="https://github.com/IgorCarlosDias/densidade-demografica" target="_blank" rel="noopener noreferrer" class="link-arrow">
+                      <i class="fab fa-github" aria-hidden="true"></i> Código
+                    </a>
+                  </div>
+                </div>
+              </article>
 
-          <!-- Rastreador ISS -->
-          <article class="project-card reveal">
-            <div class="project-thumb">
-              <picture>
-                <source srcset="images/rastreador_iss.webp" type="image/webp" />
-                <img src="images/rastreador_iss.png" alt="Painel em tempo real de rastreamento orbital da ISS" class="project-img" width="600" height="340" loading="lazy" decoding="async" />
-              </picture>
-            </div>
-            <div class="project-content">
-              <span class="project-kind">Tempo real &bull; Espaço</span>
-              <h3 class="project-title">Rastreador da Estação Espacial</h3>
-              <p class="project-desc">
-                Painel que mostra <strong>em tempo real onde a Estação Espacial Internacional (ISS) está</strong>, com altitude, velocidade e rota estimada em um mapa.
-              </p>
-              <div class="tags">
-                <span class="tag">React</span>
-                <span class="tag">Leaflet</span>
-                <span class="tag">API pública</span>
-              </div>
-              <div class="project-links">
-                <a href="https://rastreador-satelites.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary">
-                  Testar demo <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
-                </a>
-                <a href="https://github.com/IgorCarlosDias/rastreador-satelites" target="_blank" rel="noopener noreferrer" class="link-arrow">
-                  <i class="fab fa-github" aria-hidden="true"></i> Código
-                </a>
-              </div>
-            </div>
-          </article>
+              <!-- Rastreador ISS -->
+              <article class="project-card">
+                <div class="project-thumb">
+                  <picture>
+                    <source srcset="images/rastreador_iss.webp" type="image/webp" />
+                    <img src="images/rastreador_iss.png" alt="Painel em tempo real de rastreamento orbital da ISS" class="project-img" width="600" height="340" decoding="async" />
+                  </picture>
+                </div>
+                <div class="project-content">
+                  <span class="project-kind">Tempo real &bull; Espaço</span>
+                  <h3 class="project-title">Rastreador da Estação Espacial</h3>
+                  <p class="project-desc">
+                    Painel que mostra <strong>em tempo real onde a Estação Espacial Internacional (ISS) está</strong>, com altitude, velocidade e rota estimada em um mapa.
+                  </p>
+                  <div class="tags">
+                    <span class="tag">React</span>
+                    <span class="tag">Leaflet</span>
+                    <span class="tag">API pública</span>
+                  </div>
+                  <div class="project-links">
+                    <a href="https://rastreador-satelites.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary">
+                      Testar demo <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                    </a>
+                    <a href="https://github.com/IgorCarlosDias/rastreador-satelites" target="_blank" rel="noopener noreferrer" class="link-arrow">
+                      <i class="fab fa-github" aria-hidden="true"></i> Código
+                    </a>
+                  </div>
+                </div>
+              </article>
 
-          <!-- Game Launcher -->
-          <article class="project-card reveal" style="--d:80ms">
-            <div class="project-thumb">
-              <picture>
-                <source srcset="images/gamelauncher.webp" type="image/webp" />
-                <img src="images/gamelauncher.png" alt="Interface moderna do Game Launcher com capas SteamGridDB" class="project-img" width="600" height="340" loading="lazy" decoding="async" />
-              </picture>
-            </div>
-            <div class="project-content">
-              <span class="project-kind">Aplicação completa</span>
-              <h3 class="project-title">Game Launcher</h3>
-              <p class="project-desc">
-                Reúne a <strong>biblioteca de jogos do computador em um só lugar</strong>: mostra o que está em execução, organiza atalhos e busca capas em alta resolução automaticamente.
-              </p>
-              <div class="tags">
-                <span class="tag">React + Vite</span>
-                <span class="tag">Node.js</span>
-                <span class="tag">Express</span>
-                <span class="tag">SteamGridDB</span>
-              </div>
-              <div class="project-links">
-                <a href="https://game-launcher-demo.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary">
-                  Testar demo <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
-                </a>
-                <a href="https://github.com/IgorCarlosDias/GameLauncher" target="_blank" rel="noopener noreferrer" class="link-arrow">
-                  <i class="fab fa-github" aria-hidden="true"></i> Código
-                </a>
-              </div>
-            </div>
-          </article>
+              <!-- Game Launcher -->
+              <article class="project-card">
+                <div class="project-thumb">
+                  <picture>
+                    <source srcset="images/gamelauncher.webp" type="image/webp" />
+                    <img src="images/gamelauncher.png" alt="Interface moderna do Game Launcher com capas SteamGridDB" class="project-img" width="600" height="340" decoding="async" />
+                  </picture>
+                </div>
+                <div class="project-content">
+                  <span class="project-kind">Aplicação completa</span>
+                  <h3 class="project-title">Game Launcher</h3>
+                  <p class="project-desc">
+                    Reúne a <strong>biblioteca de jogos do computador em um só lugar</strong>: mostra o que está em execução, organiza atalhos e busca capas em alta resolução automaticamente.
+                  </p>
+                  <div class="tags">
+                    <span class="tag">React + Vite</span>
+                    <span class="tag">Node.js</span>
+                    <span class="tag">Express</span>
+                    <span class="tag">SteamGridDB</span>
+                  </div>
+                  <div class="project-links">
+                    <a href="https://game-launcher-demo.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary">
+                      Testar demo <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                    </a>
+                    <a href="https://github.com/IgorCarlosDias/GameLauncher" target="_blank" rel="noopener noreferrer" class="link-arrow">
+                      <i class="fab fa-github" aria-hidden="true"></i> Código
+                    </a>
+                  </div>
+                </div>
+              </article>
 
-          <!-- Battle Fatigue (DBZ: Sparking! ZERO) -->
-          <article class="project-card reveal">
-            <div class="project-thumb">
-              <picture>
-                <source srcset="images/battle_fatigue.webp" type="image/webp" />
-                <img src="images/battle_fatigue.jpg" alt="Mod Battle Fatigue em Dragon Ball: Sparking! ZERO mostrando personagem em postura de cansaço com pouca vida" class="project-img" width="600" height="340" loading="lazy" decoding="async" />
-              </picture>
-            </div>
-            <div class="project-content">
-              <span class="project-kind">Mod de Jogo &bull; Unreal Engine</span>
-              <h3 class="project-title">Battle Fatigue — DBZ: Sparking! ZERO</h3>
-              <p class="project-desc">
-                Mod para <strong>Dragon Ball: Sparking! ZERO</strong> que altera dinamicamente a postura dos personagens para uma animação de <strong>cansaço/ofegante</strong> ao atingir a última barra de vida (vermelha), 100% visual e compatível com todo o elenco.
-              </p>
-              <div class="tags">
-                <span class="tag">Lua</span>
-                <span class="tag">UE4SS</span>
-                <span class="tag">Unreal Engine</span>
-                <span class="tag">Python</span>
-              </div>
-              <div class="project-links">
-                <a href="https://github.com/IgorCarlosDias/Battle-Fatigue-Low-HP-Stance-" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary">
-                  <i class="fab fa-github" aria-hidden="true"></i> Ver repositório
-                </a>
-              </div>
-            </div>
-          </article>
+              <!-- Battle Fatigue (DBZ: Sparking! ZERO) -->
+              <article class="project-card">
+                <div class="project-thumb">
+                  <picture>
+                    <source srcset="images/battle_fatigue.webp" type="image/webp" />
+                    <img src="images/battle_fatigue.jpg" alt="Mod Battle Fatigue em Dragon Ball: Sparking! ZERO mostrando personagem em postura de cansaço com pouca vida" class="project-img" width="600" height="340" decoding="async" />
+                  </picture>
+                </div>
+                <div class="project-content">
+                  <span class="project-kind">Mod de Jogo &bull; Unreal Engine</span>
+                  <h3 class="project-title">Battle Fatigue — DBZ: Sparking! ZERO</h3>
+                  <p class="project-desc">
+                    Mod para <strong>Dragon Ball: Sparking! ZERO</strong> que altera dinamicamente a postura dos personagens para uma animação de <strong>cansaço/ofegante</strong> ao atingir a última barra de vida (vermelha), 100% visual e compatível com todo o elenco.
+                  </p>
+                  <div class="tags">
+                    <span class="tag">Lua</span>
+                    <span class="tag">UE4SS</span>
+                    <span class="tag">Unreal Engine</span>
+                    <span class="tag">Python</span>
+                  </div>
+                  <div class="project-links">
+                    <a href="https://gamebanana.com/mods/745896" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary">
+                      GameBanana <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                    </a>
+                    <a href="https://github.com/IgorCarlosDias/Battle-Fatigue-Low-HP-Stance-" target="_blank" rel="noopener noreferrer" class="link-arrow">
+                      <i class="fab fa-github" aria-hidden="true"></i> Código
+                    </a>
+                  </div>
+                </div>
+              </article>
 
-          <!-- eBirdNotification -->
-          <article class="project-card reveal" style="--d:80ms">
-            <div class="project-thumb">
-              <picture>
-                <source srcset="images/notifi_ebird.webp" type="image/webp" />
-                <img src="images/notifi_ebird.png" alt="Interface e arquitetura da aplicação eBirdNotification" class="project-img" width="600" height="340" loading="lazy" decoding="async" />
-              </picture>
-            </div>
-            <div class="project-content">
-              <span class="project-kind">Automação &bull; Natureza</span>
-              <h3 class="project-title">eBirdNotification</h3>
-              <p class="project-desc">
-                Envia <strong>alertas no Telegram</strong> quando uma ave é avistada na região escolhida, usando os dados públicos do eBird (Cornell Lab of Ornithology).
-              </p>
-              <div class="tags">
-                <span class="tag">Python</span>
-                <span class="tag">Telegram API</span>
-                <span class="tag">eBird API</span>
-              </div>
-              <div class="project-links">
-                <a href="https://github.com/IgorCarlosDias/eBirdNotification" target="_blank" rel="noopener noreferrer" class="link-arrow">
-                  <i class="fab fa-github" aria-hidden="true"></i> Ver repositório
-                </a>
-              </div>
-            </div>
-          </article>
+              <!-- eBirdNotification -->
+              <article class="project-card">
+                <div class="project-thumb">
+                  <picture>
+                    <source srcset="images/notifi_ebird.webp" type="image/webp" />
+                    <img src="images/notifi_ebird.png" alt="Interface e arquitetura da aplicação eBirdNotification" class="project-img" width="600" height="340" decoding="async" />
+                  </picture>
+                </div>
+                <div class="project-content">
+                  <span class="project-kind">Automação &bull; Natureza</span>
+                  <h3 class="project-title">eBirdNotification</h3>
+                  <p class="project-desc">
+                    Envia <strong>alertas no Telegram</strong> quando uma ave é avistada na região escolhida, usando os dados públicos do eBird (Cornell Lab of Ornithology).
+                  </p>
+                  <div class="tags">
+                    <span class="tag">Python</span>
+                    <span class="tag">Telegram API</span>
+                    <span class="tag">eBird API</span>
+                  </div>
+                  <div class="project-links">
+                    <a href="https://github.com/IgorCarlosDias/eBirdNotification" target="_blank" rel="noopener noreferrer" class="link-arrow">
+                      <i class="fab fa-github" aria-hidden="true"></i> Ver repositório
+                    </a>
+                  </div>
+                </div>
+              </article>
 
-          <!-- Corpo e Vida -->
-          <article class="project-card reveal">
-            <div class="project-thumb">
-              <picture>
-                <source srcset="images/corpoevida.webp" type="image/webp" />
-                <img src="images/corpoevida.png" alt="Site institucional Corpo e Vida" class="project-img" width="600" height="340" loading="lazy" decoding="async" />
-              </picture>
-            </div>
-            <div class="project-content">
-              <span class="project-kind">Site institucional</span>
-              <h3 class="project-title">Corpo e Vida</h3>
-              <p class="project-desc">
-                Site para uma academia, com <strong>design responsivo</strong> e carregamento rápido, pensado para funcionar bem tanto no celular quanto no computador.
-              </p>
-              <div class="tags">
-                <span class="tag">HTML5</span>
-                <span class="tag">Sass</span>
-                <span class="tag">JavaScript</span>
-              </div>
-              <div class="project-links">
-                <a href="https://corpoevida.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary">
-                  Testar demo <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
-                </a>
-              </div>
-            </div>
-          </article>
+              <!-- Corpo e Vida -->
+              <article class="project-card">
+                <div class="project-thumb">
+                  <picture>
+                    <source srcset="images/corpoevida.webp" type="image/webp" />
+                    <img src="images/corpoevida.png" alt="Site institucional Corpo e Vida" class="project-img" width="600" height="340" decoding="async" />
+                  </picture>
+                </div>
+                <div class="project-content">
+                  <span class="project-kind">Site institucional</span>
+                  <h3 class="project-title">Corpo e Vida</h3>
+                  <p class="project-desc">
+                    Site para uma academia, com <strong>design responsivo</strong> e carregamento rápido, pensado para funcionar bem tanto no celular quanto no computador.
+                  </p>
+                  <div class="tags">
+                    <span class="tag">HTML5</span>
+                    <span class="tag">Sass</span>
+                    <span class="tag">JavaScript</span>
+                  </div>
+                  <div class="project-links">
+                    <a href="https://corpoevida.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary">
+                      Testar demo <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                    </a>
+                  </div>
+                </div>
+              </article>
 
+            </div>
+          </div>
+
+          <div class="carousel-footer">
+            <div class="carousel-dots" id="carouselDots" role="tablist" aria-label="Selecionar projeto"></div>
+          </div>
         </div>
       </div>
     </section>
