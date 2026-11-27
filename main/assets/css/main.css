@@ -1635,8 +1635,15 @@ h1, h2, h3, h4 {
     padding: 0 12px;
   }
 
+  .header-pill-wrap {
+    max-width: 100%;
+    min-width: 0;
+  }
+
   .header-pill {
     max-width: 100%;
+    gap: 2px;
+    padding: 3px;
     overflow-x: auto;
     scrollbar-width: none;
   }
@@ -1645,18 +1652,29 @@ h1, h2, h3, h4 {
   .pill-label {
     display: none;
   }
-  .pill-nav-link {
-    width: 34px;
-    height: 34px;
+  .pill-nav-link,
+  .pill-icon-only {
+    width: 30px;
+    height: 32px;
     padding: 0;
+    flex-shrink: 0;
+  }
+  .pill-nav-link i {
+    font-size: 0.76rem;
   }
   .nav-glider {
-    height: 34px;
+    top: 3px;
+    height: 32px;
+  }
+  .pill-divider {
+    height: 16px;
+    margin: 0 1px;
   }
   .lang-slide {
-    width: 58px;
-    height: 28px;
-    font-size: 0.66rem;
+    width: 50px;
+    height: 26px;
+    margin: 0 1px;
+    font-size: 0.64rem;
   }
 
   .hero-section {
@@ -1688,6 +1706,28 @@ h1, h2, h3, h4 {
   .pillars-panel,
   .skill-group {
     padding: 1.35rem;
+  }
+}
+
+@media (max-width: 360px) {
+  .magic-header {
+    padding: 0 8px;
+  }
+  .header-pill {
+    gap: 1px;
+  }
+  .pill-nav-link,
+  .pill-icon-only {
+    width: 28px;
+    height: 30px;
+  }
+  .nav-glider {
+    height: 30px;
+  }
+  .lang-slide {
+    width: 46px;
+    height: 26px;
+    font-size: 0.62rem;
   }
 }
 
