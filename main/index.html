@@ -12,7 +12,7 @@
   <meta name="keywords" content="Igor Carlos Dias, Igor Dias, Analista de Sistemas, Desenvolvedor Backend, Python, FastAPI, SQL Server, Docker, Tailscale, MES, Node-RED, React, Automação Industrial, São Paulo" />
   <meta name="author" content="Igor Carlos Dias" />
   <meta name="robots" content="index, follow" />
-  <meta name="theme-color" content="#08090a" id="themeColorMeta" />
+  <meta name="theme-color" content="#000000" id="themeColorMeta" />
   <meta name="tiktok-developers-site-verification" content="jdsrlJ8TZYYwGjw02jldBpTdEX89htbK" />
   <meta name="tiktok-developers-site-verification" content="Y6ZrfH1NCgKrLOAavB71ldkuO91uhEF5" />
   <link rel="canonical" href="https://igor-dias.vercel.app/" />
@@ -63,9 +63,14 @@
         var theme = (saved === 'light' || saved === 'dark') ? saved : 'dark';
         document.documentElement.setAttribute('data-theme', theme);
         var meta = document.getElementById('themeColorMeta');
-        if (meta) meta.setAttribute('content', theme === 'light' ? '#fafafa' : '#08090a');
+        if (meta) meta.setAttribute('content', theme === 'light' ? '#fafafa' : '#000000');
+        var savedLang = localStorage.getItem('portfolio-lang');
+        var lang = (savedLang === 'en' || savedLang === 'pt') ? savedLang : 'pt';
+        document.documentElement.setAttribute('data-lang', lang);
+        document.documentElement.setAttribute('lang', lang === 'en' ? 'en' : 'pt-BR');
       } catch (e) {
         document.documentElement.setAttribute('data-theme', 'dark');
+        document.documentElement.setAttribute('data-lang', 'pt');
       }
     })();
   </script>
@@ -83,9 +88,9 @@
 <body>
 
   <!-- Accessibility Skip Link -->
-  <a href="#main-content" class="skip-to-content">Pular para o conteúdo principal</a>
+  <a href="#main-content" class="skip-to-content" data-i18n="skip">Pular para o conteúdo principal</a>
 
-  <!-- Magic Portfolio Atmospheric Backdrop (Radial Dot Matrix + Subtle Cyan Ambient Glow) -->
+  <!-- Atmospheric Backdrop (AMOLED Radial Dot Matrix + Subtle Ambient Glow) -->
   <div class="magic-backdrop" aria-hidden="true">
     <div class="backdrop-glow"></div>
     <div class="backdrop-dots"></div>
@@ -95,47 +100,57 @@
   <div class="header-fade header-fade-top" aria-hidden="true"></div>
   <div class="header-fade header-fade-bottom" aria-hidden="true"></div>
 
-  <!-- Magic Portfolio Floating Pill Header -->
+  <!-- Original AMOLED Command-Dock Top Menu -->
   <header class="magic-header" id="navbar">
-    <div class="header-side header-location">
-      <i class="fa-solid fa-earth-americas" aria-hidden="true"></i>
-      <span>Brasil/Sao_Paulo</span>
-    </div>
+    <a href="#home" class="header-brand" data-section="home" aria-label="Início" data-i18n-aria="nav.home">
+      <span class="brand-pulse" aria-hidden="true"></span>
+      <span class="brand-mono">~/igor.dias</span>
+      <span class="brand-loc">SP &middot; BR</span>
+    </a>
 
     <nav class="header-pill-wrap" aria-label="Navegação Principal">
-      <div class="header-pill">
-        <a href="#home" class="pill-nav-link pill-icon-only active" data-section="home" aria-label="Início" title="Início">
-          <i class="fa-solid fa-house" aria-hidden="true"></i>
+      <div class="header-pill" id="headerNavDock">
+        <span class="nav-glider" id="navGlider" aria-hidden="true"></span>
+
+        <a href="#home" class="pill-nav-link pill-icon-only active" data-section="home" aria-label="Início" title="Início" data-i18n-aria="nav.home" data-i18n-title="nav.home">
+          <i class="fa-solid fa-terminal" aria-hidden="true"></i>
         </a>
 
         <span class="pill-divider" aria-hidden="true"></span>
 
-        <a href="#sobre" class="pill-nav-link" data-section="sobre" aria-label="Sobre">
+        <a href="#sobre" class="pill-nav-link" data-section="sobre" aria-label="Sobre" data-i18n-aria="nav.about">
           <i class="fa-regular fa-circle-user" aria-hidden="true"></i>
-          <span class="pill-label">Sobre</span>
+          <span class="pill-label" data-i18n="nav.about">Sobre</span>
         </a>
-        <a href="#exp" class="pill-nav-link" data-section="exp" aria-label="Experiência">
+        <a href="#exp" class="pill-nav-link" data-section="exp" aria-label="Experiência" data-i18n-aria="nav.exp">
           <i class="fa-solid fa-briefcase" aria-hidden="true"></i>
-          <span class="pill-label">Experiência</span>
+          <span class="pill-label" data-i18n="nav.exp">Experiência</span>
         </a>
-        <a href="#projetos" class="pill-nav-link" data-section="projetos" aria-label="Projetos">
+        <a href="#projetos" class="pill-nav-link" data-section="projetos" aria-label="Projetos" data-i18n-aria="nav.projects">
           <i class="fa-solid fa-table-cells-large" aria-hidden="true"></i>
-          <span class="pill-label">Projetos</span>
+          <span class="pill-label" data-i18n="nav.projects">Projetos</span>
         </a>
-        <a href="#competencias" class="pill-nav-link" data-section="competencias" aria-label="Skills">
+        <a href="#competencias" class="pill-nav-link" data-section="competencias" aria-label="Skills" data-i18n-aria="nav.skills">
           <i class="fa-solid fa-layer-group" aria-hidden="true"></i>
-          <span class="pill-label">Skills</span>
+          <span class="pill-label" data-i18n="nav.skills">Skills</span>
         </a>
-        <a href="#formacao" class="pill-nav-link" data-section="formacao" aria-label="Formação">
+        <a href="#formacao" class="pill-nav-link" data-section="formacao" aria-label="Formação" data-i18n-aria="nav.edu">
           <i class="fa-solid fa-graduation-cap" aria-hidden="true"></i>
-          <span class="pill-label">Formação</span>
+          <span class="pill-label" data-i18n="nav.edu">Formação</span>
         </a>
-        <a href="#contato" class="pill-nav-link" data-section="contato" aria-label="Contato">
+        <a href="#contato" class="pill-nav-link" data-section="contato" aria-label="Contato" data-i18n-aria="nav.contact">
           <i class="fa-regular fa-envelope" aria-hidden="true"></i>
-          <span class="pill-label">Contato</span>
+          <span class="pill-label" data-i18n="nav.contact">Contato</span>
         </a>
 
         <span class="pill-divider" aria-hidden="true"></span>
+
+        <!-- Language Slide Toggle (PT / EN) -->
+        <button type="button" class="lang-slide" id="langSlideBtn" role="switch" aria-checked="false" aria-label="Traduzir portfólio para inglês" title="PT / EN">
+          <span class="lang-slide-thumb" aria-hidden="true"></span>
+          <span class="lang-opt lang-opt-pt">PT</span>
+          <span class="lang-opt lang-opt-en">EN</span>
+        </button>
 
         <button type="button" class="pill-nav-link pill-icon-only" id="themeToggleBtn" aria-label="Alternar para modo claro" title="Alternar tema">
           <i class="fa-solid fa-sun" id="themeToggleIcon" aria-hidden="true"></i>
@@ -144,6 +159,7 @@
     </nav>
 
     <div class="header-side header-time">
+      <span class="time-dot" aria-hidden="true"></span>
       <time id="liveClock" datetime="2026-01-01T00:00:00-03:00" aria-label="Horário em São Paulo">--:--:--</time>
     </div>
   </header>
@@ -152,31 +168,31 @@
   <aside class="toc-rail" aria-label="Índice da página">
     <a href="#home" class="toc-link active" data-section="home">
       <span class="toc-line" aria-hidden="true"></span>
-      <span class="toc-text">Introdução</span>
+      <span class="toc-text" data-i18n="toc.intro">Introdução</span>
     </a>
     <a href="#sobre" class="toc-link" data-section="sobre">
       <span class="toc-line" aria-hidden="true"></span>
-      <span class="toc-text">Sobre</span>
+      <span class="toc-text" data-i18n="nav.about">Sobre</span>
     </a>
     <a href="#exp" class="toc-link" data-section="exp">
       <span class="toc-line" aria-hidden="true"></span>
-      <span class="toc-text">Experiência</span>
+      <span class="toc-text" data-i18n="nav.exp">Experiência</span>
     </a>
     <a href="#projetos" class="toc-link" data-section="projetos">
       <span class="toc-line" aria-hidden="true"></span>
-      <span class="toc-text">Projetos</span>
+      <span class="toc-text" data-i18n="nav.projects">Projetos</span>
     </a>
     <a href="#competencias" class="toc-link" data-section="competencias">
       <span class="toc-line" aria-hidden="true"></span>
-      <span class="toc-text">Competências</span>
+      <span class="toc-text" data-i18n="toc.skills">Competências</span>
     </a>
     <a href="#formacao" class="toc-link" data-section="formacao">
       <span class="toc-line" aria-hidden="true"></span>
-      <span class="toc-text">Formação</span>
+      <span class="toc-text" data-i18n="nav.edu">Formação</span>
     </a>
     <a href="#contato" class="toc-link" data-section="contato">
       <span class="toc-line" aria-hidden="true"></span>
-      <span class="toc-text">Contato</span>
+      <span class="toc-text" data-i18n="nav.contact">Contato</span>
     </a>
   </aside>
 
@@ -199,17 +215,17 @@
           <div class="rail-meta">
             <div class="rail-location">
               <i class="fa-solid fa-earth-americas" aria-hidden="true"></i>
-              <span>São Paulo, Brasil</span>
+              <span data-i18n="rail.location">São Paulo, Brasil</span>
             </div>
 
             <div class="rail-languages" aria-label="Idiomas">
-              <span class="ui-tag">Português</span>
-              <span class="ui-tag">Inglês</span>
+              <span class="ui-tag" data-i18n="lang.pt">Português</span>
+              <span class="ui-tag" data-i18n="lang.en">Inglês</span>
             </div>
 
             <div class="availability-pill">
               <span class="status-ping" aria-hidden="true"></span>
-              <span>Disponível para oportunidades</span>
+              <span data-i18n="rail.available">Disponível para oportunidades</span>
             </div>
           </div>
         </aside>
@@ -219,7 +235,7 @@
           <div class="hero-top-pills reveal">
             <a href="images/curriculo.pdf" target="_blank" rel="noopener noreferrer" class="featured-pill">
               <i class="fa-solid fa-file-arrow-down pill-accent-icon" aria-hidden="true"></i>
-              <span class="featured-pill-text">Baixar currículo (PDF)</span>
+              <span class="featured-pill-text" data-i18n="hero.resume">Baixar currículo (PDF)</span>
               <span class="featured-pill-chevron" aria-hidden="true">
                 <i class="fa-solid fa-chevron-right"></i>
               </span>
@@ -240,16 +256,16 @@
               <i class="fa-regular fa-envelope" aria-hidden="true"></i> E-mail
             </a>
             <button type="button" class="ui-pill-btn" id="heroCopyEmailBtn">
-              <i class="fa-regular fa-copy" aria-hidden="true"></i> Copiar e-mail
+              <i class="fa-regular fa-copy" aria-hidden="true"></i> <span data-i18n="hero.copyEmail">Copiar e-mail</span>
             </button>
             <a href="#projetos" class="ui-pill-btn ui-pill-btn-accent">
-              Ver projetos <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+              <span data-i18n="hero.viewProjects">Ver projetos</span> <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
             </a>
           </div>
 
           <!-- Sobre (Introduction Block) -->
           <section id="sobre" class="intro-block reveal" style="--d:160ms" aria-label="Sobre mim">
-            <p>
+            <p data-i18n-html="about.body">
               Olá! Me chamo <strong>Igor Carlos Dias</strong>, sou profissional de Tecnologia da Informação com <strong>10 anos de experiência</strong> na área e atuação entre <strong>bancos de dados, integração de sistemas, desenvolvimento de software, infraestrutura e redes</strong>.
             </p>
           </section>
@@ -261,9 +277,9 @@
     <section id="exp" class="content-section">
       <div class="section-shell">
         <div class="section-head reveal">
-          <span class="section-eyebrow">Trajetória</span>
-          <h2 class="section-title">Experiência profissional</h2>
-          <p class="section-subtitle">Atuação em infraestrutura corporativa, suporte enterprise e implantação de sistemas de manufatura.</p>
+          <span class="section-eyebrow" data-i18n="exp.eyebrow">Trajetória</span>
+          <h2 class="section-title" data-i18n="exp.title">Experiência profissional</h2>
+          <p class="section-subtitle" data-i18n="exp.subtitle">Atuação em infraestrutura corporativa, suporte enterprise e implantação de sistemas de manufatura.</p>
         </div>
 
         <div class="experience-list">
@@ -278,29 +294,28 @@
                   </picture>
                 </div>
                 <div>
-                  <h3 class="exp-company">GTR Consultoria <span class="status-badge">Atual</span></h3>
-                  <p class="exp-role">Analista de Sistemas MES &bull; São Paulo, SP</p>
+                  <h3 class="exp-company">GTR Consultoria <span class="status-badge" data-i18n="exp.current">Atual</span></h3>
+                  <p class="exp-role" data-i18n="exp.gtr.role">Analista de Sistema MES &bull; São Paulo, SP</p>
                 </div>
               </div>
-              <span class="exp-period">Dez 2022 — Presente</span>
+              <span class="exp-period" data-i18n="exp.gtr.period">Dez 2022 — Presente</span>
             </div>
 
-            <p class="exp-intro">
-              Responsável pela infraestrutura de TI, suporte e implantação de <strong>Sistemas MES</strong> (sistemas que controlam a produção) em ambiente industrial crítico, garantindo disponibilidade da linha de produção.
+            <p class="exp-intro" data-i18n-html="exp.gtr.intro">
+              Otimização e sustentação de <strong>MES fabril</strong> em ambiente industrial crítico, garantindo alta disponibilidade da linha de produção.
             </p>
             <ul class="exp-bullets">
-              <li><strong>Banco de dados SQL Server:</strong> criação e otimização de consultas, índices e procedimentos para relatórios rápidos e confiáveis.</li>
-              <li><strong>Integração com ERP:</strong> troca automática de dados entre sistemas via APIs REST, Webhooks e JSON.</li>
-              <li><strong>Automação:</strong> rotinas com Node-RED e PowerShell para sincronizar e monitorar serviços.</li>
-              <li><strong>Publicação web:</strong> configuração de aplicações e dashboards corporativos em IIS.</li>
-              <li><strong>Gestão ágil:</strong> organização de demandas e sprints com Scrum e Jira.</li>
+              <li data-i18n-html="exp.gtr.b1"><strong>Sustentação MES:</strong> otimização e sustentação de MES fabril, reduzindo tempo de parada via diagnóstico ágil de incidentes e estabilização de rotinas críticas.</li>
+              <li data-i18n-html="exp.gtr.b2"><strong>SQL Server:</strong> refatoração de procedures e queries em SQL Server, acelerando relatórios analíticos, consistência fabril e tempo de resposta das bases.</li>
+              <li data-i18n-html="exp.gtr.b3"><strong>Integração MES &amp; ERP:</strong> integração de alta disponibilidade entre MES e ERP via APIs REST e rotinas ETL, blindando o fluxo de dados e reduzindo falhas manuais.</li>
+              <li data-i18n-html="exp.gtr.b4"><strong>Automação &amp; Deploy:</strong> automação de pipelines com Node-RED e scripts, mitigando gargalos operacionais e orquestrando o deploy ágil de APIs e aplicações no IIS.</li>
             </ul>
             <div class="ui-tags">
               <span class="ui-tag">SQL Server</span>
-              <span class="ui-tag">Sistemas MES</span>
+              <span class="ui-tag" data-i18n="tag.mes">Sistemas MES</span>
               <span class="ui-tag">REST APIs</span>
+              <span class="ui-tag">ETL</span>
               <span class="ui-tag">Node-RED</span>
-              <span class="ui-tag">PowerShell</span>
               <span class="ui-tag">IIS</span>
               <span class="ui-tag">Jira / Scrum</span>
             </div>
@@ -318,23 +333,25 @@
                 </div>
                 <div>
                   <h3 class="exp-company">Dell Technologies</h3>
-                  <p class="exp-role">Analista de Suporte de TI &bull; Remoto / Híbrido</p>
+                  <p class="exp-role" data-i18n="exp.dell.role">Analista de T.I. &bull; Remoto / Híbrido</p>
                 </div>
               </div>
-              <span class="exp-period">Jan 2021 — Set 2022</span>
+              <span class="exp-period" data-i18n="exp.dell.period">Jan 2021 — Set 2022</span>
             </div>
 
-            <p class="exp-intro">Suporte técnico avançado para clientes corporativos de grande porte, em ambientes variados.</p>
+            <p class="exp-intro" data-i18n="exp.dell.intro">Suporte técnico N2 avançado para clientes corporativos de grande porte em ambientes multiplataforma.</p>
             <ul class="exp-bullets">
-              <li>Diagnóstico e solução de incidentes de hardware e software em Windows (cliente e servidor) e Linux.</li>
-              <li>Análise e configuração de redes corporativas (LAN, WAN e Wi-Fi), com validação de TCP/IP e DNS.</li>
-              <li>Gestão de chamados e cumprimento de SLAs seguindo boas práticas ITIL.</li>
+              <li data-i18n="exp.dell.b1">Suporte N2 ágil multiplataforma Windows e Linux, reduzindo tempo de downtime via triagem técnica precisa.</li>
+              <li data-i18n="exp.dell.b2">Resolução analítica de falhas críticas em hardware, SO e softwares corporativos.</li>
+              <li data-i18n="exp.dell.b3">Diagnóstico avançado em redes LAN, WAN e Wi-Fi, garantindo estabilidade de tráfego.</li>
+              <li data-i18n="exp.dell.b4">Padronização no provisionamento, updates e hardening de endpoints e softwares.</li>
+              <li data-i18n="exp.dell.b5">Gestão de incidentes sob framework ITIL, garantindo conformidade rigorosa aos SLAs.</li>
             </ul>
             <div class="ui-tags">
-              <span class="ui-tag">Suporte Enterprise</span>
+              <span class="ui-tag" data-i18n="tag.entSupport">Suporte Enterprise</span>
               <span class="ui-tag">Linux</span>
               <span class="ui-tag">Windows Server</span>
-              <span class="ui-tag">Redes TCP/IP</span>
+              <span class="ui-tag" data-i18n="tag.tcpip">Redes TCP/IP</span>
               <span class="ui-tag">ITIL</span>
             </div>
           </article>
@@ -351,23 +368,23 @@
                 </div>
                 <div>
                   <h3 class="exp-company">Hewlett Packard (HP)</h3>
-                  <p class="exp-role">Analista de Suporte de TI &bull; São Paulo, SP</p>
+                  <p class="exp-role" data-i18n="exp.hp.role">Analista de Suporte de T.I. &bull; São Paulo, SP</p>
                 </div>
               </div>
-              <span class="exp-period">Fev 2018 — Jun 2018</span>
+              <span class="exp-period" data-i18n="exp.hp.period">Fev 2018 — Jun 2018</span>
             </div>
 
-            <p class="exp-intro">Atendimento especializado a usuários de equipamentos e soluções corporativas HP.</p>
+            <p class="exp-intro" data-i18n="exp.hp.intro">Atendimento especializado a usuários de equipamentos e soluções corporativas HP.</p>
             <ul class="exp-bullets">
-              <li>Diagnóstico remoto de falhas em hardware, firmware e periféricos.</li>
-              <li>Instalação, recuperação e configuração de sistemas operacionais e drivers.</li>
-              <li>Orientação técnica e prevenção de incidentes operacionais.</li>
+              <li data-i18n="exp.hp.b1">Diagnóstico remoto de falhas em hardware, firmware e periféricos.</li>
+              <li data-i18n="exp.hp.b2">Instalação, recuperação e configuração de sistemas operacionais e drivers.</li>
+              <li data-i18n="exp.hp.b3">Orientação técnica e prevenção de incidentes operacionais.</li>
             </ul>
             <div class="ui-tags">
-              <span class="ui-tag">Diagnóstico de Hardware</span>
-              <span class="ui-tag">Sistemas Operacionais</span>
-              <span class="ui-tag">Suporte Remoto</span>
-              <span class="ui-tag">Gestão de Incidentes</span>
+              <span class="ui-tag" data-i18n="tag.hwDiag">Diagnóstico de Hardware</span>
+              <span class="ui-tag" data-i18n="tag.os">Sistemas Operacionais</span>
+              <span class="ui-tag" data-i18n="tag.remoteSupport">Suporte Remoto</span>
+              <span class="ui-tag" data-i18n="tag.incMgmt">Gestão de Incidentes</span>
             </div>
           </article>
         </div>
@@ -383,9 +400,9 @@
       <div class="section-shell">
         <div class="projects-head-bar reveal">
           <div class="section-head">
-            <span class="section-eyebrow">Trabalho &amp; Estudo de Caso</span>
-            <h2 class="section-title">Projetos em destaque</h2>
-            <p class="section-subtitle">Aplicações reais criadas para resolver problemas concretos. Onde há demonstração online, você pode testar na hora.</p>
+            <span class="section-eyebrow" data-i18n="proj.eyebrow">Trabalho &amp; Estudo de Caso</span>
+            <h2 class="section-title" data-i18n="proj.title">Projetos em destaque</h2>
+            <p class="section-subtitle" data-i18n="proj.subtitle">Aplicações reais criadas para resolver problemas concretos. Onde há demonstração online, você pode testar na hora.</p>
           </div>
 
           <div class="carousel-controls" aria-label="Controles do carrossel de projetos">
@@ -416,11 +433,11 @@
                 </div>
                 <div class="project-body">
                   <div class="project-meta-col">
-                    <span class="project-kind">Finanças pessoais</span>
+                    <span class="project-kind" data-i18n="proj.cc.kind">Finanças pessoais</span>
                     <h3 class="project-title">Controla Conta</h3>
                   </div>
                   <div class="project-detail-col">
-                    <p class="project-desc">
+                    <p class="project-desc" data-i18n-html="proj.cc.desc">
                       Organiza as finanças pessoais na regra <strong>60/30/10</strong> (essenciais, pessoais e reserva). Lê automaticamente a fatura do Nubank e classifica cada gasto com <strong>inteligência artificial</strong>.
                     </p>
                     <div class="ui-tags">
@@ -430,10 +447,10 @@
                     </div>
                     <div class="project-links">
                       <a href="https://controlaconta.vercel.app/" target="_blank" rel="noopener noreferrer" class="smart-link smart-link-primary">
-                        Acessar projeto <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                        <span data-i18n="proj.visit">Acessar projeto</span> <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
                       </a>
                       <a href="#contato" class="smart-link">
-                        Falar sobre o projeto <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                        <span data-i18n="proj.discuss">Falar sobre o projeto</span> <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
                       </a>
                     </div>
                   </div>
@@ -450,11 +467,11 @@
                 </div>
                 <div class="project-body">
                   <div class="project-meta-col">
-                    <span class="project-kind">Ciência cidadã &bull; Mapas</span>
+                    <span class="project-kind" data-i18n="proj.bio.kind">Ciência cidadã &bull; Mapas</span>
                     <h3 class="project-title">BioAtlas</h3>
                   </div>
                   <div class="project-detail-col">
-                    <p class="project-desc">
+                    <p class="project-desc" data-i18n-html="proj.bio.desc">
                       Mapa interativo de biodiversidade: pesquise qualquer animal ou planta e veja <strong>onde ela já foi observada no mundo</strong>, com fotos e dados abertos do iNaturalist.
                     </p>
                     <div class="ui-tags">
@@ -464,10 +481,10 @@
                     </div>
                     <div class="project-links">
                       <a href="https://densidade-demografica.vercel.app/" target="_blank" rel="noopener noreferrer" class="smart-link smart-link-primary">
-                        Testar demo <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                        <span data-i18n="proj.demo">Testar demo</span> <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
                       </a>
                       <a href="https://github.com/IgorCarlosDias/densidade-demografica" target="_blank" rel="noopener noreferrer" class="smart-link">
-                        <i class="fab fa-github" aria-hidden="true"></i> Código <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                        <i class="fab fa-github" aria-hidden="true"></i> <span data-i18n="proj.code">Código</span> <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
                       </a>
                     </div>
                   </div>
@@ -484,24 +501,24 @@
                 </div>
                 <div class="project-body">
                   <div class="project-meta-col">
-                    <span class="project-kind">Tempo real &bull; Espaço</span>
-                    <h3 class="project-title">Rastreador da Estação Espacial</h3>
+                    <span class="project-kind" data-i18n="proj.iss.kind">Tempo real &bull; Espaço</span>
+                    <h3 class="project-title" data-i18n="proj.iss.title">Rastreador da Estação Espacial</h3>
                   </div>
                   <div class="project-detail-col">
-                    <p class="project-desc">
+                    <p class="project-desc" data-i18n-html="proj.iss.desc">
                       Painel que mostra <strong>em tempo real onde a Estação Espacial Internacional (ISS) está</strong>, com altitude, velocidade e rota estimada em um mapa.
                     </p>
                     <div class="ui-tags">
                       <span class="ui-tag">React</span>
                       <span class="ui-tag">Leaflet</span>
-                      <span class="ui-tag">API pública</span>
+                      <span class="ui-tag" data-i18n="tag.publicApi">API pública</span>
                     </div>
                     <div class="project-links">
                       <a href="https://rastreador-satelites.vercel.app/" target="_blank" rel="noopener noreferrer" class="smart-link smart-link-primary">
-                        Testar demo <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                        <span data-i18n="proj.demo">Testar demo</span> <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
                       </a>
                       <a href="https://github.com/IgorCarlosDias/rastreador-satelites" target="_blank" rel="noopener noreferrer" class="smart-link">
-                        <i class="fab fa-github" aria-hidden="true"></i> Código <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                        <i class="fab fa-github" aria-hidden="true"></i> <span data-i18n="proj.code">Código</span> <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
                       </a>
                     </div>
                   </div>
@@ -518,11 +535,11 @@
                 </div>
                 <div class="project-body">
                   <div class="project-meta-col">
-                    <span class="project-kind">Aplicação completa</span>
+                    <span class="project-kind" data-i18n="proj.gl.kind">Aplicação completa</span>
                     <h3 class="project-title">Game Launcher</h3>
                   </div>
                   <div class="project-detail-col">
-                    <p class="project-desc">
+                    <p class="project-desc" data-i18n-html="proj.gl.desc">
                       Reúne a <strong>biblioteca de jogos do computador em um só lugar</strong>: mostra o que está em execução, organiza atalhos e busca capas em alta resolução automaticamente.
                     </p>
                     <div class="ui-tags">
@@ -533,10 +550,10 @@
                     </div>
                     <div class="project-links">
                       <a href="https://game-launcher-demo.vercel.app/" target="_blank" rel="noopener noreferrer" class="smart-link smart-link-primary">
-                        Testar demo <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                        <span data-i18n="proj.demo">Testar demo</span> <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
                       </a>
                       <a href="https://github.com/IgorCarlosDias/GameLauncher" target="_blank" rel="noopener noreferrer" class="smart-link">
-                        <i class="fab fa-github" aria-hidden="true"></i> Código <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                        <i class="fab fa-github" aria-hidden="true"></i> <span data-i18n="proj.code">Código</span> <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
                       </a>
                     </div>
                   </div>
@@ -553,11 +570,11 @@
                 </div>
                 <div class="project-body">
                   <div class="project-meta-col">
-                    <span class="project-kind">Mod de Jogo &bull; Unreal Engine</span>
+                    <span class="project-kind" data-i18n="proj.bf.kind">Mod de Jogo &bull; Unreal Engine</span>
                     <h3 class="project-title">Battle Fatigue — DBZ: Sparking! ZERO</h3>
                   </div>
                   <div class="project-detail-col">
-                    <p class="project-desc">
+                    <p class="project-desc" data-i18n-html="proj.bf.desc">
                       Mod para <strong>Dragon Ball: Sparking! ZERO</strong> que altera dinamicamente a postura dos personagens para uma animação de <strong>cansaço/ofegante</strong> ao atingir a última barra de vida (vermelha), 100% visual e compatível com todo o elenco.
                     </p>
                     <div class="ui-tags">
@@ -571,7 +588,7 @@
                         GameBanana <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
                       </a>
                       <a href="https://github.com/IgorCarlosDias/Battle-Fatigue-Low-HP-Stance-" target="_blank" rel="noopener noreferrer" class="smart-link">
-                        <i class="fab fa-github" aria-hidden="true"></i> Código <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                        <i class="fab fa-github" aria-hidden="true"></i> <span data-i18n="proj.code">Código</span> <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
                       </a>
                     </div>
                   </div>
@@ -588,11 +605,11 @@
                 </div>
                 <div class="project-body">
                   <div class="project-meta-col">
-                    <span class="project-kind">Automação &bull; Natureza</span>
+                    <span class="project-kind" data-i18n="proj.eb.kind">Automação &bull; Natureza</span>
                     <h3 class="project-title">eBirdNotification</h3>
                   </div>
                   <div class="project-detail-col">
-                    <p class="project-desc">
+                    <p class="project-desc" data-i18n-html="proj.eb.desc">
                       Envia <strong>alertas no Telegram</strong> quando uma ave é avistada na região escolhida, usando os dados públicos do eBird (Cornell Lab of Ornithology).
                     </p>
                     <div class="ui-tags">
@@ -602,7 +619,7 @@
                     </div>
                     <div class="project-links">
                       <a href="https://github.com/IgorCarlosDias/eBirdNotification" target="_blank" rel="noopener noreferrer" class="smart-link">
-                        <i class="fab fa-github" aria-hidden="true"></i> Ver repositório <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                        <i class="fab fa-github" aria-hidden="true"></i> <span data-i18n="proj.repo">Ver repositório</span> <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
                       </a>
                     </div>
                   </div>
@@ -619,11 +636,11 @@
                 </div>
                 <div class="project-body">
                   <div class="project-meta-col">
-                    <span class="project-kind">Site institucional</span>
+                    <span class="project-kind" data-i18n="proj.cv.kind">Site institucional</span>
                     <h3 class="project-title">Corpo e Vida</h3>
                   </div>
                   <div class="project-detail-col">
-                    <p class="project-desc">
+                    <p class="project-desc" data-i18n-html="proj.cv.desc">
                       Site para uma academia, com <strong>design responsivo</strong> e carregamento rápido, pensado para funcionar bem tanto no celular quanto no computador.
                     </p>
                     <div class="ui-tags">
@@ -633,7 +650,7 @@
                     </div>
                     <div class="project-links">
                       <a href="https://corpoevida.vercel.app/" target="_blank" rel="noopener noreferrer" class="smart-link smart-link-primary">
-                        Testar demo <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                        <span data-i18n="proj.demo">Testar demo</span> <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
                       </a>
                     </div>
                   </div>
@@ -658,16 +675,16 @@
     <section id="competencias" class="content-section">
       <div class="section-shell">
         <div class="section-head reveal">
-          <span class="section-eyebrow">Stack &amp; Especialidades</span>
-          <h2 class="section-title">Principais competências</h2>
-          <p class="section-subtitle">Tecnologias, bancos de dados, ferramentas industriais e práticas aplicadas em produção.</p>
+          <span class="section-eyebrow" data-i18n="skills.eyebrow">Stack &amp; Especialidades</span>
+          <h2 class="section-title" data-i18n="skills.title">Principais competências</h2>
+          <p class="section-subtitle" data-i18n="skills.subtitle">Tecnologias, bancos de dados, ferramentas industriais e práticas aplicadas em produção.</p>
         </div>
 
         <div class="skills-stack">
           <article class="skill-group reveal">
             <div class="skill-group-head">
-              <h3>Programação &amp; dados</h3>
-              <p>Desenvolvimento back-end, modelagem relacional/NoSQL, APIs REST e integração com IA.</p>
+              <h3 data-i18n="skills.g1.title">Programação &amp; dados</h3>
+              <p data-i18n="skills.g1.desc">Desenvolvimento back-end, modelagem relacional/NoSQL, APIs REST e integração com IA.</p>
             </div>
             <div class="ui-tags">
               <span class="ui-tag">Python</span>
@@ -693,8 +710,8 @@
 
           <article class="skill-group reveal" style="--d:60ms">
             <div class="skill-group-head">
-              <h3>Automação &amp; indústria</h3>
-              <p>Orquestração de processos de chão de fábrica, mensageria entre ERP e MES e conteinerização.</p>
+              <h3 data-i18n="skills.g2.title">Automação &amp; indústria</h3>
+              <p data-i18n="skills.g2.desc">Orquestração de processos de chão de fábrica, mensageria entre ERP e MES e conteinerização.</p>
             </div>
             <div class="ui-tags">
               <span class="ui-tag">Sistemas MES</span>
@@ -713,7 +730,7 @@
           <article class="skill-group reveal" style="--d:120ms">
             <div class="skill-group-head">
               <h3>Front-End</h3>
-              <p>Interfaces web responsivas, painéis em tempo real e mapas georreferenciados.</p>
+              <p data-i18n="skills.g3.desc">Interfaces web responsivas, painéis em tempo real e mapas georreferenciados.</p>
             </div>
             <div class="ui-tags">
               <span class="ui-tag">React</span>
@@ -727,8 +744,8 @@
 
           <article class="skill-group reveal" style="--d:180ms">
             <div class="skill-group-head">
-              <h3>Infraestrutura &amp; métodos</h3>
-              <p>Observabilidade, redes corporativas, bancos na nuvem e entrega ágil orientada a SLA.</p>
+              <h3 data-i18n="skills.g4.title">Infraestrutura &amp; métodos</h3>
+              <p data-i18n="skills.g4.desc">Observabilidade, redes corporativas, bancos na nuvem e entrega ágil orientada a SLA.</p>
             </div>
             <div class="ui-tags">
               <span class="ui-tag">Linux &amp; Windows Server</span>
@@ -761,56 +778,56 @@
     <section id="formacao" class="content-section">
       <div class="section-shell">
         <div class="section-head reveal">
-          <span class="section-eyebrow">Formação</span>
-          <h2 class="section-title">Formação acadêmica &amp; pilares</h2>
-          <p class="section-subtitle">A combinação entre tecnologia da informação e a visão científica da natureza.</p>
+          <span class="section-eyebrow" data-i18n="edu.eyebrow">Formação</span>
+          <h2 class="section-title" data-i18n="edu.title">Formação acadêmica &amp; pilares</h2>
+          <p class="section-subtitle" data-i18n="edu.subtitle">A combinação entre tecnologia da informação e a visão científica da natureza.</p>
         </div>
 
         <div class="studies-grid">
           <div class="studies-list reveal">
             <article class="study-item">
-              <span class="study-meta">Tecnologia &bull; 2023 — 2025</span>
-              <h3>Análise e Desenvolvimento de Sistemas</h3>
-              <span class="study-school">USJT &bull; Universidade São Judas Tadeu</span>
-              <p>Engenharia de software, modelagem de banco de dados, arquitetura de sistemas e boas práticas de desenvolvimento.</p>
+              <span class="study-meta" data-i18n="edu.s1.meta">Tecnologia &bull; 2023 — 2025</span>
+              <h3 data-i18n="edu.s1.title">Análise e Desenvolvimento de Sistemas</h3>
+              <span class="study-school" data-i18n="edu.s1.school">USJT &bull; Universidade São Judas Tadeu</span>
+              <p data-i18n="edu.s1.desc">Engenharia de software, modelagem de banco de dados, arquitetura de sistemas e boas práticas de desenvolvimento.</p>
             </article>
 
             <article class="study-item">
-              <span class="study-meta">Pós-graduação &bull; 2020 — 2022</span>
-              <h3>Recuperação e Manejo de Fauna e Flora</h3>
-              <span class="study-school">UNISA &bull; Universidade Santo Amaro</span>
-              <p>Metodologias analíticas, coleta e amostragem de dados quantitativos de biodiversidade.</p>
+              <span class="study-meta" data-i18n="edu.s2.meta">Pós-graduação &bull; 2020 — 2022</span>
+              <h3 data-i18n="edu.s2.title">Recuperação e Manejo de Fauna e Flora</h3>
+              <span class="study-school" data-i18n="edu.s2.school">UNISA &bull; Universidade Santo Amaro</span>
+              <p data-i18n="edu.s2.desc">Metodologias analíticas, coleta e amostragem de dados quantitativos de biodiversidade.</p>
             </article>
 
             <article class="study-item">
-              <span class="study-meta">Bacharelado &bull; 2016 — 2020</span>
-              <h3>Ciências Biológicas</h3>
-              <span class="study-school">UNINOVE &bull; Universidade Nove de Julho</span>
-              <p>Método científico, estatística aplicada e pensamento crítico para resolver problemas com evidências.</p>
+              <span class="study-meta" data-i18n="edu.s3.meta">Bacharelado &bull; 2016 — 2020</span>
+              <h3 data-i18n="edu.s3.title">Ciências Biológicas</h3>
+              <span class="study-school" data-i18n="edu.s3.school">UNINOVE &bull; Universidade Nove de Julho</span>
+              <p data-i18n="edu.s3.desc">Método científico, estatística aplicada e pensamento crítico para resolver problemas com evidências.</p>
             </article>
           </div>
 
           <aside class="pillars-panel reveal" style="--d:80ms">
             <div class="panel-group">
-              <h3 class="panel-heading">Idiomas</h3>
+              <h3 class="panel-heading" data-i18n="edu.langs">Idiomas</h3>
               <ul class="lang-list">
                 <li>
-                  <span class="lang-name">Português</span>
-                  <span class="lang-level">Nativo / Fluente</span>
+                  <span class="lang-name" data-i18n="lang.pt">Português</span>
+                  <span class="lang-level" data-i18n="lang.pt.level">Nativo / Fluente</span>
                 </li>
                 <li>
-                  <span class="lang-name">Inglês</span>
-                  <span class="lang-level">Intermediário &bull; Leitura técnica e documentação</span>
+                  <span class="lang-name" data-i18n="lang.en">Inglês</span>
+                  <span class="lang-level" data-i18n="lang.en.level">Intermediário &bull; Leitura técnica e documentação</span>
                 </li>
               </ul>
             </div>
 
             <div class="panel-group">
-              <h3 class="panel-heading">Pilares de atuação</h3>
+              <h3 class="panel-heading" data-i18n="edu.pillars">Pilares de atuação</h3>
               <ul class="pillar-list">
-                <li><i class="fa-solid fa-check" aria-hidden="true"></i><span><strong>Rigor investigativo:</strong> facilidade para encontrar a causa de problemas complexos em infraestrutura e código.</span></li>
-                <li><i class="fa-solid fa-check" aria-hidden="true"></i><span><strong>Resiliência em missão crítica:</strong> experiência com sistemas que operam 24/7 em linhas de produção.</span></li>
-                <li><i class="fa-solid fa-check" aria-hidden="true"></i><span><strong>Aprendizado contínuo:</strong> foco constante em novas tecnologias e padrões de arquitetura.</span></li>
+                <li><i class="fa-solid fa-check" aria-hidden="true"></i><span data-i18n-html="edu.p1"><strong>Rigor investigativo:</strong> facilidade para encontrar a causa de problemas complexos em infraestrutura e código.</span></li>
+                <li><i class="fa-solid fa-check" aria-hidden="true"></i><span data-i18n-html="edu.p2"><strong>Resiliência em missão crítica:</strong> experiência com sistemas que operam 24/7 em linhas de produção.</span></li>
+                <li><i class="fa-solid fa-check" aria-hidden="true"></i><span data-i18n-html="edu.p3"><strong>Aprendizado contínuo:</strong> foco constante em novas tecnologias e padrões de arquitetura.</span></li>
               </ul>
             </div>
           </aside>
@@ -827,9 +844,9 @@
 
           <div class="contact-inner">
             <div class="contact-header">
-              <span class="section-eyebrow">Contato</span>
-              <h2 class="contact-title">Vamos conversar?</h2>
-              <p class="contact-desc">
+              <span class="section-eyebrow" data-i18n="contact.eyebrow">Contato</span>
+              <h2 class="contact-title" data-i18n="contact.title">Vamos conversar?</h2>
+              <p class="contact-desc" data-i18n="contact.desc">
                 Aberto a oportunidades como Analista de Sistemas e Desenvolvedor Back-End. Fique à vontade para entrar em contato por qualquer um dos canais abaixo.
               </p>
             </div>
@@ -846,8 +863,8 @@
               <button type="button" class="contact-tile" id="footerCopyEmailBtn">
                 <span class="contact-icon"><i class="fa-regular fa-copy" aria-hidden="true"></i></span>
                 <span class="contact-text">
-                  <span class="contact-sub">Área de transferência</span>
-                  <span class="contact-main">Copiar e-mail</span>
+                  <span class="contact-sub" data-i18n="contact.clipboard">Área de transferência</span>
+                  <span class="contact-main" data-i18n="hero.copyEmail">Copiar e-mail</span>
                 </span>
               </button>
 
@@ -880,7 +897,7 @@
       <p class="footer-copy">
         <span class="text-weak">&copy; <span id="currentYear">2026</span> /</span>
         <strong>Igor Carlos Dias</strong>
-        <span class="text-weak">/ São Paulo, Brasil</span>
+        <span class="text-weak">/ <span data-i18n="rail.location">São Paulo, Brasil</span></span>
       </p>
 
       <div class="footer-actions">
@@ -893,8 +910,8 @@
         <a href="mailto:igor.carlos96@hotmail.com" class="footer-icon-btn" aria-label="E-mail" title="E-mail">
           <i class="fa-regular fa-envelope" aria-hidden="true"></i>
         </a>
-        <button type="button" id="backToTopBtn" class="back-top-btn" aria-label="Voltar ao início da página">
-          <i class="fa-solid fa-arrow-up" aria-hidden="true"></i> Topo
+        <button type="button" id="backToTopBtn" class="back-top-btn" aria-label="Voltar ao início da página" data-i18n-aria="footer.topAria">
+          <i class="fa-solid fa-arrow-up" aria-hidden="true"></i> <span data-i18n="footer.top">Topo</span>
         </button>
       </div>
     </div>

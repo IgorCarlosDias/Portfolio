@@ -43,30 +43,340 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // ==========================================================================
-  // 2. THEME SWITCHER (DARK / LIGHT)
+  // 2. THEME SWITCHER (DARK AMOLED / LIGHT) & LANGUAGE SLIDE (PT / EN)
   // ==========================================================================
   const themeToggleBtn = document.getElementById('themeToggleBtn');
   const themeToggleIcon = document.getElementById('themeToggleIcon');
   const themeColorMeta = document.getElementById('themeColorMeta');
+  const langSlideBtn = document.getElementById('langSlideBtn');
+
+  let currentLang = document.documentElement.getAttribute('data-lang') === 'en' ? 'en' : 'pt';
+
+  const I18N = {
+    pt: {
+      'doc.title': 'Igor Carlos Dias | Analista de Sistemas & Desenvolvedor Back-End',
+      'skip': 'Pular para o conteúdo principal',
+      'nav.home': 'Início',
+      'nav.about': 'Sobre',
+      'nav.exp': 'Experiência',
+      'nav.projects': 'Projetos',
+      'nav.skills': 'Skills',
+      'nav.edu': 'Formação',
+      'nav.contact': 'Contato',
+      'toc.intro': 'Introdução',
+      'toc.skills': 'Competências',
+      'rail.location': 'São Paulo, Brasil',
+      'rail.available': 'Disponível para oportunidades',
+      'lang.pt': 'Português',
+      'lang.en': 'Inglês',
+      'lang.pt.level': 'Nativo / Fluente',
+      'lang.en.level': 'Intermediário • Leitura técnica e documentação',
+      'hero.resume': 'Baixar currículo (PDF)',
+      'hero.copyEmail': 'Copiar e-mail',
+      'hero.viewProjects': 'Ver projetos',
+      'about.body': 'Olá! Me chamo <strong>Igor Carlos Dias</strong>, sou profissional de Tecnologia da Informação com <strong>10 anos de experiência</strong> na área e atuação entre <strong>bancos de dados, integração de sistemas, desenvolvimento de software, infraestrutura e redes</strong>.',
+      'exp.eyebrow': 'Trajetória',
+      'exp.title': 'Experiência profissional',
+      'exp.subtitle': 'Atuação em infraestrutura corporativa, suporte enterprise e implantação de sistemas de manufatura.',
+      'exp.current': 'Atual',
+      'exp.gtr.role': 'Analista de Sistema MES • São Paulo, SP',
+      'exp.gtr.period': 'Dez 2022 — Presente',
+      'exp.gtr.intro': 'Otimização e sustentação de <strong>MES fabril</strong> em ambiente industrial crítico, garantindo alta disponibilidade da linha de produção.',
+      'exp.gtr.b1': '<strong>Sustentação MES:</strong> otimização e sustentação de MES fabril, reduzindo tempo de parada via diagnóstico ágil de incidentes e estabilização de rotinas críticas.',
+      'exp.gtr.b2': '<strong>SQL Server:</strong> refatoração de procedures e queries em SQL Server, acelerando relatórios analíticos, consistência fabril e tempo de resposta das bases.',
+      'exp.gtr.b3': '<strong>Integração MES &amp; ERP:</strong> integração de alta disponibilidade entre MES e ERP via APIs REST e rotinas ETL, blindando o fluxo de dados e reduzindo falhas manuais.',
+      'exp.gtr.b4': '<strong>Automação &amp; Deploy:</strong> automação de pipelines com Node-RED e scripts, mitigando gargalos operacionais e orquestrando o deploy ágil de APIs e aplicações no IIS.',
+      'tag.mes': 'Sistemas MES',
+      'exp.dell.role': 'Analista de T.I. • Remoto / Híbrido',
+      'exp.dell.period': 'Jan 2021 — Set 2022',
+      'exp.dell.intro': 'Suporte técnico N2 avançado para clientes corporativos de grande porte em ambientes multiplataforma.',
+      'exp.dell.b1': 'Suporte N2 ágil multiplataforma Windows e Linux, reduzindo tempo de downtime via triagem técnica precisa.',
+      'exp.dell.b2': 'Resolução analítica de falhas críticas em hardware, SO e softwares corporativos.',
+      'exp.dell.b3': 'Diagnóstico avançado em redes LAN, WAN e Wi-Fi, garantindo estabilidade de tráfego.',
+      'exp.dell.b4': 'Padronização no provisionamento, updates e hardening de endpoints e softwares.',
+      'exp.dell.b5': 'Gestão de incidentes sob framework ITIL, garantindo conformidade rigorosa aos SLAs.',
+      'tag.entSupport': 'Suporte Enterprise',
+      'tag.tcpip': 'Redes TCP/IP',
+      'exp.hp.role': 'Analista de Suporte de T.I. • São Paulo, SP',
+      'exp.hp.period': 'Fev 2018 — Jun 2018',
+      'exp.hp.intro': 'Atendimento especializado a usuários de equipamentos e soluções corporativas HP.',
+      'exp.hp.b1': 'Diagnóstico remoto de falhas em hardware, firmware e periféricos.',
+      'exp.hp.b2': 'Instalação, recuperação e configuração de sistemas operacionais e drivers.',
+      'exp.hp.b3': 'Orientação técnica e prevenção de incidentes operacionais.',
+      'tag.hwDiag': 'Diagnóstico de Hardware',
+      'tag.os': 'Sistemas Operacionais',
+      'tag.remoteSupport': 'Suporte Remoto',
+      'tag.incMgmt': 'Gestão de Incidentes',
+      'proj.eyebrow': 'Trabalho & Estudo de Caso',
+      'proj.title': 'Projetos em destaque',
+      'proj.subtitle': 'Aplicações reais criadas para resolver problemas concretos. Onde há demonstração online, você pode testar na hora.',
+      'proj.visit': 'Acessar projeto',
+      'proj.discuss': 'Falar sobre o projeto',
+      'proj.demo': 'Testar demo',
+      'proj.code': 'Código',
+      'proj.repo': 'Ver repositório',
+      'proj.cc.kind': 'Finanças pessoais',
+      'proj.cc.desc': 'Organiza as finanças pessoais na regra <strong>60/30/10</strong> (essenciais, pessoais e reserva). Lê automaticamente a fatura do Nubank e classifica cada gasto com <strong>inteligência artificial</strong>.',
+      'proj.bio.kind': 'Ciência cidadã • Mapas',
+      'proj.bio.desc': 'Mapa interativo de biodiversidade: pesquise qualquer animal ou planta e veja <strong>onde ela já foi observada no mundo</strong>, com fotos e dados abertos do iNaturalist.',
+      'proj.iss.kind': 'Tempo real • Espaço',
+      'proj.iss.title': 'Rastreador da Estação Espacial',
+      'proj.iss.desc': 'Painel que mostra <strong>em tempo real onde a Estação Espacial Internacional (ISS) está</strong>, com altitude, velocidade e rota estimada em um mapa.',
+      'tag.publicApi': 'API pública',
+      'proj.gl.kind': 'Aplicação completa',
+      'proj.gl.desc': 'Reúne a <strong>biblioteca de jogos do computador em um só lugar</strong>: mostra o que está em execução, organiza atalhos e busca capas em alta resolução automaticamente.',
+      'proj.bf.kind': 'Mod de Jogo • Unreal Engine',
+      'proj.bf.desc': 'Mod para <strong>Dragon Ball: Sparking! ZERO</strong> que altera dinamicamente a postura dos personagens para uma animação de <strong>cansaço/ofegante</strong> ao atingir a última barra de vida (vermelha), 100% visual e compatível com todo o elenco.',
+      'proj.eb.kind': 'Automação • Natureza',
+      'proj.eb.desc': 'Envia <strong>alertas no Telegram</strong> quando uma ave é avistada na região escolhida, usando os dados públicos do eBird (Cornell Lab of Ornithology).',
+      'proj.cv.kind': 'Site institucional',
+      'proj.cv.desc': 'Site para uma academia, com <strong>design responsivo</strong> e carregamento rápido, pensado para funcionar bem tanto no celular quanto no computador.',
+      'skills.eyebrow': 'Stack & Especialidades',
+      'skills.title': 'Principais competências',
+      'skills.subtitle': 'Tecnologias, bancos de dados, ferramentas industriais e práticas aplicadas em produção.',
+      'skills.g1.title': 'Programação & dados',
+      'skills.g1.desc': 'Desenvolvimento back-end, modelagem relacional/NoSQL, APIs REST e integração com IA.',
+      'skills.g2.title': 'Automação & indústria',
+      'skills.g2.desc': 'Orquestração de processos de chão de fábrica, mensageria entre ERP e MES e conteinerização.',
+      'skills.g3.desc': 'Interfaces web responsivas, painéis em tempo real e mapas georreferenciados.',
+      'skills.g4.title': 'Infraestrutura & métodos',
+      'skills.g4.desc': 'Observabilidade, redes corporativas, bancos na nuvem e entrega ágil orientada a SLA.',
+      'edu.eyebrow': 'Formação',
+      'edu.title': 'Formação acadêmica & pilares',
+      'edu.subtitle': 'A combinação entre tecnologia da informação e a visão científica da natureza.',
+      'edu.s1.meta': 'Tecnologia • 2023 — 2025',
+      'edu.s1.title': 'Análise e Desenvolvimento de Sistemas',
+      'edu.s1.school': 'USJT • Universidade São Judas Tadeu',
+      'edu.s1.desc': 'Engenharia de software, modelagem de banco de dados, arquitetura de sistemas e boas práticas de desenvolvimento.',
+      'edu.s2.meta': 'Pós-graduação • 2020 — 2022',
+      'edu.s2.title': 'Recuperação e Manejo de Fauna e Flora',
+      'edu.s2.school': 'UNISA • Universidade Santo Amaro',
+      'edu.s2.desc': 'Metodologias analíticas, coleta e amostragem de dados quantitativos de biodiversidade.',
+      'edu.s3.meta': 'Bacharelado • 2016 — 2020',
+      'edu.s3.title': 'Ciências Biológicas',
+      'edu.s3.school': 'UNINOVE • Universidade Nove de Julho',
+      'edu.s3.desc': 'Método científico, estatística aplicada e pensamento crítico para resolver problemas com evidências.',
+      'edu.langs': 'Idiomas',
+      'edu.pillars': 'Pilares de atuação',
+      'edu.p1': '<strong>Rigor investigativo:</strong> facilidade para encontrar a causa de problemas complexos em infraestrutura e código.',
+      'edu.p2': '<strong>Resiliência em missão crítica:</strong> experiência com sistemas que operam 24/7 em linhas de produção.',
+      'edu.p3': '<strong>Aprendizado contínuo:</strong> foco constante em novas tecnologias e padrões de arquitetura.',
+      'contact.eyebrow': 'Contato',
+      'contact.title': 'Vamos conversar?',
+      'contact.desc': 'Aberto a oportunidades como Analista de Sistemas e Desenvolvedor Back-End. Fique à vontade para entrar em contato por qualquer um dos canais abaixo.',
+      'contact.clipboard': 'Área de transferência',
+      'footer.top': 'Topo',
+      'footer.topAria': 'Voltar ao início da página',
+      'toast.copied': 'E-mail copiado para a área de transferência!'
+    },
+    en: {
+      'doc.title': 'Igor Carlos Dias | Systems Analyst & Back-End Developer',
+      'skip': 'Skip to main content',
+      'nav.home': 'Home',
+      'nav.about': 'About',
+      'nav.exp': 'Experience',
+      'nav.projects': 'Projects',
+      'nav.skills': 'Skills',
+      'nav.edu': 'Education',
+      'nav.contact': 'Contact',
+      'toc.intro': 'Introduction',
+      'toc.skills': 'Skills',
+      'rail.location': 'São Paulo, Brazil',
+      'rail.available': 'Available for opportunities',
+      'lang.pt': 'Portuguese',
+      'lang.en': 'English',
+      'lang.pt.level': 'Native / Fluent',
+      'lang.en.level': 'Intermediate • Technical reading & documentation',
+      'hero.resume': 'Download Resume (PDF)',
+      'hero.copyEmail': 'Copy email',
+      'hero.viewProjects': 'View projects',
+      'about.body': 'Hello! My name is <strong>Igor Carlos Dias</strong>, I am an Information Technology professional with <strong>10 years of experience</strong> in the field, working across <strong>databases, systems integration, software development, infrastructure, and networks</strong>.',
+      'exp.eyebrow': 'Career',
+      'exp.title': 'Work Experience',
+      'exp.subtitle': 'Background in corporate infrastructure, enterprise support, and manufacturing execution systems.',
+      'exp.current': 'Current',
+      'exp.gtr.role': 'MES Systems Analyst • São Paulo, SP',
+      'exp.gtr.period': 'Dec 2022 — Present',
+      'exp.gtr.intro': 'Optimization and support of <strong>manufacturing MES</strong> in critical industrial environments, ensuring high production line availability.',
+      'exp.gtr.b1': '<strong>MES Sustainment:</strong> optimization and support of manufacturing MES, reducing downtime through agile incident diagnosis and stabilization of critical routines.',
+      'exp.gtr.b2': '<strong>SQL Server:</strong> refactoring of stored procedures and queries in SQL Server, accelerating analytical reports, manufacturing consistency, and database response times.',
+      'exp.gtr.b3': '<strong>MES &amp; ERP Integration:</strong> high-availability integration between MES and ERP via REST APIs and ETL routines, safeguarding data flow and reducing manual errors.',
+      'exp.gtr.b4': '<strong>Automation &amp; Deploy:</strong> pipeline automation with Node-RED and scripts, mitigating operational bottlenecks and orchestrating agile deployment of APIs and apps on IIS.',
+      'tag.mes': 'MES Systems',
+      'exp.dell.role': 'IT Analyst • Remote / Hybrid',
+      'exp.dell.period': 'Jan 2021 — Sep 2022',
+      'exp.dell.intro': 'Advanced N2 technical support for large enterprise clients across multiplatform environments.',
+      'exp.dell.b1': 'Agile N2 multiplatform Windows and Linux support, reducing downtime through accurate technical triage.',
+      'exp.dell.b2': 'Analytical resolution of critical failures in hardware, OS, and corporate software.',
+      'exp.dell.b3': 'Advanced diagnostics across LAN, WAN, and Wi-Fi networks, ensuring traffic stability.',
+      'exp.dell.b4': 'Standardization in provisioning, updates, and hardening of endpoints and software.',
+      'exp.dell.b5': 'Incident management under the ITIL framework, ensuring strict SLA compliance.',
+      'tag.entSupport': 'Enterprise Support',
+      'tag.tcpip': 'TCP/IP Networks',
+      'exp.hp.role': 'IT Support Analyst • São Paulo, SP',
+      'exp.hp.period': 'Feb 2018 — Jun 2018',
+      'exp.hp.intro': 'Specialized technical support for users of HP corporate hardware and enterprise solutions.',
+      'exp.hp.b1': 'Remote diagnostics of hardware, firmware, and peripheral failures.',
+      'exp.hp.b2': 'Installation, recovery, and configuration of operating systems and drivers.',
+      'exp.hp.b3': 'Technical guidance and prevention of operational incidents.',
+      'tag.hwDiag': 'Hardware Diagnostics',
+      'tag.os': 'Operating Systems',
+      'tag.remoteSupport': 'Remote Support',
+      'tag.incMgmt': 'Incident Management',
+      'proj.eyebrow': 'Work & Case Studies',
+      'proj.title': 'Featured Projects',
+      'proj.subtitle': 'Real-world applications built to solve concrete problems. Where a live demo is available, you can try it right away.',
+      'proj.visit': 'Visit project',
+      'proj.discuss': 'Discuss project',
+      'proj.demo': 'Live demo',
+      'proj.code': 'Code',
+      'proj.repo': 'View repository',
+      'proj.cc.kind': 'Personal finance',
+      'proj.cc.desc': 'Organizes personal finances using the <strong>60/30/10 rule</strong> (essentials, personal, and savings). Automatically reads Nubank credit card statements and scores expenses with <strong>artificial intelligence</strong>.',
+      'proj.bio.kind': 'Citizen science • Maps',
+      'proj.bio.desc': 'Interactive biodiversity map: search for any animal or plant and see <strong>where it has been observed worldwide</strong>, with photos and open data from iNaturalist.',
+      'proj.iss.kind': 'Real-time • Space',
+      'proj.iss.title': 'International Space Station Tracker',
+      'proj.iss.desc': 'Real-time dashboard showing <strong>where the International Space Station (ISS) is</strong>, including altitude, speed, and estimated orbital path on a map.',
+      'tag.publicApi': 'Public API',
+      'proj.gl.kind': 'Full-stack application',
+      'proj.gl.desc': 'Brings your <strong>PC game library into one place</strong>: detects running games, organizes shortcuts, and automatically fetches high-resolution artwork.',
+      'proj.bf.kind': 'Game Mod • Unreal Engine',
+      'proj.bf.desc': 'Mod for <strong>Dragon Ball: Sparking! ZERO</strong> that dynamically switches character stance to an <strong>exhausted/panting</strong> animation on the final red health bar, 100% visual and compatible with the entire roster.',
+      'proj.eb.kind': 'Automation • Nature',
+      'proj.eb.desc': 'Sends <strong>Telegram alerts</strong> whenever a bird species is spotted in your chosen region, powered by public eBird data (Cornell Lab of Ornithology).',
+      'proj.cv.kind': 'Corporate website',
+      'proj.cv.desc': 'Website for a fitness center featuring <strong>responsive design</strong> and fast loading, engineered to work seamlessly on mobile and desktop.',
+      'skills.eyebrow': 'Stack & Expertise',
+      'skills.title': 'Core Technical Skills',
+      'skills.subtitle': 'Technologies, databases, industrial tools, and practices applied in production.',
+      'skills.g1.title': 'Programming & Data',
+      'skills.g1.desc': 'Back-end development, relational/NoSQL modeling, REST APIs, and AI integration.',
+      'skills.g2.title': 'Automation & Industry',
+      'skills.g2.desc': 'Shop-floor process orchestration, ERP-MES messaging, and containerization.',
+      'skills.g3.desc': 'Responsive web interfaces, real-time dashboards, and georeferenced maps.',
+      'skills.g4.title': 'Infrastructure & Methods',
+      'skills.g4.desc': 'Observability, corporate networking, cloud databases, and SLA-driven agile delivery.',
+      'edu.eyebrow': 'Education',
+      'edu.title': 'Academic Background & Pillars',
+      'edu.subtitle': 'Combining information technology with a scientific perspective on nature.',
+      'edu.s1.meta': 'Technology • 2023 — 2025',
+      'edu.s1.title': 'Systems Analysis and Development',
+      'edu.s1.school': 'USJT • São Judas Tadeu University',
+      'edu.s1.desc': 'Software engineering, database modeling, systems architecture, and development best practices.',
+      'edu.s2.meta': 'Postgraduate • 2020 — 2022',
+      'edu.s2.title': 'Fauna and Flora Recovery and Management',
+      'edu.s2.school': 'UNISA • Santo Amaro University',
+      'edu.s2.desc': 'Analytical methodologies, quantitative biodiversity data collection, and sampling.',
+      'edu.s3.meta': 'Bachelor’s Degree • 2016 — 2020',
+      'edu.s3.title': 'Biological Sciences',
+      'edu.s3.school': 'UNINOVE • Nove de Julho University',
+      'edu.s3.desc': 'Scientific method, applied statistics, and evidence-based critical thinking for problem solving.',
+      'edu.langs': 'Languages',
+      'edu.pillars': 'Core Pillars',
+      'edu.p1': '<strong>Investigative rigor:</strong> strong ability to pinpoint root causes of complex issues in infrastructure and code.',
+      'edu.p2': '<strong>Mission-critical resilience:</strong> hands-on experience with 24/7 systems operating on production lines.',
+      'edu.p3': '<strong>Continuous learning:</strong> constant focus on emerging technologies and architecture patterns.',
+      'contact.eyebrow': 'Contact',
+      'contact.title': "Let's talk?",
+      'contact.desc': 'Open to opportunities as a Systems Analyst and Back-End Developer. Feel free to reach out through any of the channels below.',
+      'contact.clipboard': 'Clipboard',
+      'footer.top': 'Top',
+      'footer.topAria': 'Back to top of page',
+      'toast.copied': 'Email copied to clipboard!'
+    }
+  };
 
   const applyTheme = (theme) => {
     const resolved = theme === 'light' ? 'light' : 'dark';
     document.documentElement.setAttribute('data-theme', resolved);
 
     if (themeColorMeta) {
-      themeColorMeta.setAttribute('content', resolved === 'light' ? '#fafafa' : '#08090a');
+      themeColorMeta.setAttribute('content', resolved === 'light' ? '#fafafa' : '#000000');
     }
     if (themeToggleIcon) {
       themeToggleIcon.className = resolved === 'dark' ? 'fa-solid fa-sun' : 'fa-solid fa-moon';
     }
     if (themeToggleBtn) {
-      const nextLabel = resolved === 'dark' ? 'Alternar para modo claro' : 'Alternar para modo escuro';
+      const nextLabel = currentLang === 'en'
+        ? (resolved === 'dark' ? 'Switch to light mode' : 'Switch to dark mode')
+        : (resolved === 'dark' ? 'Alternar para modo claro' : 'Alternar para modo escuro');
       themeToggleBtn.setAttribute('aria-label', nextLabel);
       themeToggleBtn.setAttribute('title', nextLabel);
     }
   };
 
-  applyTheme(document.documentElement.getAttribute('data-theme') || 'dark');
+  const updateNavGlider = () => {
+    const dock = document.getElementById('headerNavDock');
+    const glider = document.getElementById('navGlider');
+    if (!dock || !glider) return;
+
+    const activeLink = dock.querySelector('.pill-nav-link.active');
+    if (!activeLink) {
+      glider.style.opacity = '0';
+      return;
+    }
+
+    const x = activeLink.offsetLeft;
+    const w = activeLink.offsetWidth;
+    glider.style.width = `${w}px`;
+    glider.style.transform = `translate3d(${x}px, 0, 0)`;
+    glider.style.opacity = '1';
+  };
+
+  const applyLanguage = (lang) => {
+    currentLang = lang === 'en' ? 'en' : 'pt';
+    const dict = I18N[currentLang];
+
+    document.documentElement.setAttribute('data-lang', currentLang);
+    document.documentElement.setAttribute('lang', currentLang === 'en' ? 'en' : 'pt-BR');
+    document.title = dict['doc.title'];
+
+    document.querySelectorAll('[data-i18n]').forEach((el) => {
+      const key = el.getAttribute('data-i18n');
+      if (dict[key] !== undefined) el.textContent = dict[key];
+    });
+
+    document.querySelectorAll('[data-i18n-html]').forEach((el) => {
+      const key = el.getAttribute('data-i18n-html');
+      if (dict[key] !== undefined) el.innerHTML = dict[key];
+    });
+
+    document.querySelectorAll('[data-i18n-aria]').forEach((el) => {
+      const key = el.getAttribute('data-i18n-aria');
+      if (dict[key] !== undefined) el.setAttribute('aria-label', dict[key]);
+    });
+
+    document.querySelectorAll('[data-i18n-title]').forEach((el) => {
+      const key = el.getAttribute('data-i18n-title');
+      if (dict[key] !== undefined) el.setAttribute('title', dict[key]);
+    });
+
+    if (langSlideBtn) {
+      langSlideBtn.setAttribute('aria-checked', currentLang === 'en' ? 'true' : 'false');
+      langSlideBtn.setAttribute(
+        'aria-label',
+        currentLang === 'en' ? 'Traduzir portfólio para português' : 'Translate portfolio to English'
+      );
+    }
+
+    applyTheme(document.documentElement.getAttribute('data-theme') || 'dark');
+    window.requestAnimationFrame(updateNavGlider);
+  };
+
+  applyLanguage(currentLang);
+
+  if (langSlideBtn) {
+    langSlideBtn.addEventListener('click', () => {
+      const nextLang = currentLang === 'pt' ? 'en' : 'pt';
+      applyLanguage(nextLang);
+      try {
+        localStorage.setItem('portfolio-lang', nextLang);
+      } catch (e) {
+        // Ignora caso o storage esteja bloqueado
+      }
+    });
+  }
 
   if (themeToggleBtn) {
     themeToggleBtn.addEventListener('click', () => {
@@ -109,7 +419,10 @@ document.addEventListener('DOMContentLoaded', () => {
     navLinks.forEach((link) => {
       link.classList.toggle('active', link.getAttribute('data-section') === currentId);
     });
+    updateNavGlider();
   };
+
+  window.addEventListener('resize', updateNavGlider, { passive: true });
 
   let scrollTicking = false;
   window.addEventListener('scroll', () => {
@@ -181,7 +494,7 @@ document.addEventListener('DOMContentLoaded', () => {
         document.execCommand('copy');
         document.body.removeChild(tempTextArea);
       }
-      showToast('E-mail copiado para a área de transferência!');
+      showToast(I18N[currentLang]['toast.copied']);
     } catch (err) {
       console.error('Falha ao copiar:', err);
       showToast('E-mail: ' + emailToCopy);
