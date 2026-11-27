@@ -1,20 +1,18 @@
 /**
  * Portfólio Profissional - Igor Carlos Dias
  * JavaScript Vanilla ES6+ (Zero Dependências)
- * Fusão Magic Portfolio (Once UI) + Keystone Crossing (MIT, Copyright (c) 2026 Kedhareswer Naidu):
- * - Estágio cinematográfico fixo com rastro suavizado em rAF (ponte em arco -> cidade -> vitrine)
+ * Inspirado no Magic Portfolio (Once UI):
  * - Alternância de tema Dark/Light persistente
  * - Relógio em tempo real no fuso America/Sao_Paulo
- * - Scroll Spy sincronizado entre header pill, atos da travessia e Table of Contents
- * - Scroll Reveal suave com foco por blur e cópia de e-mail com toast
- * - Carrossel animado de projetos (loop infinito, autoplay, swipe, dots e salto direto)
+ * - Scroll Spy sincronizado entre header pill e Table of Contents
+ * - Scroll Reveal suave e cópia de e-mail com toast
+ * - Carrossel animado de projetos (loop infinito, autoplay, swipe e dots)
  */
 
 document.addEventListener('DOMContentLoaded', () => {
   'use strict';
 
-  const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const prefersReducedMotion = reducedMotionQuery.matches;
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // ==========================================================================
   // 1. ANO ATUAL DINÂMICO & RELÓGIO EM SÃO PAULO
@@ -84,261 +82,17 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // ==========================================================================
-  // 3. STONE BRIDGE CAMERA STAGE (Keystone Crossing Choreography)
-  // ==========================================================================
-  const initStoneBridgeStage = () => {
-    const track = document.getElementById('travessia');
-    const pin = document.getElementById('kxPin');
-    if (!track || !pin) return;
-
-    const el = {
-      s1: pin.querySelector('.kx-s1'),
-      bg: pin.querySelector('.kx-bg'),
-      wash: pin.querySelector('.kx-wash'),
-      title: pin.querySelector('.kx-title'),
-      hero: pin.querySelector('.kx-hero'),
-      arch: pin.querySelector('.kx-arch'),
-      s2: pin.querySelector('.kx-s2'),
-      scrim: pin.querySelector('.kx-scrim'),
-      town: pin.querySelector('.kx-town'),
-      cards: pin.querySelector('.kx-cards'),
-      rowScroll: pin.querySelector('.kx-row-scroll'),
-      hint: pin.querySelector('.kx-hint'),
-      exitFade: pin.querySelector('.kx-exit-fade')
-    };
-
-    const stopButtons = Array.from(pin.querySelectorAll('.kx-stop-btn[data-act]'));
-    const cardsRow = document.getElementById('kxCardsRow');
-    const prevArrow = document.getElementById('kxPrev');
-    const nextArrow = document.getElementById('kxNext');
-
-    const clamp = (v, a = 0, b = 1) => (v < a ? a : v > b ? b : v);
-    const seg = (p, a, b) => clamp((p - a) / (b - a));
-    const smooth = (t) => t * t * (3 - 2 * t);
-    const easeOut = (t) => 1 - Math.pow(1 - t, 3);
-    const easeInOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
-    const mix = (a, b, t) => a + (b - a) * t;
-    const blurStr = (b) => (b > 0.05 ? `blur(${b.toFixed(2)}px)` : 'none');
-
-    const STOPS = { intro: 0, bridge: 0.27, town: 0.55, work: 0.84 };
-
-    const archScaleFor = (w, h) => {
-      const k = Math.max(w / 1536, h / 1024);
-      return Math.max(1.85, (1.31 * w) / (745 * k));
-    };
-
-    const frame = (p, archScale, reduced) => {
-      const out1 = smooth(seg(p, 0.075, 0.135));
-      const creep = smooth(seg(p, 0.03, 0.145));
-      const push = easeInOut(seg(p, 0.14, 0.2));
-      const drift = smooth(seg(p, 0.21, 0.36));
-      const through = easeOut(seg(p, 0.352, 0.392));
-      const archIn = easeOut(seg(p, 0.15, 0.205));
-      const archOut = seg(p, 0.344, 0.36);
-      const townIn = easeOut(seg(p, 0.352, 0.392));
-      const copyIn = easeOut(seg(p, 0.435, 0.49));
-      const copyOut = seg(p, 0.61, 0.665);
-      const cardsIn = easeOut(seg(p, 0.745, 0.805));
-      const cardsOut = seg(p, 0.94, 0.985);
-      const z = reduced ? 0 : 1;
-      const s1 = 1.05 + z * (0.05 * creep + (archScale - 1.1) * push + archScale * 0.22 * drift + archScale * 1.4 * through);
-
-      return {
-        titleO: 1 - out1,
-        titleB: z * 14 * out1,
-        titleY: z * -60 * out1,
-        heroO: 1 - smooth(seg(p, 0.07, 0.125)),
-        heroB: z * 10 * seg(p, 0.07, 0.125),
-        heroY: z * 26 * seg(p, 0.07, 0.125),
-        s1Scale: s1,
-        s1Y: 3.6 * (1 - push) + z * (-7 * drift - 4 * through),
-        bgBlur: z * mix(0, 13, smooth(seg(p, 0.14, 0.2))),
-        wash: 0.72 * smooth(seg(p, 0.15, 0.2)),
-        s1O: 1 - smooth(seg(p, 0.354, 0.378)),
-        archO: archIn * (1 - archOut),
-        archB: z * (12 * (1 - archIn) + 10 * archOut),
-        archY: z * (24 * (1 - archIn) - 30 * archOut),
-        s2O: townIn,
-        s2B: z * 16 * (1 - townIn),
-        s2Scale: 1 + z * (0.12 * (1 - townIn) + 0.03 * (1 - smooth(seg(p, 0.4, 1)))),
-        scrim: copyIn * (1 - copyOut),
-        townO: copyIn * (1 - copyOut),
-        townB: z * (10 * (1 - copyIn) + 10 * copyOut),
-        townY: z * (18 * (1 - copyIn) - 16 * copyOut),
-        cardsO: cardsIn * (1 - cardsOut),
-        cardsB: z * (16 * (1 - cardsIn) + 16 * cardsOut),
-        cardsX: z * (26 * (1 - cardsIn) - 24 * smooth(seg(p, 0.855, 0.965))),
-        exitO: smooth(seg(p, 0.935, 1.0)),
-        section: p < 0.17 ? 0 : p < 0.39 ? 1 : p < 0.7 ? 2 : 3
-      };
-    };
-
-    let shownSection = -1;
-    let cur = -1;
-    let raf = 0;
-
-    const getTarget = () => {
-      const r = track.getBoundingClientRect();
-      const run = r.height - pin.clientHeight;
-      return run > 0 ? clamp(-r.top / run) : 0;
-    };
-
-    const paint = (p) => {
-      const f = frame(p, archScaleFor(pin.clientWidth, pin.clientHeight), reducedMotionQuery.matches);
-
-      if (el.s1) {
-        el.s1.style.transform = `translate3d(0,${f.s1Y.toFixed(3)}%,0) scale(${f.s1Scale.toFixed(4)})`;
-        el.s1.style.opacity = f.s1O.toFixed(3);
-        el.s1.style.visibility = f.s1O < 0.002 ? 'hidden' : '';
-      }
-      if (el.bg) el.bg.style.filter = blurStr(f.bgBlur);
-      if (el.wash) el.wash.style.opacity = f.wash.toFixed(3);
-
-      if (el.title) {
-        el.title.style.opacity = f.titleO.toFixed(3);
-        el.title.style.filter = blurStr(f.titleB);
-        el.title.style.transform = `translate3d(0,${f.titleY.toFixed(1)}px,0)`;
-      }
-      if (el.hero) {
-        el.hero.style.opacity = f.heroO.toFixed(3);
-        el.hero.style.filter = blurStr(f.heroB);
-        el.hero.style.transform = `translate3d(-50%,${f.heroY.toFixed(1)}px,0)`;
-        el.hero.style.visibility = f.heroO < 0.01 ? 'hidden' : '';
-      }
-      if (el.hint) {
-        el.hint.style.opacity = (1 - seg(p, 0, 0.04)).toFixed(3);
-      }
-      if (el.arch) {
-        el.arch.style.opacity = f.archO.toFixed(3);
-        el.arch.style.filter = blurStr(f.archB);
-        el.arch.style.transform = `translate3d(-50%,${f.archY.toFixed(1)}px,0)`;
-        el.arch.style.visibility = f.archO < 0.01 ? 'hidden' : 'visible';
-      }
-      if (el.s2) {
-        el.s2.style.opacity = f.s2O.toFixed(3);
-        el.s2.style.filter = blurStr(f.s2B);
-        el.s2.style.transform = `scale(${f.s2Scale.toFixed(4)})`;
-        el.s2.style.visibility = f.s2O < 0.002 ? 'hidden' : 'visible';
-      }
-      if (el.scrim) el.scrim.style.opacity = f.scrim.toFixed(3);
-      if (el.town) {
-        el.town.style.opacity = f.townO.toFixed(3);
-        el.town.style.filter = blurStr(f.townB);
-        el.town.style.transform = `translate3d(-50%,${f.townY.toFixed(1)}px,0)`;
-        el.town.style.visibility = f.townO < 0.01 ? 'hidden' : 'visible';
-      }
-      if (el.cards) {
-        el.cards.style.opacity = f.cardsO.toFixed(3);
-        el.cards.style.filter = blurStr(f.cardsB);
-        el.cards.style.visibility = f.cardsO < 0.01 ? 'hidden' : 'visible';
-      }
-      if (el.rowScroll) {
-        el.rowScroll.style.transform = `translate3d(${f.cardsX.toFixed(2)}vw,0,0)`;
-      }
-      if (el.exitFade) {
-        el.exitFade.style.opacity = f.exitO.toFixed(3);
-      }
-
-      if (f.section !== shownSection) {
-        shownSection = f.section;
-        stopButtons.forEach((btn) => {
-          btn.classList.toggle('on', Number(btn.getAttribute('data-act')) === shownSection);
-        });
-      }
-    };
-
-    const syncPastBridge = () => {
-      const rect = track.getBoundingClientRect();
-      const past = rect.bottom <= window.innerHeight * 0.55;
-      document.body.classList.toggle('past-bridge', past);
-    };
-
-    const tick = () => {
-      raf = 0;
-      const goal = getTarget();
-      cur = cur < 0 || reducedMotionQuery.matches ? goal : cur + (goal - cur) * 0.14;
-      if (Math.abs(goal - cur) < 0.0004) cur = goal;
-      paint(cur);
-      syncPastBridge();
-      if (cur !== goal) raf = requestAnimationFrame(tick);
-    };
-
-    const kick = () => {
-      syncPastBridge();
-      if (!raf) raf = requestAnimationFrame(tick);
-    };
-
-    tick();
-    window.addEventListener('scroll', kick, { passive: true });
-    window.addEventListener('resize', kick, { passive: true });
-    reducedMotionQuery.addEventListener('change', kick);
-
-    // Jump buttons inside the Stone Bridge stage
-    document.querySelectorAll('[data-stage-go]').forEach((btn) => {
-      btn.addEventListener('click', (e) => {
-        e.preventDefault();
-        const stopKey = btn.getAttribute('data-stage-go');
-        if (!stopKey || !(stopKey in STOPS)) return;
-        const r = track.getBoundingClientRect();
-        const run = r.height - pin.clientHeight;
-        const destY = Math.max(0, window.scrollY + r.top + STOPS[stopKey] * run + 2);
-        window.scrollTo({
-          top: destY,
-          behavior: reducedMotionQuery.matches ? 'auto' : 'smooth'
-        });
-      });
-    });
-
-    // Act 3 horizontal frosted cards arrow stepper
-    if (cardsRow && prevArrow && nextArrow) {
-      const cards = Array.from(cardsRow.children);
-      let slide = 0;
-
-      const getMaxSlide = () => {
-        if (!cards.length) return 0;
-        const cardWidth = cards[0].getBoundingClientRect().width;
-        const gap = parseFloat(window.getComputedStyle(cardsRow).gap) || 12;
-        const visibleApprox = Math.max(1, Math.floor((pin.clientWidth * 0.86) / (cardWidth + gap)));
-        return Math.max(1, cards.length - visibleApprox);
-      };
-
-      const renderSlide = () => {
-        const maxSlide = getMaxSlide();
-        slide = Math.min(slide, maxSlide);
-        cardsRow.style.transform = `translateX(calc((var(--cw) + var(--gap)) * ${-slide}))`;
-        prevArrow.disabled = slide === 0;
-        nextArrow.disabled = slide >= maxSlide;
-      };
-
-      prevArrow.addEventListener('click', () => {
-        slide = Math.max(0, slide - 1);
-        renderSlide();
-      });
-
-      nextArrow.addEventListener('click', () => {
-        slide = Math.min(getMaxSlide(), slide + 1);
-        renderSlide();
-      });
-
-      window.addEventListener('resize', renderSlide, { passive: true });
-      renderSlide();
-    }
-  };
-
-  initStoneBridgeStage();
-
-  // ==========================================================================
-  // 4. SCROLL SPY (HEADER PILL + TABLE OF CONTENTS)
+  // 3. SCROLL SPY (HEADER PILL + TABLE OF CONTENTS)
   // ==========================================================================
   const navLinks = document.querySelectorAll('.pill-nav-link[data-section], .toc-link[data-section]');
-  const trackedIds = ['travessia', 'sobre', 'exp', 'projetos', 'competencias', 'formacao', 'contato'];
+  const trackedIds = ['home', 'sobre', 'exp', 'projetos', 'competencias', 'formacao', 'contato'];
   const trackedEls = trackedIds
     .map((id) => document.getElementById(id))
     .filter(Boolean);
 
   const updateActiveSection = () => {
     const probeY = window.scrollY + 180;
-    let currentId = 'travessia';
+    let currentId = 'home';
 
     for (const el of trackedEls) {
       const top = el.getBoundingClientRect().top + window.scrollY;
@@ -370,7 +124,7 @@ document.addEventListener('DOMContentLoaded', () => {
   updateActiveSection();
 
   // ==========================================================================
-  // 5. SCROLL REVEAL SUAVE (BLUR-TO-SHARP)
+  // 4. SCROLL REVEAL SUAVE
   // ==========================================================================
   const revealEls = document.querySelectorAll('.reveal');
 
@@ -390,7 +144,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // ==========================================================================
-  // 6. CÓPIA RÁPIDA DE E-MAIL COM FEEDBACK VISUAL (TOAST)
+  // 5. CÓPIA RÁPIDA DE E-MAIL COM FEEDBACK VISUAL (TOAST)
   // ==========================================================================
   const emailToCopy = 'igor.carlos96@hotmail.com';
   const copyBtns = [
@@ -437,7 +191,7 @@ document.addEventListener('DOMContentLoaded', () => {
   copyBtns.forEach((btn) => btn.addEventListener('click', copyEmailToClipboard));
 
   // ==========================================================================
-  // 7. BOTÃO VOLTAR À PONTE & SMOOTH SCROLL
+  // 6. BOTÃO VOLTAR AO TOPO & SMOOTH SCROLL
   // ==========================================================================
   const backToTopBtn = document.getElementById('backToTopBtn');
   if (backToTopBtn) {
@@ -449,25 +203,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  const scrollToElement = (targetEl, targetId = '') => {
-    if (!targetEl) return;
-    if (targetId === '#travessia') {
-      window.scrollTo({
-        top: 0,
-        behavior: prefersReducedMotion ? 'auto' : 'smooth'
-      });
-      return;
-    }
-    const headerOffset = targetId === '#sobre' ? 24 : 80;
-    const elementPosition = targetEl.getBoundingClientRect().top;
-    const offsetPosition = Math.max(0, elementPosition + window.scrollY - headerOffset);
-
-    window.scrollTo({
-      top: offsetPosition,
-      behavior: prefersReducedMotion ? 'auto' : 'smooth'
-    });
-  };
-
   document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
     anchor.addEventListener('click', function (e) {
       const targetId = this.getAttribute('href');
@@ -476,13 +211,20 @@ document.addEventListener('DOMContentLoaded', () => {
       const targetEl = document.querySelector(targetId);
       if (targetEl) {
         e.preventDefault();
-        scrollToElement(targetEl, targetId);
+        const headerOffset = targetId === '#home' ? 120 : 80;
+        const elementPosition = targetEl.getBoundingClientRect().top;
+        const offsetPosition = Math.max(0, elementPosition + window.scrollY - headerOffset);
+
+        window.scrollTo({
+          top: offsetPosition,
+          behavior: prefersReducedMotion ? 'auto' : 'smooth'
+        });
       }
     });
   });
 
   // ==========================================================================
-  // 8. CARROSSEL ANIMADO DE PROJETOS (LOOP INFINITO, AUTOPLAY, SWIPE & DOTS)
+  // 7. CARROSSEL ANIMADO DE PROJETOS (LOOP INFINITO, AUTOPLAY, SWIPE & DOTS)
   // ==========================================================================
   const initProjectsCarousel = () => {
     const carousel = document.getElementById('projectsCarousel');
@@ -494,11 +236,11 @@ document.addEventListener('DOMContentLoaded', () => {
     const dotsWrap = document.getElementById('carouselDots');
     const counterEl = document.getElementById('carouselCounter');
 
-    if (!carousel || !viewport || !track) return null;
+    if (!carousel || !viewport || !track) return;
 
     const origSlides = Array.from(track.children);
     const total = origSlides.length;
-    if (total === 0) return null;
+    if (total === 0) return;
 
     const AUTOPLAY_MS = 4200;
     const CLONES = Math.min(2, total);
@@ -618,10 +360,9 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     const goToRealIndex = (targetLogical) => {
-      const normalized = ((targetLogical % total) + total) % total;
       const currentLogical = getLogicalIndex();
-      if (normalized === currentLogical) return;
-      moveBy(normalized - currentLogical);
+      if (targetLogical === currentLogical) return;
+      moveBy(targetLogical - currentLogical);
     };
 
     track.addEventListener('transitionend', (e) => {
@@ -832,30 +573,7 @@ document.addEventListener('DOMContentLoaded', () => {
     updateUI(true);
     syncPauseVisual();
     scheduleNextTick();
-
-    return {
-      jumpTo: (idx) => {
-        goToRealIndex(idx);
-        restartAutoplay();
-      }
-    };
   };
 
-  const carouselApi = initProjectsCarousel();
-
-  // Conecta os cards da Vitrine na Ponte diretamente ao carrossel completo em #projetos
-  if (carouselApi) {
-    const projetosSection = document.getElementById('projetos');
-    document.querySelectorAll('[data-jump-project]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const idx = Number(btn.getAttribute('data-jump-project'));
-        if (!Number.isNaN(idx)) {
-          carouselApi.jumpTo(idx);
-        }
-        if (projetosSection) {
-          scrollToElement(projetosSection, '#projetos');
-        }
-      });
-    });
-  }
+  initProjectsCarousel();
 });

@@ -70,15 +70,11 @@
     })();
   </script>
 
-  <!-- Typography & Icons (Gilda Display + Geist + Geist Mono + Font Awesome) -->
+  <!-- Typography & Icons (Geist + Geist Mono + Font Awesome) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Geist:wght@400;500;600;700&family=Gilda+Display&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-
-  <!-- Preload Key Bridge Visuals -->
-  <link rel="preload" as="image" href="images/bridge/hero.webp" />
-  <link rel="preload" as="image" href="images/bridge/bridge.webp" />
 
   <!-- Stylesheet -->
   <link rel="stylesheet" href="assets/css/main.css" />
@@ -87,7 +83,7 @@
 <body>
 
   <!-- Accessibility Skip Link -->
-  <a href="#sobre" class="skip-to-content">Pular para o conteúdo principal</a>
+  <a href="#main-content" class="skip-to-content">Pular para o conteúdo principal</a>
 
   <!-- Magic Portfolio Atmospheric Backdrop (Radial Dot Matrix + Subtle Cyan Ambient Glow) -->
   <div class="magic-backdrop" aria-hidden="true">
@@ -95,7 +91,7 @@
     <div class="backdrop-dots"></div>
   </div>
 
-  <!-- Top & Bottom Edge Blur Fade (Top fade activates smoothly past the cinematic bridge stage) -->
+  <!-- Top & Bottom Edge Blur Fade -->
   <div class="header-fade header-fade-top" aria-hidden="true"></div>
   <div class="header-fade header-fade-bottom" aria-hidden="true"></div>
 
@@ -108,7 +104,7 @@
 
     <nav class="header-pill-wrap" aria-label="Navegação Principal">
       <div class="header-pill">
-        <a href="#travessia" class="pill-nav-link pill-icon-only active" data-section="travessia" aria-label="Início (Travessia)" title="Início">
+        <a href="#home" class="pill-nav-link pill-icon-only active" data-section="home" aria-label="Início" title="Início">
           <i class="fa-solid fa-house" aria-hidden="true"></i>
         </a>
 
@@ -152,11 +148,11 @@
     </div>
   </header>
 
-  <!-- Left-Edge Minimal Table of Contents (Desktop >= 1280px, reveals after bridge stage) -->
+  <!-- Left-Edge Minimal Table of Contents (Desktop >= 1280px) -->
   <aside class="toc-rail" aria-label="Índice da página">
-    <a href="#travessia" class="toc-link active" data-section="travessia">
+    <a href="#home" class="toc-link active" data-section="home">
       <span class="toc-line" aria-hidden="true"></span>
-      <span class="toc-text">Travessia</span>
+      <span class="toc-text">Introdução</span>
     </a>
     <a href="#sobre" class="toc-link" data-section="sobre">
       <span class="toc-line" aria-hidden="true"></span>
@@ -184,301 +180,11 @@
     </a>
   </aside>
 
-  <!-- ========================================================================
-       STONE BRIDGE PINNED CAMERA STAGE (Keystone Crossing Choreography)
-       ======================================================================== -->
-  <section id="travessia" class="kx-track" aria-label="Introdução cinematográfica — Travessia da Ponte">
-    <div class="kx-pin" id="kxPin">
-      <!-- Scene 1: Stone Arch Bridge + Blur/Cyan Atmospheric Valley Wash -->
-      <div class="kx-scene kx-s1">
-        <img class="kx-bg" src="images/bridge/hero.webp" alt="Ponte em arco de pedra entre duas torres sobre um rio azul-turquesa" width="1536" height="1024" draggable="false" />
-        <div class="kx-wash" aria-hidden="true"></div>
-        <img class="kx-br" src="images/bridge/bridge.webp" alt="" width="1536" height="1024" draggable="false" />
-      </div>
-
-      <!-- Scene 2: Riverside Town Reveal Through the Arch -->
-      <div class="kx-scene kx-s2" aria-hidden="true">
-        <img src="images/bridge/town.webp" alt="Cidade histórica à beira do rio turquesa" width="1536" height="1024" draggable="false" loading="eager" />
-        <div class="kx-scrim"></div>
-      </div>
-
-      <!-- Atmospheric Overlays & Bottom Seamless Exit Blend -->
-      <div class="kx-shade" aria-hidden="true"></div>
-      <div class="kx-dots-overlay" aria-hidden="true"></div>
-      <div class="kx-exit-fade" aria-hidden="true"></div>
-
-      <!-- Act 0: Display Title & Hero Intro Inside the Arch -->
-      <h1 class="kx-title" aria-label="Igor Carlos Dias">IGOR DIAS</h1>
-
-      <div class="kx-hero">
-        <div class="kx-avail-badge">
-          <span class="status-ping" aria-hidden="true"></span>
-          <span>Analista de Sistemas MES &amp; Back-End</span>
-        </div>
-        <p>Transformo regras de negócio e processos industriais em sistemas confiáveis, APIs REST e automações escaláveis.</p>
-        <div class="kx-chips">
-          <button type="button" class="kx-chip" data-stage-go="bridge">A Ponte</button>
-          <button type="button" class="kx-chip" data-stage-go="town">Ecossistema</button>
-          <button type="button" class="kx-chip" data-stage-go="work">Vitrine (07)</button>
-          <a class="kx-chip kx-chip-accent" href="#sobre">Portfólio completo ↓</a>
-        </div>
-      </div>
-
-      <div class="kx-hint" aria-hidden="true">Scroll</div>
-
-      <!-- Act 1: Inside the Bridge Arch — Science meets Engineering -->
-      <div class="kx-copy kx-arch">
-        <h2>
-          Onde ciência
-          <br />
-          e código se cruzam.
-        </h2>
-        <p>
-          Da base investigativa em Ciências Biológicas à operação 24/7 de Sistemas MES — cada entrega une rigor analítico, SQL Server e software em produção.
-        </p>
-        <div class="kx-stats">
-          <div>
-            <b>10</b>
-            <span>
-              Anos em TI &amp;
-              <br />
-              suporte enterprise
-            </span>
-          </div>
-          <div>
-            <b>24/7</b>
-            <span>
-              Sistemas MES &amp;
-              <br />
-              chão de fábrica
-            </span>
-          </div>
-          <div>
-            <b>07</b>
-            <span>
-              Projetos web &amp;
-              <br />
-              automações reais
-            </span>
-          </div>
-        </div>
-      </div>
-
-      <!-- Act 2: Across the Bridge — Town Skyline & Architecture Copy -->
-      <div class="kx-copy kx-town">
-        <h2>
-          Software pensado
-          <br />
-          para atravessar ciclos.
-        </h2>
-        <p>
-          Integrações entre ERP e produção com REST APIs e Node-RED, back-end em Python &amp; FastAPI, containers Docker e aplicações interativas.
-        </p>
-        <div class="kx-town-actions">
-          <button type="button" class="kx-pill" data-stage-go="work">
-            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
-            Explorar vitrine
-          </button>
-          <a class="kx-pill kx-pill-ghost" href="images/curriculo.pdf" target="_blank" rel="noopener noreferrer">
-            <i class="fa-solid fa-file-arrow-down" aria-hidden="true"></i>
-            Currículo PDF
-          </a>
-        </div>
-      </div>
-
-      <!-- Act 3: Frosted Glass Project Cards Sliding Over the Town -->
-      <div class="kx-cards">
-        <div class="kx-row-scroll" id="kxRowScroll">
-          <div class="kx-row" id="kxCardsRow">
-
-          <!-- Card 1: Controla Conta -->
-          <article class="kx-card">
-            <div class="kx-card-top">
-              <small>Finanças pessoais</small>
-              <span class="kx-card-thumb">
-                <img src="images/controlaconta.webp" alt="Controla Conta" width="88" height="56" loading="lazy" />
-              </span>
-            </div>
-            <h3>Controla Conta</h3>
-            <p>Regra 60/30/10 com leitura automática de faturas Nubank e categorização via Gemini AI.</p>
-            <div class="kx-card-foot">
-              <span class="kx-card-stack">Python · SQLite · IA</span>
-              <div class="kx-card-links">
-                <a href="https://controlaconta.vercel.app/" target="_blank" rel="noopener noreferrer">Abrir ↗</a>
-                <button type="button" data-jump-project="0">Detalhes ↓</button>
-              </div>
-            </div>
-          </article>
-
-          <!-- Card 2: BioAtlas -->
-          <article class="kx-card">
-            <div class="kx-card-top">
-              <small>Ciência cidadã</small>
-              <span class="kx-card-thumb">
-                <img src="images/densidade_demografica.webp" alt="BioAtlas" width="88" height="56" loading="lazy" />
-              </span>
-            </div>
-            <h3>BioAtlas</h3>
-            <p>Mapa interativo global de biodiversidade integrado aos registros abertos da API iNaturalist.</p>
-            <div class="kx-card-foot">
-              <span class="kx-card-stack">FastAPI · Leaflet</span>
-              <div class="kx-card-links">
-                <a href="https://densidade-demografica.vercel.app/" target="_blank" rel="noopener noreferrer">Demo ↗</a>
-                <button type="button" data-jump-project="1">Detalhes ↓</button>
-              </div>
-            </div>
-          </article>
-
-          <!-- Card 3: Rastreador ISS -->
-          <article class="kx-card">
-            <div class="kx-card-top">
-              <small>Tempo real · Espaço</small>
-              <span class="kx-card-thumb">
-                <img src="images/rastreador_iss.webp" alt="Rastreador da Estação Espacial" width="88" height="56" loading="lazy" />
-              </span>
-            </div>
-            <h3>Rastreador da ISS</h3>
-            <p>Telemetria orbital em tempo real exibindo posição, altitude, velocidade e rota da estação.</p>
-            <div class="kx-card-foot">
-              <span class="kx-card-stack">React · Leaflet</span>
-              <div class="kx-card-links">
-                <a href="https://rastreador-satelites.vercel.app/" target="_blank" rel="noopener noreferrer">Demo ↗</a>
-                <button type="button" data-jump-project="2">Detalhes ↓</button>
-              </div>
-            </div>
-          </article>
-
-          <!-- Card 4: Game Launcher -->
-          <article class="kx-card">
-            <div class="kx-card-top">
-              <small>Aplicação completa</small>
-              <span class="kx-card-thumb">
-                <img src="images/gamelauncher.webp" alt="Game Launcher" width="88" height="56" loading="lazy" />
-              </span>
-            </div>
-            <h3>Game Launcher</h3>
-            <p>Hub centralizado para biblioteca de jogos com status em execução e capas SteamGridDB.</p>
-            <div class="kx-card-foot">
-              <span class="kx-card-stack">React · Node · Express</span>
-              <div class="kx-card-links">
-                <a href="https://game-launcher-demo.vercel.app/" target="_blank" rel="noopener noreferrer">Demo ↗</a>
-                <button type="button" data-jump-project="3">Detalhes ↓</button>
-              </div>
-            </div>
-          </article>
-
-          <!-- Card 5: Battle Fatigue -->
-          <article class="kx-card">
-            <div class="kx-card-top">
-              <small>Unreal Engine Mod</small>
-              <span class="kx-card-thumb">
-                <img src="images/battle_fatigue.webp" alt="Battle Fatigue" width="88" height="56" loading="lazy" />
-              </span>
-            </div>
-            <h3>Battle Fatigue</h3>
-            <p>Mod de postura dinâmica por baixo HP em Dragon Ball: Sparking! ZERO usando Lua e UE4SS.</p>
-            <div class="kx-card-foot">
-              <span class="kx-card-stack">Lua · UE4SS · Python</span>
-              <div class="kx-card-links">
-                <a href="https://gamebanana.com/mods/745896" target="_blank" rel="noopener noreferrer">Mod ↗</a>
-                <button type="button" data-jump-project="4">Detalhes ↓</button>
-              </div>
-            </div>
-          </article>
-
-          <!-- Card 6: eBirdNotification -->
-          <article class="kx-card">
-            <div class="kx-card-top">
-              <small>Automação · Natureza</small>
-              <span class="kx-card-thumb">
-                <img src="images/notifi_ebird.webp" alt="eBirdNotification" width="88" height="56" loading="lazy" />
-              </span>
-            </div>
-            <h3>eBirdNotification</h3>
-            <p>Monitoramento automatizado de avistamentos ornitológicos com alertas instantâneos no Telegram.</p>
-            <div class="kx-card-foot">
-              <span class="kx-card-stack">Python · Telegram API</span>
-              <div class="kx-card-links">
-                <a href="https://github.com/IgorCarlosDias/eBirdNotification" target="_blank" rel="noopener noreferrer">Código ↗</a>
-                <button type="button" data-jump-project="5">Detalhes ↓</button>
-              </div>
-            </div>
-          </article>
-
-          <!-- Card 7: Corpo e Vida -->
-          <article class="kx-card">
-            <div class="kx-card-top">
-              <small>Site institucional</small>
-              <span class="kx-card-thumb">
-                <img src="images/corpoevida.webp" alt="Corpo e Vida" width="88" height="56" loading="lazy" />
-              </span>
-            </div>
-            <h3>Corpo e Vida</h3>
-            <p>Interface leve e responsiva focada em performance móvel e apresentação clara de serviços.</p>
-            <div class="kx-card-foot">
-              <span class="kx-card-stack">HTML5 · Sass · JS</span>
-              <div class="kx-card-links">
-                <a href="https://corpoevida.vercel.app/" target="_blank" rel="noopener noreferrer">Demo ↗</a>
-                <button type="button" data-jump-project="6">Detalhes ↓</button>
-              </div>
-            </div>
-          </article>
-
-          <!-- Card 8: Open Slot -->
-          <article class="kx-card kx-card-open">
-            <div class="kx-card-top">
-              <small>Próximo capítulo</small>
-              <span class="kx-card-icon-badge" aria-hidden="true">
-                <i class="fa-regular fa-paper-plane"></i>
-              </span>
-            </div>
-            <h3>Seu próximo sistema</h3>
-            <p>Aberto a desafios como Analista de Sistemas, Integrações MES/ERP ou Back-End Python.</p>
-            <div class="kx-card-foot">
-              <span class="kx-card-stack">São Paulo · Remoto</span>
-              <div class="kx-card-links">
-                <a href="#contato">Vamos conversar →</a>
-              </div>
-            </div>
-          </article>
-
-          </div>
-        </div>
-
-        <div class="kx-arrows">
-          <button type="button" id="kxPrev" aria-label="Projeto anterior na vitrine" disabled>
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
-          </button>
-          <button type="button" id="kxNext" aria-label="Próximo projeto na vitrine">
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-          </button>
-          <a href="#projetos" class="kx-all-projects-btn">
-            Ver carrossel completo <i class="fa-solid fa-arrow-down" aria-hidden="true"></i>
-          </a>
-        </div>
-      </div>
-
-      <!-- Camera Act Navigation HUD -->
-      <div class="kx-stage-hud" aria-label="Atos da travessia">
-        <div class="kx-links">
-          <button type="button" class="kx-stop-btn on" data-stage-go="intro" data-act="0">01 Intro</button>
-          <button type="button" class="kx-stop-btn" data-stage-go="bridge" data-act="1">02 Ponte</button>
-          <button type="button" class="kx-stop-btn" data-stage-go="town" data-act="2">03 Cidade</button>
-          <button type="button" class="kx-stop-btn" data-stage-go="work" data-act="3">04 Vitrine</button>
-        </div>
-        <span class="kx-hud-sep" aria-hidden="true"></span>
-        <a href="#sobre" class="kx-skip-stage">Portfólio ↓</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ========================================================================
-       MAIN EDITORIAL PORTFOLIO SHELL (Magic Portfolio / Once UI)
-       ======================================================================== -->
+  <!-- Main Content Wrapper -->
   <main id="main-content" class="page-shell">
 
-    <!-- Profile / Sobre Section (Magic Portfolio About + Home Fusion) -->
-    <section class="hero-section" id="sobre" aria-label="Perfil e Sobre mim">
+    <!-- Hero / Profile Section (Magic Portfolio About + Home Fusion) -->
+    <header class="hero-section" id="home">
       <div class="profile-layout">
 
         <!-- Sticky Avatar Rail (Left) -->
@@ -520,7 +226,7 @@
             </a>
           </div>
 
-          <h2 class="hero-name reveal" style="--d:60ms">Igor Carlos Dias</h2>
+          <h1 class="hero-name reveal" style="--d:60ms">Igor Carlos Dias</h1>
 
           <!-- Social & Action Pills -->
           <div class="social-pills reveal" style="--d:110ms">
@@ -542,18 +248,14 @@
           </div>
 
           <!-- Sobre (Introduction Block) -->
-          <div class="intro-block reveal" style="--d:160ms">
+          <section id="sobre" class="intro-block reveal" style="--d:160ms" aria-label="Sobre mim">
             <p>
               Olá! Me chamo <strong>Igor Carlos Dias</strong>, sou profissional de Tecnologia da Informação com <strong>10 anos de experiência</strong> na área e atuação entre <strong>bancos de dados, integração de sistemas, desenvolvimento de software, infraestrutura e redes</strong>.
             </p>
-          </div>
+          </section>
         </div>
       </div>
-    </section>
-
-    <div class="section-divider" aria-hidden="true">
-      <span class="divider-line"></span>
-    </div>
+    </header>
 
     <!-- Work Experience Section -->
     <section id="exp" class="content-section">
@@ -1116,7 +818,7 @@
       </div>
     </section>
 
-    <!-- Contact Surface Banner + Keystone Closing Crossing -->
+    <!-- Contact Surface Banner (Magic Portfolio Newsletter Card Style) -->
     <section id="contato" class="content-section contact-section">
       <div class="section-shell">
         <div class="magic-contact-card reveal">
@@ -1124,25 +826,12 @@
           <div class="card-dots-fx" aria-hidden="true"></div>
 
           <div class="contact-inner">
-            <div class="contact-crossing-head">
-              <div class="contact-header">
-                <span class="section-eyebrow">Rotas &bull; Contato</span>
-                <h2 class="contact-title kx-serif-heading">
-                  Vamos planejar a
-                  <br />
-                  próxima travessia.
-                </h2>
-              </div>
-              <div class="contact-crossing-aside">
-                <p class="contact-desc">
-                  Aberto a oportunidades como Analista de Sistemas e Desenvolvedor Back-End. Fique à vontade para entrar em contato por qualquer um dos canais abaixo.
-                </p>
-                <div class="kx-clients" aria-label="Empresas na trajetória">
-                  <span>GTR Consultoria</span>
-                  <span>Dell Technologies</span>
-                  <span>Hewlett Packard</span>
-                </div>
-              </div>
+            <div class="contact-header">
+              <span class="section-eyebrow">Contato</span>
+              <h2 class="contact-title">Vamos conversar?</h2>
+              <p class="contact-desc">
+                Aberto a oportunidades como Analista de Sistemas e Desenvolvedor Back-End. Fique à vontade para entrar em contato por qualquer um dos canais abaixo.
+              </p>
             </div>
 
             <div class="contact-grid">
@@ -1180,19 +869,12 @@
             </div>
           </div>
         </div>
-
-        <!-- Keystone Panoramic River-Town Closing Photo Strip -->
-        <div class="kx-photo reveal" style="--d:90ms">
-          <img src="images/bridge/town.webp" alt="Vista panorâmica da cidade ribeirinha ao atravessar a ponte" width="1536" height="1024" loading="lazy" draggable="false" />
-          <div class="kx-photo-scrim" aria-hidden="true"></div>
-          <span>Do método científico à engenharia em produção.</span>
-        </div>
       </div>
     </section>
 
   </main>
 
-  <!-- Minimal Magic Portfolio + Bridge Footer -->
+  <!-- Minimal Magic Portfolio Footer -->
   <footer class="magic-footer">
     <div class="footer-shell">
       <p class="footer-copy">
@@ -1211,8 +893,8 @@
         <a href="mailto:igor.carlos96@hotmail.com" class="footer-icon-btn" aria-label="E-mail" title="E-mail">
           <i class="fa-regular fa-envelope" aria-hidden="true"></i>
         </a>
-        <button type="button" id="backToTopBtn" class="back-top-btn" aria-label="Voltar ao início da travessia">
-          <i class="fa-solid fa-arrow-up" aria-hidden="true"></i> Voltar à ponte
+        <button type="button" id="backToTopBtn" class="back-top-btn" aria-label="Voltar ao início da página">
+          <i class="fa-solid fa-arrow-up" aria-hidden="true"></i> Topo
         </button>
       </div>
     </div>
