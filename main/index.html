@@ -63,7 +63,7 @@
         var theme = (saved === 'light' || saved === 'dark') ? saved : 'dark';
         document.documentElement.setAttribute('data-theme', theme);
         var meta = document.getElementById('themeColorMeta');
-        if (meta) meta.setAttribute('content', theme === 'light' ? '#ebedf0' : '#000000');
+        if (meta) meta.setAttribute('content', theme === 'light' ? '#cfd4dc' : '#000000');
         var savedLang = localStorage.getItem('portfolio-lang');
         var lang = (savedLang === 'en' || savedLang === 'pt') ? savedLang : 'pt';
         document.documentElement.setAttribute('data-lang', lang);

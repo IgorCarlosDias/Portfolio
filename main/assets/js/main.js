@@ -292,7 +292,7 @@ document.addEventListener('DOMContentLoaded', () => {
     document.documentElement.setAttribute('data-theme', resolved);
 
     if (themeColorMeta) {
-      themeColorMeta.setAttribute('content', resolved === 'light' ? '#ebedf0' : '#000000');
+      themeColorMeta.setAttribute('content', resolved === 'light' ? '#cfd4dc' : '#000000');
     }
     if (themeToggleIcon) {
       themeToggleIcon.className = resolved === 'dark' ? 'fa-solid fa-sun' : 'fa-solid fa-moon';

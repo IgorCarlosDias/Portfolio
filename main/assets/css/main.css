@@ -55,17 +55,17 @@
 }
 
 [data-theme="light"] {
-  --page-bg: #ebedf0;
-  --surface-bg: rgba(255, 255, 255, 0.72);
-  --surface-card: rgba(255, 255, 255, 0.88);
-  --surface-solid: #f4f5f7;
-  --surface-hover: rgba(9, 9, 11, 0.05);
-  --pill-bg: rgba(244, 245, 247, 0.86);
-  --pill-active-bg: rgba(8, 145, 178, 0.12);
+  --page-bg: #cfd4dc;
+  --surface-bg: rgba(255, 255, 255, 0.45);
+  --surface-card: rgba(238, 240, 244, 0.78);
+  --surface-solid: #dfe3e8;
+  --surface-hover: rgba(9, 9, 11, 0.06);
+  --pill-bg: rgba(226, 230, 236, 0.88);
+  --pill-active-bg: rgba(8, 145, 178, 0.14);
 
-  --border-weak: rgba(9, 9, 11, 0.08);
-  --border-medium: rgba(9, 9, 11, 0.14);
-  --border-strong: rgba(9, 9, 11, 0.24);
+  --border-weak: rgba(9, 9, 11, 0.11);
+  --border-medium: rgba(9, 9, 11, 0.18);
+  --border-strong: rgba(9, 9, 11, 0.28);
 
   --text-strong: #09090b;
   --text-default: #27272a;
