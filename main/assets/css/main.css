@@ -584,45 +584,11 @@ h1, h2, h3, h4 {
   border-color: var(--brand);
 }
 
-.featured-badge-subtle {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.65rem;
-  padding: 7px 13px;
-  border-radius: 999px;
-  background: var(--surface-bg);
-  border: 1px solid var(--border-weak);
-  font-size: 0.8rem;
-  color: var(--text-default);
-  transition: border-color var(--t-fast), background-color var(--t-fast);
-}
-.featured-badge-subtle:hover {
-  border-color: var(--border-medium);
-  background: var(--surface-hover);
-}
-.badge-sep {
-  width: 1px;
-  height: 14px;
-  background: var(--border-medium);
-}
-.badge-accent {
-  color: var(--brand-text);
-  font-weight: 500;
-}
-
 .hero-name {
   font-size: clamp(2.55rem, 5.2vw, 3.85rem);
   font-weight: 700;
   letter-spacing: -0.04em;
   line-height: 1.05;
-}
-
-.hero-role {
-  margin-top: 0.55rem;
-  font-size: clamp(1.15rem, 2.2vw, 1.48rem);
-  font-weight: 400;
-  letter-spacing: -0.015em;
-  color: var(--text-weak);
 }
 
 /* Social / Action Pills Row */
@@ -672,52 +638,13 @@ h1, h2, h3, h4 {
   transform: translateX(3px);
 }
 
-.hero-lead {
-  margin-top: 1.65rem;
-  font-size: 1.12rem;
-  line-height: 1.68;
-  color: var(--text-strong);
-}
-
 .intro-block {
-  margin-top: 1.15rem;
+  margin-top: 1.65rem;
   display: grid;
   gap: 0.95rem;
   color: var(--text-default);
-  font-size: 0.98rem;
-  line-height: 1.72;
-}
-
-/* Compact Metric Strip */
-.highlights-strip {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  margin-top: 2.1rem;
-  background: var(--surface-bg);
-  border: 1px solid var(--border-weak);
-  border-radius: var(--radius-m);
-  overflow: hidden;
-}
-
-.highlight-cell {
-  padding: 1.05rem 1.1rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.2rem;
-}
-.highlight-cell + .highlight-cell {
-  border-left: 1px solid var(--border-weak);
-}
-.highlight-value {
-  font-size: 1.05rem;
-  font-weight: 600;
-  color: var(--text-strong);
-  letter-spacing: -0.02em;
-}
-.highlight-desc {
-  font-size: 0.78rem;
-  line-height: 1.4;
-  color: var(--text-weak);
+  font-size: 1.06rem;
+  line-height: 1.7;
 }
 
 /* ==========================================================================
@@ -1545,15 +1472,6 @@ h1, h2, h3, h4 {
   .social-pills {
     justify-content: center;
   }
-  .intro-block {
-    text-align: left;
-  }
-  .highlights-strip {
-    grid-template-columns: repeat(2, 1fr);
-    text-align: left;
-  }
-  .highlight-cell:nth-child(3) { border-left: none; }
-  .highlight-cell:nth-child(n+3) { border-top: 1px solid var(--border-weak); }
 
   .projects-carousel {
     --cards-per-view: 1;
@@ -1625,11 +1543,6 @@ h1, h2, h3, h4 {
 
 @media (max-width: 520px) {
   .page-shell { padding: 0 1rem; }
-  .highlights-strip { grid-template-columns: 1fr; }
-  .highlight-cell + .highlight-cell {
-    border-left: none;
-    border-top: 1px solid var(--border-weak);
-  }
   .exp-entry,
   .studies-list,
   .pillars-panel,
