@@ -55,13 +55,13 @@
 }
 
 [data-theme="light"] {
-  --page-bg: #fafafa;
-  --surface-bg: rgba(255, 255, 255, 0.78);
-  --surface-card: rgba(255, 255, 255, 0.86);
-  --surface-solid: #ffffff;
-  --surface-hover: rgba(9, 9, 11, 0.04);
-  --pill-bg: rgba(255, 255, 255, 0.82);
-  --pill-active-bg: rgba(9, 9, 11, 0.08);
+  --page-bg: #ebedf0;
+  --surface-bg: rgba(255, 255, 255, 0.72);
+  --surface-card: rgba(255, 255, 255, 0.88);
+  --surface-solid: #f4f5f7;
+  --surface-hover: rgba(9, 9, 11, 0.05);
+  --pill-bg: rgba(244, 245, 247, 0.86);
+  --pill-active-bg: rgba(8, 145, 178, 0.12);
 
   --border-weak: rgba(9, 9, 11, 0.08);
   --border-medium: rgba(9, 9, 11, 0.14);
