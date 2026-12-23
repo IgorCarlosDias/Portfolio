@@ -1,57 +1,28 @@
 /**
- * Portfólio Profissional - Igor Carlos Dias
- * JavaScript Vanilla ES6+ (Zero Dependências)
- * Inspirado no Magic Portfolio (Once UI):
- * - Alternância de tema Dark/Light persistente
- * - Relógio em tempo real no fuso America/Sao_Paulo
- * - Scroll Spy sincronizado entre header pill e Table of Contents
- * - Scroll Reveal suave e cópia de e-mail com toast
- * - Carrossel animado de projetos (loop infinito, autoplay, swipe e dots)
+ * Portfólio - Igor Carlos Dias
+ * JavaScript puro, sem dependências:
+ * tema, idioma, menu lateral, fundo WebGL, abas, projetos,
+ * rolagem suave, linha do tempo e formulário que monta um e-mail.
  */
-
 document.addEventListener('DOMContentLoaded', () => {
   'use strict';
 
-  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $ = (id) => document.getElementById(id);
+  const root = document.documentElement;
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const EMAIL = 'igor.carlos96@hotmail.com';
+
+  const store = (key, value) => {
+    try {
+      localStorage.setItem(key, value);
+    } catch (e) {
+      // Storage bloqueado: a preferência vale só para esta visita
+    }
+  };
 
   // ==========================================================================
-  // 1. ANO ATUAL DINÂMICO & RELÓGIO EM SÃO PAULO
+  // 1. TEXTOS (PT / EN)
   // ==========================================================================
-  const yearEl = document.getElementById('currentYear');
-  if (yearEl) {
-    yearEl.textContent = new Date().getFullYear();
-  }
-
-  const clockEl = document.getElementById('liveClock');
-  if (clockEl) {
-    const timeFormatter = new Intl.DateTimeFormat('pt-BR', {
-      timeZone: 'America/Sao_Paulo',
-      hour: '2-digit',
-      minute: '2-digit',
-      second: '2-digit',
-      hour12: false
-    });
-
-    const updateClock = () => {
-      const now = new Date();
-      clockEl.textContent = timeFormatter.format(now);
-      clockEl.setAttribute('datetime', now.toISOString());
-    };
-
-    updateClock();
-    setInterval(updateClock, 1000);
-  }
-
-  // ==========================================================================
-  // 2. THEME SWITCHER (DARK AMOLED / LIGHT) & LANGUAGE SLIDE (PT / EN)
-  // ==========================================================================
-  const themeToggleBtn = document.getElementById('themeToggleBtn');
-  const themeToggleIcon = document.getElementById('themeToggleIcon');
-  const themeColorMeta = document.getElementById('themeColorMeta');
-  const langSlideBtn = document.getElementById('langSlideBtn');
-
-  let currentLang = document.documentElement.getAttribute('data-lang') === 'en' ? 'en' : 'pt';
-
   const I18N = {
     pt: {
       'doc.title': 'Igor Carlos Dias | Analista de Sistemas & Desenvolvedor Back-End',
@@ -60,11 +31,9 @@ document.addEventListener('DOMContentLoaded', () => {
       'nav.about': 'Sobre',
       'nav.exp': 'Experiência',
       'nav.projects': 'Projetos',
-      'nav.skills': 'Skills',
+      'nav.skills': 'Competências',
       'nav.edu': 'Formação',
       'nav.contact': 'Contato',
-      'toc.intro': 'Introdução',
-      'toc.skills': 'Competências',
       'rail.location': 'São Paulo, Brasil',
       'rail.available': 'Disponível para oportunidades',
       'lang.pt': 'Português',
@@ -73,10 +42,7 @@ document.addEventListener('DOMContentLoaded', () => {
       'lang.en.level': 'Intermediário • Leitura técnica e documentação',
       'hero.resume': 'Baixar currículo (PDF)',
       'hero.copyEmail': 'Copiar e-mail',
-      'hero.viewProjects': 'Ver projetos',
       'about.body': 'Olá! Me chamo <strong>Igor Carlos Dias</strong>, sou profissional de Tecnologia da Informação com <strong>+5 anos de experiência</strong> na área e atuação entre <strong>bancos de dados, integração de sistemas, desenvolvimento de software, infraestrutura e redes</strong>.',
-      'exp.eyebrow': 'Trajetória',
-      'exp.title': 'Experiência profissional',
       'exp.subtitle': 'Atuação em infraestrutura corporativa, suporte enterprise e implantação de sistemas de manufatura.',
       'exp.current': 'Atual',
       'exp.gtr.role': 'Analista de Sistemas MES • São Paulo, SP',
@@ -107,12 +73,9 @@ document.addEventListener('DOMContentLoaded', () => {
       'tag.os': 'Sistemas Operacionais',
       'tag.remoteSupport': 'Suporte Remoto',
       'tag.incMgmt': 'Gestão de Incidentes',
-      'proj.eyebrow': 'Trabalho & Estudo de Caso',
-      'proj.title': 'Projetos em destaque',
       'proj.subtitle': 'Aplicações reais criadas para resolver problemas concretos. Onde há demonstração online, você pode testar na hora.',
       'proj.visit': 'Acessar projeto',
       'proj.download': 'Baixar',
-      'proj.discuss': 'Falar sobre o projeto',
       'proj.demo': 'Testar demo',
       'proj.code': 'Código',
       'proj.repo': 'Ver repositório',
@@ -132,8 +95,6 @@ document.addEventListener('DOMContentLoaded', () => {
       'proj.eb.desc': 'Envia <strong>alertas no Telegram</strong> quando uma ave é avistada na região escolhida, usando os dados públicos do eBird (Cornell Lab of Ornithology).',
       'proj.cv.kind': 'Site institucional',
       'proj.cv.desc': 'Site para uma academia, com <strong>design responsivo</strong> e carregamento rápido, pensado para funcionar bem tanto no celular quanto no computador.',
-      'skills.eyebrow': 'Stack & Especialidades',
-      'skills.title': 'Principais competências',
       'skills.subtitle': 'Tecnologias, bancos de dados, ferramentas industriais e práticas aplicadas em produção.',
       'skills.g1.title': 'Programação & dados',
       'skills.g1.desc': 'Desenvolvimento back-end, modelagem relacional/NoSQL, APIs REST e integração com IA.',
@@ -142,9 +103,6 @@ document.addEventListener('DOMContentLoaded', () => {
       'skills.g3.desc': 'Interfaces web responsivas, painéis em tempo real e mapas georreferenciados.',
       'skills.g4.title': 'Infraestrutura & métodos',
       'skills.g4.desc': 'Observabilidade, redes corporativas, bancos na nuvem e entrega ágil orientada a SLA.',
-      'edu.eyebrow': 'Formação',
-      'edu.title': 'Formação acadêmica & pilares',
-      'edu.subtitle': 'A combinação entre tecnologia da informação e a visão científica da natureza.',
       'edu.s1.meta': 'Tecnologia • 2023 — 2025',
       'edu.s1.title': 'Análise e Desenvolvimento de Sistemas',
       'edu.s1.school': 'USJT • Universidade São Judas Tadeu',
@@ -158,17 +116,45 @@ document.addEventListener('DOMContentLoaded', () => {
       'edu.s3.school': 'UNINOVE • Universidade Nove de Julho',
       'edu.s3.desc': 'Método científico, estatística aplicada e pensamento crítico para resolver problemas com evidências.',
       'edu.langs': 'Idiomas',
-      'edu.pillars': 'Pilares de atuação',
       'edu.p1': '<strong>Rigor investigativo:</strong> facilidade para encontrar a causa de problemas complexos em infraestrutura e código.',
       'edu.p2': '<strong>Resiliência em missão crítica:</strong> experiência com sistemas que operam 24/7 em linhas de produção.',
       'edu.p3': '<strong>Aprendizado contínuo:</strong> foco constante em novas tecnologias e padrões de arquitetura.',
-      'contact.eyebrow': 'Contato',
       'contact.title': 'Vamos conversar?',
       'contact.desc': 'Aberto a oportunidades como Analista de Sistemas e Desenvolvedor Back-End. Fique à vontade para entrar em contato por qualquer um dos canais abaixo.',
-      'contact.clipboard': 'Área de transferência',
-      'footer.top': 'Topo',
       'footer.topAria': 'Voltar ao início da página',
-      'toast.copied': 'E-mail copiado para a área de transferência!'
+      'toast.copied': 'E-mail copiado para a área de transferência!',
+      'menu.title': 'Navegação',
+      'menu.open': 'Abrir menu',
+      'menu.close': 'Fechar menu',
+      'footer.social': 'Redes',
+      'hero.role': 'Analista de Sistemas MES e Desenvolvedor Back-End',
+      'hero.talk': 'Fale comigo',
+      'hero.rot': 'Trabalho com',
+      'hero.rot.1': 'SQL Server',
+      'hero.rot.2': 'integração MES e ERP',
+      'hero.rot.3': 'Python e APIs REST',
+      'hero.rot.4': 'Node-RED e automação',
+      'about.tabs': 'Sobre mim',
+      'about.summary': 'Resumo',
+      'about.pillars': 'Pilares',
+      'about.photo': 'Retrato de Igor Carlos Dias',
+      'proj.all': 'Ver todos os projetos',
+      'proj.less': 'Mostrar menos projetos',
+      'proj.more.title': 'Mais código no GitHub',
+      'proj.more.desc': 'Veja os outros repositórios públicos no meu perfil.',
+      'proj.more.cta': 'Abrir perfil',
+      'form.step': 'Passo',
+      'form.name': 'Qual é o seu nome?',
+      'form.subject': 'Sobre o que quer falar?',
+      'form.message': 'Escreva sua mensagem',
+      'form.next': 'Continuar',
+      'form.back': 'Voltar',
+      'form.open': 'Abrir no e-mail',
+      'form.hint': 'Nada é enviado por aqui. O último passo abre o seu aplicativo de e‑mail com a mensagem pronta.',
+      'form.required': 'Preencha este campo para continuar.',
+      'theme.toLight': 'Alternar para modo claro',
+      'theme.toDark': 'Alternar para modo escuro',
+      'lang.switch': 'Traduzir portfólio para inglês'
     },
     en: {
       'doc.title': 'Igor Carlos Dias | Systems Analyst & Back-End Developer',
@@ -180,8 +166,6 @@ document.addEventListener('DOMContentLoaded', () => {
       'nav.skills': 'Skills',
       'nav.edu': 'Education',
       'nav.contact': 'Contact',
-      'toc.intro': 'Introduction',
-      'toc.skills': 'Skills',
       'rail.location': 'São Paulo, Brazil',
       'rail.available': 'Available for opportunities',
       'lang.pt': 'Portuguese',
@@ -190,10 +174,7 @@ document.addEventListener('DOMContentLoaded', () => {
       'lang.en.level': 'Intermediate • Technical reading & documentation',
       'hero.resume': 'Download Resume (PDF)',
       'hero.copyEmail': 'Copy email',
-      'hero.viewProjects': 'View projects',
       'about.body': 'Hello! My name is <strong>Igor Carlos Dias</strong>, I am an Information Technology professional with <strong>5+ years of experience</strong> in the field, working across <strong>databases, systems integration, software development, infrastructure, and networks</strong>.',
-      'exp.eyebrow': 'Career',
-      'exp.title': 'Work Experience',
       'exp.subtitle': 'Background in corporate infrastructure, enterprise support, and manufacturing execution systems.',
       'exp.current': 'Current',
       'exp.gtr.role': 'MES Systems Analyst • São Paulo, SP',
@@ -224,12 +205,9 @@ document.addEventListener('DOMContentLoaded', () => {
       'tag.os': 'Operating Systems',
       'tag.remoteSupport': 'Remote Support',
       'tag.incMgmt': 'Incident Management',
-      'proj.eyebrow': 'Work & Case Studies',
-      'proj.title': 'Featured Projects',
       'proj.subtitle': 'Real-world applications built to solve concrete problems. Where a live demo is available, you can try it right away.',
       'proj.visit': 'Visit project',
       'proj.download': 'Download',
-      'proj.discuss': 'Discuss project',
       'proj.demo': 'Live demo',
       'proj.code': 'Code',
       'proj.repo': 'View repository',
@@ -249,8 +227,6 @@ document.addEventListener('DOMContentLoaded', () => {
       'proj.eb.desc': 'Sends <strong>Telegram alerts</strong> whenever a bird species is spotted in your chosen region, powered by public eBird data (Cornell Lab of Ornithology).',
       'proj.cv.kind': 'Corporate website',
       'proj.cv.desc': 'Website for a fitness center featuring <strong>responsive design</strong> and fast loading, engineered to work seamlessly on mobile and desktop.',
-      'skills.eyebrow': 'Stack & Expertise',
-      'skills.title': 'Core Technical Skills',
       'skills.subtitle': 'Technologies, databases, industrial tools, and practices applied in production.',
       'skills.g1.title': 'Programming & Data',
       'skills.g1.desc': 'Back-end development, relational/NoSQL modeling, REST APIs, and AI integration.',
@@ -259,9 +235,6 @@ document.addEventListener('DOMContentLoaded', () => {
       'skills.g3.desc': 'Responsive web interfaces, real-time dashboards, and georeferenced maps.',
       'skills.g4.title': 'Infrastructure & Methods',
       'skills.g4.desc': 'Observability, corporate networking, cloud databases, and SLA-driven agile delivery.',
-      'edu.eyebrow': 'Education',
-      'edu.title': 'Academic Background & Pillars',
-      'edu.subtitle': 'Combining information technology with a scientific perspective on nature.',
       'edu.s1.meta': 'Technology • 2023 — 2025',
       'edu.s1.title': 'Systems Analysis and Development',
       'edu.s1.school': 'USJT • São Judas Tadeu University',
@@ -275,620 +248,535 @@ document.addEventListener('DOMContentLoaded', () => {
       'edu.s3.school': 'UNINOVE • Nove de Julho University',
       'edu.s3.desc': 'Scientific method, applied statistics, and evidence-based critical thinking for problem solving.',
       'edu.langs': 'Languages',
-      'edu.pillars': 'Core Pillars',
       'edu.p1': '<strong>Investigative rigor:</strong> strong ability to pinpoint root causes of complex issues in infrastructure and code.',
       'edu.p2': '<strong>Mission-critical resilience:</strong> hands-on experience with 24/7 systems operating on production lines.',
       'edu.p3': '<strong>Continuous learning:</strong> constant focus on emerging technologies and architecture patterns.',
-      'contact.eyebrow': 'Contact',
-      'contact.title': "Let's talk?",
+      'contact.title': 'Let\'s talk?',
       'contact.desc': 'Open to opportunities as a Systems Analyst and Back-End Developer. Feel free to reach out through any of the channels below.',
-      'contact.clipboard': 'Clipboard',
-      'footer.top': 'Top',
       'footer.topAria': 'Back to top of page',
-      'toast.copied': 'Email copied to clipboard!'
+      'toast.copied': 'Email copied to clipboard!',
+      'menu.title': 'Navigation',
+      'menu.open': 'Open menu',
+      'menu.close': 'Close menu',
+      'footer.social': 'Social',
+      'hero.role': 'MES Systems Analyst and Back-End Developer',
+      'hero.talk': 'Get in touch',
+      'hero.rot': 'I work with',
+      'hero.rot.1': 'SQL Server',
+      'hero.rot.2': 'MES and ERP integration',
+      'hero.rot.3': 'Python and REST APIs',
+      'hero.rot.4': 'Node-RED and automation',
+      'about.tabs': 'About me',
+      'about.summary': 'Summary',
+      'about.pillars': 'Pillars',
+      'about.photo': 'Portrait of Igor Carlos Dias',
+      'proj.all': 'View all projects',
+      'proj.less': 'Show fewer projects',
+      'proj.more.title': 'More code on GitHub',
+      'proj.more.desc': 'See the other public repositories on my profile.',
+      'proj.more.cta': 'Open profile',
+      'form.step': 'Step',
+      'form.name': 'What is your name?',
+      'form.subject': 'What is it about?',
+      'form.message': 'Write your message',
+      'form.next': 'Continue',
+      'form.back': 'Back',
+      'form.open': 'Open in email',
+      'form.hint': 'Nothing is sent from this page. The last step opens your email app with the message ready.',
+      'form.required': 'Fill in this field to continue.',
+      'theme.toLight': 'Switch to light mode',
+      'theme.toDark': 'Switch to dark mode',
+      'lang.switch': 'Traduzir portfólio para português'
     }
   };
+
+  let lang = root.getAttribute('data-lang') === 'en' ? 'en' : 'pt';
+  const t = (key) => I18N[lang][key];
+
+  // Componentes com texto dinâmico se registram aqui para a troca de idioma
+  const onLanguage = [];
+
+  // ==========================================================================
+  // 2. FUNDO ANIMADO (WEBGL)
+  // Um feixe de fios finos que ondula devagar, como dados em fluxo. Os fios
+  // perdem força atrás do nome e no rodapé da tela para o texto ficar legível.
+  // As cores vêm das variáveis --fx-* do CSS, então seguem o tema.
+  // ==========================================================================
+  const initBackground = () => {
+    const canvas = $('fxCanvas');
+    const gl = canvas && canvas.getContext('webgl', { antialias: false, alpha: false, powerPreference: 'low-power' });
+    if (!gl) return null;
+
+    const vertex = 'attribute vec2 p; void main() { gl_Position = vec4(p, 0.0, 1.0); }';
+    const fragment = `
+      precision highp float;
+      uniform vec2 res;
+      uniform float time, scale;
+      uniform vec3 bg, edge, core, deep;
+
+      const float LINES = 30.0;
+
+      void main() {
+        vec2 uv = gl_FragCoord.xy / res;
+        // Em telas estreitas a onda é comprimida para a curva inteira caber
+        float span = max(res.x / res.y, 1.05);
+        float x = uv.x * span;
+        float toPx = span * res.y / res.x;
+
+        float twist = 0.62 * sin(x * 1.15 - time * 0.11 + 0.8);
+        float twistSlope = 0.713 * cos(x * 1.15 - time * 0.11 + 0.8);
+
+        float line = 0.0;
+        float glow = 0.0;
+        for (float i = 0.0; i < LINES; i++) {
+          float f = i / (LINES - 1.0);
+          float a = x * 1.5 + time * 0.16 + f * 1.1;
+          float b = x * 3.4 + time * 0.25 + f * 4.0;
+          float y = 0.5 + 0.26 * sin(a) + 0.05 * sin(b) + (f - 0.5) * twist;
+          float slope = (0.39 * cos(a) + 0.17 * cos(b) + (f - 0.5) * twistSlope) * toPx;
+          float d = abs(uv.y - y) * res.y / (scale * sqrt(1.0 + slope * slope));
+          line = max(line, (1.0 - smoothstep(0.3, 1.4, d)) * (0.35 + 0.65 * f));
+          glow += 0.02 * exp(-d * 0.03);
+        }
+
+        vec2 center = (uv - vec2(0.5, 0.52)) / vec2(0.46, 0.30);
+        float mask = mix(0.3, 1.0, smoothstep(0.25, 1.15, length(center)));
+        mask *= mix(0.45, 1.0, smoothstep(0.04, 0.2, uv.y));
+
+        vec3 col = mix(bg, deep, min(glow, 1.0) * mask);
+        col = mix(col, mix(core, edge, line), line * mask);
+        gl_FragColor = vec4(col, 1.0);
+      }`;
+
+    const compile = (type, source) => {
+      const shader = gl.createShader(type);
+      gl.shaderSource(shader, source);
+      gl.compileShader(shader);
+      return shader;
+    };
+
+    const program = gl.createProgram();
+    gl.attachShader(program, compile(gl.VERTEX_SHADER, vertex));
+    gl.attachShader(program, compile(gl.FRAGMENT_SHADER, fragment));
+    gl.linkProgram(program);
+    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return null;
+    gl.useProgram(program);
+
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    const position = gl.getAttribLocation(program, 'p');
+    gl.enableVertexAttribArray(position);
+    gl.vertexAttribPointer(position, 2, gl.FLOAT, false, 0, 0);
+
+    const uniform = (name) => gl.getUniformLocation(program, name);
+    const uRes = uniform('res');
+    const uTime = uniform('time');
+    const uScale = uniform('scale');
+
+    let clock = 20;
+    const draw = () => {
+      gl.uniform1f(uTime, clock);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+    };
+
+    const syncColors = () => {
+      const css = getComputedStyle(root);
+      ['bg', 'edge', 'core', 'deep'].forEach((name) => {
+        const [r, g, b] = css.getPropertyValue(`--fx-${name}`).trim().split(/\s+/).map((c) => c / 255);
+        gl.uniform3f(uniform(name), r, g, b);
+      });
+      draw();
+    };
+
+    const resize = () => {
+      const ratio = Math.min(window.devicePixelRatio || 1, 1.5);
+      const width = Math.round(canvas.clientWidth * ratio);
+      const height = Math.round(canvas.clientHeight * ratio);
+      if (canvas.width === width && canvas.height === height) return;
+      canvas.width = width;
+      canvas.height = height;
+      gl.viewport(0, 0, width, height);
+      gl.uniform2f(uRes, width, height);
+      gl.uniform1f(uScale, ratio);
+      draw();
+    };
+
+    resize();
+    syncColors();
+    canvas.classList.add('is-ready');
+    window.addEventListener('resize', resize, { passive: true });
+
+    let lost = false;
+    canvas.addEventListener('webglcontextlost', () => {
+      lost = true;
+      canvas.classList.remove('is-ready');
+    });
+
+    if (!reducedMotion) {
+      // 30 quadros por segundo bastam para um movimento tão lento
+      let last = 0;
+      const loop = (now) => {
+        if (lost) return;
+        requestAnimationFrame(loop);
+        const delta = now - last;
+        if (delta < 32) return;
+        last = now;
+        clock += Math.min(delta, 100) / 1000;
+        draw();
+      };
+      requestAnimationFrame(loop);
+    }
+
+    return syncColors;
+  };
+
+  const syncBackgroundColors = initBackground();
+
+  // ==========================================================================
+  // 3. TEMA E IDIOMA
+  // ==========================================================================
+  const themeBtn = $('themeToggleBtn');
 
   const applyTheme = (theme) => {
-    const resolved = theme === 'light' ? 'light' : 'dark';
-    document.documentElement.setAttribute('data-theme', resolved);
-
-    if (themeColorMeta) {
-      themeColorMeta.setAttribute('content', resolved === 'light' ? '#cfd4dc' : '#000000');
-    }
-    if (themeToggleIcon) {
-      themeToggleIcon.className = resolved === 'dark' ? 'fa-solid fa-sun' : 'fa-solid fa-moon';
-    }
-    if (themeToggleBtn) {
-      const nextLabel = currentLang === 'en'
-        ? (resolved === 'dark' ? 'Switch to light mode' : 'Switch to dark mode')
-        : (resolved === 'dark' ? 'Alternar para modo claro' : 'Alternar para modo escuro');
-      themeToggleBtn.setAttribute('aria-label', nextLabel);
-      themeToggleBtn.setAttribute('title', nextLabel);
-    }
+    root.setAttribute('data-theme', theme);
+    $('themeColorMeta').setAttribute('content', theme === 'light' ? '#cfd4dc' : '#000000');
+    $('themeToggleIcon').className = theme === 'dark' ? 'fa-solid fa-sun' : 'fa-solid fa-moon';
+    themeBtn.setAttribute('aria-label', theme === 'dark' ? t('theme.toLight') : t('theme.toDark'));
+    if (syncBackgroundColors) syncBackgroundColors();
   };
 
-  const updateNavGlider = () => {
-    const dock = document.getElementById('headerNavDock');
-    const glider = document.getElementById('navGlider');
-    if (!dock || !glider) return;
+  const applyLanguage = (next) => {
+    lang = next;
+    root.setAttribute('data-lang', lang);
+    root.setAttribute('lang', lang === 'en' ? 'en' : 'pt-BR');
+    document.title = t('doc.title');
 
-    const activeLink = dock.querySelector('.pill-nav-link.active');
-    if (!activeLink) {
-      glider.style.opacity = '0';
-      return;
-    }
+    document.querySelectorAll('[data-i18n]').forEach((el) => { el.textContent = t(el.dataset.i18n); });
+    document.querySelectorAll('[data-i18n-html]').forEach((el) => { el.innerHTML = t(el.dataset.i18nHtml); });
+    document.querySelectorAll('[data-i18n-aria]').forEach((el) => { el.setAttribute('aria-label', t(el.dataset.i18nAria)); });
+    document.querySelectorAll('[data-i18n-alt]').forEach((el) => { el.alt = t(el.dataset.i18nAlt); });
 
-    const x = activeLink.offsetLeft;
-    const w = activeLink.offsetWidth;
-    glider.style.width = `${w}px`;
-    glider.style.transform = `translate3d(${x}px, 0, 0)`;
-    glider.style.opacity = '1';
+    $('langSlideBtn').setAttribute('aria-checked', String(lang === 'en'));
+    applyTheme(root.getAttribute('data-theme') === 'light' ? 'light' : 'dark');
+    onLanguage.forEach((update) => update());
   };
 
-  const applyLanguage = (lang) => {
-    currentLang = lang === 'en' ? 'en' : 'pt';
-    const dict = I18N[currentLang];
+  $('langSlideBtn').addEventListener('click', () => {
+    applyLanguage(lang === 'pt' ? 'en' : 'pt');
+    store('portfolio-lang', lang);
+  });
 
-    document.documentElement.setAttribute('data-lang', currentLang);
-    document.documentElement.setAttribute('lang', currentLang === 'en' ? 'en' : 'pt-BR');
-    document.title = dict['doc.title'];
-
-    document.querySelectorAll('[data-i18n]').forEach((el) => {
-      const key = el.getAttribute('data-i18n');
-      if (dict[key] !== undefined) el.textContent = dict[key];
-    });
-
-    document.querySelectorAll('[data-i18n-html]').forEach((el) => {
-      const key = el.getAttribute('data-i18n-html');
-      if (dict[key] !== undefined) el.innerHTML = dict[key];
-    });
-
-    document.querySelectorAll('[data-i18n-aria]').forEach((el) => {
-      const key = el.getAttribute('data-i18n-aria');
-      if (dict[key] !== undefined) el.setAttribute('aria-label', dict[key]);
-    });
-
-    document.querySelectorAll('[data-i18n-title]').forEach((el) => {
-      const key = el.getAttribute('data-i18n-title');
-      if (dict[key] !== undefined) el.setAttribute('title', dict[key]);
-    });
-
-    if (langSlideBtn) {
-      langSlideBtn.setAttribute('aria-checked', currentLang === 'en' ? 'true' : 'false');
-      langSlideBtn.setAttribute(
-        'aria-label',
-        currentLang === 'en' ? 'Traduzir portfólio para português' : 'Translate portfolio to English'
-      );
-    }
-
-    applyTheme(document.documentElement.getAttribute('data-theme') || 'dark');
-    window.requestAnimationFrame(updateNavGlider);
-  };
-
-  applyLanguage(currentLang);
-
-  if (langSlideBtn) {
-    langSlideBtn.addEventListener('click', () => {
-      const nextLang = currentLang === 'pt' ? 'en' : 'pt';
-      applyLanguage(nextLang);
-      try {
-        localStorage.setItem('portfolio-lang', nextLang);
-      } catch (e) {
-        // Ignora caso o storage esteja bloqueado
-      }
-    });
-  }
-
-  if (themeToggleBtn) {
-    themeToggleBtn.addEventListener('click', () => {
-      const current = document.documentElement.getAttribute('data-theme') || 'dark';
-      const next = current === 'dark' ? 'light' : 'dark';
-      applyTheme(next);
-      try {
-        localStorage.setItem('portfolio-theme', next);
-      } catch (e) {
-        // Ignora caso o storage esteja bloqueado
-      }
-    });
-  }
-
-  // ==========================================================================
-  // 3. SCROLL SPY (HEADER PILL + TABLE OF CONTENTS)
-  // ==========================================================================
-  const navLinks = document.querySelectorAll('.pill-nav-link[data-section], .toc-link[data-section]');
-  const trackedIds = ['home', 'sobre', 'exp', 'projetos', 'competencias', 'formacao', 'contato'];
-  const trackedEls = trackedIds
-    .map((id) => document.getElementById(id))
-    .filter(Boolean);
-
-  const updateActiveSection = () => {
-    const probeY = window.scrollY + 180;
-    let currentId = 'home';
-
-    for (const el of trackedEls) {
-      const top = el.getBoundingClientRect().top + window.scrollY;
-      if (probeY >= top) {
-        currentId = el.id;
-      }
-    }
-
-    const nearBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 48;
-    if (nearBottom) {
-      currentId = 'contato';
-    }
-
-    navLinks.forEach((link) => {
-      link.classList.toggle('active', link.getAttribute('data-section') === currentId);
-    });
-    updateNavGlider();
-  };
-
-  window.addEventListener('resize', updateNavGlider, { passive: true });
-
-  let scrollTicking = false;
-  window.addEventListener('scroll', () => {
-    if (scrollTicking) return;
-    scrollTicking = true;
-    window.requestAnimationFrame(() => {
-      updateActiveSection();
-      scrollTicking = false;
-    });
-  }, { passive: true });
-
-  updateActiveSection();
-
-  // ==========================================================================
-  // 4. SCROLL REVEAL SUAVE
-  // ==========================================================================
-  const revealEls = document.querySelectorAll('.reveal');
-
-  if ('IntersectionObserver' in window && !prefersReducedMotion) {
-    const revealObserver = new IntersectionObserver((entries, observer) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-visible');
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.08, rootMargin: '0px 0px -4% 0px' });
-
-    revealEls.forEach((el) => revealObserver.observe(el));
-  } else {
-    revealEls.forEach((el) => el.classList.add('is-visible'));
-  }
-
-  // ==========================================================================
-  // 5. CÓPIA RÁPIDA DE E-MAIL COM FEEDBACK VISUAL (TOAST)
-  // ==========================================================================
-  const emailToCopy = 'igor.carlos96@hotmail.com';
-  const copyBtns = [
-    document.getElementById('heroCopyEmailBtn'),
-    document.getElementById('footerCopyEmailBtn')
-  ].filter(Boolean);
-
-  const toast = document.getElementById('toastNotification');
-  const toastMessage = document.getElementById('toastMessage');
-  let toastTimer = null;
-
-  const showToast = (message) => {
-    if (!toast) return;
-    if (toastMessage) toastMessage.textContent = message;
-    toast.classList.add('show');
-
-    if (toastTimer) clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => {
-      toast.classList.remove('show');
-    }, 3200);
-  };
-
-  const copyEmailToClipboard = async () => {
-    try {
-      if (navigator.clipboard && window.isSecureContext) {
-        await navigator.clipboard.writeText(emailToCopy);
-      } else {
-        const tempTextArea = document.createElement('textarea');
-        tempTextArea.value = emailToCopy;
-        tempTextArea.style.position = 'fixed';
-        tempTextArea.style.left = '-9999px';
-        document.body.appendChild(tempTextArea);
-        tempTextArea.select();
-        document.execCommand('copy');
-        document.body.removeChild(tempTextArea);
-      }
-      showToast(I18N[currentLang]['toast.copied']);
-    } catch (err) {
-      console.error('Falha ao copiar:', err);
-      showToast('E-mail: ' + emailToCopy);
-    }
-  };
-
-  copyBtns.forEach((btn) => btn.addEventListener('click', copyEmailToClipboard));
-
-  // ==========================================================================
-  // 6. BOTÃO VOLTAR AO TOPO & SMOOTH SCROLL
-  // ==========================================================================
-  const backToTopBtn = document.getElementById('backToTopBtn');
-  if (backToTopBtn) {
-    backToTopBtn.addEventListener('click', () => {
-      window.scrollTo({
-        top: 0,
-        behavior: prefersReducedMotion ? 'auto' : 'smooth'
-      });
-    });
-  }
-
-  document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
-    anchor.addEventListener('click', function (e) {
-      const targetId = this.getAttribute('href');
-      if (targetId === '#' || !targetId) return;
-
-      const targetEl = document.querySelector(targetId);
-      if (targetEl) {
-        e.preventDefault();
-        const headerOffset = targetId === '#home' ? 120 : 80;
-        const elementPosition = targetEl.getBoundingClientRect().top;
-        const offsetPosition = Math.max(0, elementPosition + window.scrollY - headerOffset);
-
-        window.scrollTo({
-          top: offsetPosition,
-          behavior: prefersReducedMotion ? 'auto' : 'smooth'
-        });
-      }
-    });
+  themeBtn.addEventListener('click', () => {
+    const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+    applyTheme(next);
+    store('portfolio-theme', next);
   });
 
   // ==========================================================================
-  // 7. CARROSSEL ANIMADO DE PROJETOS (LOOP INFINITO, AUTOPLAY, SWIPE & DOTS)
+  // 4. MENU LATERAL
   // ==========================================================================
-  const initProjectsCarousel = () => {
-    const carousel = document.getElementById('projectsCarousel');
-    const viewport = document.getElementById('carouselViewport');
-    const track = document.getElementById('projectsGrid');
-    const prevBtn = document.getElementById('carouselPrev');
-    const nextBtn = document.getElementById('carouselNext');
-    const toggleBtn = document.getElementById('carouselToggle');
-    const dotsWrap = document.getElementById('carouselDots');
-    const counterEl = document.getElementById('carouselCounter');
+  const menu = $('menu');
+  const menuLinks = menu.querySelectorAll('.drawer-nav a');
 
-    if (!carousel || !viewport || !track) return;
-
-    const origSlides = Array.from(track.children);
-    const total = origSlides.length;
-    if (total === 0) return;
-
-    const AUTOPLAY_MS = 4200;
-    const CLONES = Math.min(2, total);
-
-    const headClones = origSlides.slice(-CLONES).map((el) => {
-      const clone = el.cloneNode(true);
-      clone.classList.add('is-clone');
-      clone.setAttribute('aria-hidden', 'true');
-      clone.querySelectorAll('a, button').forEach((focusable) => focusable.setAttribute('tabindex', '-1'));
-      return clone;
+  $('menuBtn').addEventListener('click', () => {
+    const probe = window.innerHeight * 0.4;
+    let current = 'home';
+    menuLinks.forEach((link) => {
+      if ($(link.dataset.section).getBoundingClientRect().top <= probe) current = link.dataset.section;
     });
-    const tailClones = origSlides.slice(0, CLONES).map((el) => {
-      const clone = el.cloneNode(true);
-      clone.classList.add('is-clone');
-      clone.setAttribute('aria-hidden', 'true');
-      clone.querySelectorAll('a, button').forEach((focusable) => focusable.setAttribute('tabindex', '-1'));
-      return clone;
+    menuLinks.forEach((link) => {
+      if (link.dataset.section === current) link.setAttribute('aria-current', 'true');
+      else link.removeAttribute('aria-current');
     });
+    menu.showModal();
+  });
 
-    headClones.forEach((clone) => track.insertBefore(clone, track.firstChild));
-    tailClones.forEach((clone) => track.appendChild(clone));
+  $('menuClose').addEventListener('click', () => menu.close());
+  menu.addEventListener('click', (e) => {
+    // Clique no fundo (fora do painel) ou em um link fecha o menu
+    if (e.target === menu || e.target.closest('a')) menu.close();
+  });
 
-    const allSlides = Array.from(track.children);
-    let trackIndex = CLONES;
-    let isAnimating = false;
-    let snapTimer = null;
+  // ==========================================================================
+  // 5. FRASE ROTATIVA DO TOPO
+  // ==========================================================================
+  const rotator = $('heroRotator');
+  let phrase = 1;
+  onLanguage.push(() => { rotator.textContent = t(`hero.rot.${phrase}`); });
 
-    let userPaused = prefersReducedMotion;
-    let hoverPaused = false;
-    let remainingMs = AUTOPLAY_MS;
-    let lastTickStart = 0;
-    let autoplayTimer = null;
+  if (!reducedMotion) {
+    setInterval(() => {
+      if (document.hidden) return;
+      rotator.classList.add('is-leaving');
+      setTimeout(() => {
+        phrase = (phrase % 4) + 1;
+        rotator.textContent = t(`hero.rot.${phrase}`);
+        rotator.classList.remove('is-leaving');
+      }, 240);
+    }, 2800);
+  }
 
-    const dots = [];
-    if (dotsWrap) {
-      dotsWrap.innerHTML = '';
-      for (let i = 0; i < total; i++) {
-        const dot = document.createElement('button');
-        dot.type = 'button';
-        dot.className = 'carousel-dot' + (i === 0 ? ' active' : '');
-        dot.setAttribute('role', 'tab');
-        dot.setAttribute('aria-label', `Ir para o projeto ${i + 1} de ${total}`);
-        dot.setAttribute('aria-selected', i === 0 ? 'true' : 'false');
-        dot.addEventListener('click', () => {
-          goToRealIndex(i);
-          restartAutoplay();
-        });
-        dotsWrap.appendChild(dot);
-        dots.push(dot);
-      }
-    }
+  // ==========================================================================
+  // 6. ABAS DA SEÇÃO SOBRE
+  // ==========================================================================
+  const tabs = Array.from(document.querySelectorAll('.about-tabs [role="tab"]'));
 
-    const getLogicalIndex = () => ((trackIndex - CLONES) % total + total) % total;
-
-    const getStepPx = () => {
-      const firstSlide = allSlides[0];
-      if (!firstSlide) return 0;
-      const slideWidth = firstSlide.getBoundingClientRect().width;
-      const gap = parseFloat(window.getComputedStyle(track).gap) || 0;
-      return slideWidth + gap;
-    };
-
-    const setTrackPosition = (instant = false, dragOffsetPx = 0) => {
-      const step = getStepPx();
-      const x = -(trackIndex * step) + dragOffsetPx;
-      if (instant) {
-        track.classList.add('no-transition');
-        track.style.transform = `translate3d(${x}px, 0, 0)`;
-        void track.offsetWidth;
-        track.classList.remove('no-transition');
-      } else {
-        track.style.transform = `translate3d(${x}px, 0, 0)`;
-      }
-    };
-
-    const updateUI = (resetDotAnimation = false) => {
-      const logical = getLogicalIndex();
-
-      if (counterEl) {
-        const currentStr = String(logical + 1).padStart(2, '0');
-        const totalStr = String(total).padStart(2, '0');
-        counterEl.textContent = `${currentStr} / ${totalStr}`;
-      }
-
-      dots.forEach((dot, idx) => {
-        const isActive = idx === logical;
-        if (isActive && resetDotAnimation) {
-          dot.classList.remove('active');
-          void dot.offsetWidth;
-        }
-        dot.classList.toggle('active', isActive);
-        dot.setAttribute('aria-selected', isActive ? 'true' : 'false');
-      });
-    };
-
-    const finishTransitionIfNeeded = () => {
-      clearTimeout(snapTimer);
-      isAnimating = false;
-      if (trackIndex < CLONES) {
-        trackIndex += total;
-        setTrackPosition(true);
-      } else if (trackIndex >= CLONES + total) {
-        trackIndex -= total;
-        setTrackPosition(true);
-      }
-    };
-
-    const moveBy = (delta) => {
-      if (isAnimating) finishTransitionIfNeeded();
-      isAnimating = true;
-      trackIndex += delta;
-      setTrackPosition(prefersReducedMotion);
-      updateUI(true);
-
-      clearTimeout(snapTimer);
-      snapTimer = setTimeout(finishTransitionIfNeeded, prefersReducedMotion ? 20 : 720);
-    };
-
-    const goToRealIndex = (targetLogical) => {
-      const currentLogical = getLogicalIndex();
-      if (targetLogical === currentLogical) return;
-      moveBy(targetLogical - currentLogical);
-    };
-
-    track.addEventListener('transitionend', (e) => {
-      if (e.target !== track || e.propertyName !== 'transform') return;
-      finishTransitionIfNeeded();
+  const selectTab = (tab, focus = false) => {
+    tabs.forEach((item) => {
+      const active = item === tab;
+      item.setAttribute('aria-selected', String(active));
+      item.tabIndex = active ? 0 : -1;
+      $(item.getAttribute('aria-controls')).classList.toggle('is-active', active);
     });
-
-    const isEffectivelyPaused = () => userPaused || hoverPaused || document.hidden;
-
-    const syncPauseVisual = () => {
-      carousel.classList.toggle('is-paused', isEffectivelyPaused());
-      if (toggleBtn) {
-        toggleBtn.classList.toggle('is-paused', userPaused);
-        toggleBtn.setAttribute('aria-label', userPaused ? 'Retomar rotação automática' : 'Pausar rotação automática');
-        const icon = toggleBtn.querySelector('i');
-        if (icon) {
-          icon.className = userPaused ? 'fa-solid fa-play' : 'fa-solid fa-pause';
-        }
-      }
-    };
-
-    const scheduleNextTick = () => {
-      clearTimeout(autoplayTimer);
-      if (isEffectivelyPaused()) return;
-      lastTickStart = performance.now();
-      autoplayTimer = setTimeout(() => {
-        remainingMs = AUTOPLAY_MS;
-        moveBy(1);
-        scheduleNextTick();
-      }, remainingMs);
-    };
-
-    const pauseAutoplayClock = () => {
-      if (autoplayTimer) {
-        clearTimeout(autoplayTimer);
-        autoplayTimer = null;
-        const elapsed = performance.now() - lastTickStart;
-        remainingMs = Math.max(250, remainingMs - elapsed);
-      }
-      syncPauseVisual();
-    };
-
-    const resumeAutoplayClock = () => {
-      syncPauseVisual();
-      if (!isEffectivelyPaused()) {
-        scheduleNextTick();
-      }
-    };
-
-    const restartAutoplay = () => {
-      clearTimeout(autoplayTimer);
-      autoplayTimer = null;
-      remainingMs = AUTOPLAY_MS;
-      updateUI(true);
-      syncPauseVisual();
-      if (!isEffectivelyPaused()) {
-        scheduleNextTick();
-      }
-    };
-
-    if (prevBtn) {
-      prevBtn.addEventListener('click', () => {
-        moveBy(-1);
-        restartAutoplay();
-      });
-    }
-    if (nextBtn) {
-      nextBtn.addEventListener('click', () => {
-        moveBy(1);
-        restartAutoplay();
-      });
-    }
-    if (toggleBtn) {
-      toggleBtn.addEventListener('click', () => {
-        userPaused = !userPaused;
-        if (userPaused) pauseAutoplayClock();
-        else resumeAutoplayClock();
-      });
-    }
-
-    carousel.addEventListener('mouseenter', () => {
-      hoverPaused = true;
-      pauseAutoplayClock();
-    });
-    carousel.addEventListener('mouseleave', () => {
-      hoverPaused = false;
-      resumeAutoplayClock();
-    });
-    carousel.addEventListener('focusin', () => {
-      hoverPaused = true;
-      pauseAutoplayClock();
-    });
-    carousel.addEventListener('focusout', (e) => {
-      if (!carousel.contains(e.relatedTarget)) {
-        hoverPaused = false;
-        resumeAutoplayClock();
-      }
-    });
-    document.addEventListener('visibilitychange', () => {
-      if (document.hidden) pauseAutoplayClock();
-      else resumeAutoplayClock();
-    });
-
-    const projetosSection = document.getElementById('projetos');
-    if (projetosSection) {
-      projetosSection.addEventListener('keydown', (e) => {
-        if (e.key === 'ArrowLeft') {
-          e.preventDefault();
-          moveBy(-1);
-          restartAutoplay();
-        } else if (e.key === 'ArrowRight') {
-          e.preventDefault();
-          moveBy(1);
-          restartAutoplay();
-        }
-      });
-    }
-
-    let pointerDown = false;
-    let startX = 0;
-    let startY = 0;
-    let deltaX = 0;
-    let isHorizontalDrag = false;
-    let suppressNextClick = false;
-
-    viewport.addEventListener('pointerdown', (e) => {
-      if (e.pointerType === 'mouse' && e.button !== 0) return;
-      if (e.target.closest('a, button')) return;
-      if (isAnimating) finishTransitionIfNeeded();
-
-      pointerDown = true;
-      isHorizontalDrag = false;
-      startX = e.clientX;
-      startY = e.clientY;
-      deltaX = 0;
-      hoverPaused = true;
-      pauseAutoplayClock();
-    });
-
-    window.addEventListener('pointermove', (e) => {
-      if (!pointerDown) return;
-      const dx = e.clientX - startX;
-      const dy = e.clientY - startY;
-
-      if (!isHorizontalDrag) {
-        if (Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(dy)) {
-          isHorizontalDrag = true;
-          viewport.classList.add('is-dragging');
-          track.classList.add('no-transition');
-        } else if (Math.abs(dy) > 12) {
-          pointerDown = false;
-          return;
-        } else {
-          return;
-        }
-      }
-
-      deltaX = dx;
-      setTrackPosition(true, deltaX);
-    }, { passive: true });
-
-    const endDrag = () => {
-      if (!pointerDown) return;
-      pointerDown = false;
-      viewport.classList.remove('is-dragging');
-      track.classList.remove('no-transition');
-
-      if (isHorizontalDrag) {
-        suppressNextClick = true;
-        setTimeout(() => { suppressNextClick = false; }, 80);
-
-        const threshold = Math.min(90, getStepPx() * 0.18);
-        if (deltaX < -threshold) {
-          moveBy(1);
-          restartAutoplay();
-        } else if (deltaX > threshold) {
-          moveBy(-1);
-          restartAutoplay();
-        } else {
-          setTrackPosition(false, 0);
-        }
-      }
-
-      hoverPaused = carousel.matches(':hover');
-      resumeAutoplayClock();
-    };
-
-    window.addEventListener('pointerup', endDrag);
-    window.addEventListener('pointercancel', endDrag);
-
-    viewport.addEventListener('click', (e) => {
-      if (suppressNextClick) {
-        e.preventDefault();
-        e.stopPropagation();
-      }
-    }, true);
-
-    let resizeTimer = null;
-    window.addEventListener('resize', () => {
-      clearTimeout(resizeTimer);
-      resizeTimer = setTimeout(() => {
-        finishTransitionIfNeeded();
-        setTrackPosition(true);
-      }, 100);
-    }, { passive: true });
-
-    setTrackPosition(true);
-    updateUI(true);
-    syncPauseVisual();
-    scheduleNextTick();
+    if (focus) tab.focus();
   };
 
-  initProjectsCarousel();
+  tabs.forEach((tab, i) => {
+    tab.addEventListener('click', () => selectTab(tab));
+    tab.addEventListener('keydown', (e) => {
+      const target = {
+        ArrowRight: (i + 1) % tabs.length,
+        ArrowLeft: (i - 1 + tabs.length) % tabs.length,
+        Home: 0,
+        End: tabs.length - 1
+      }[e.key];
+      if (target === undefined) return;
+      e.preventDefault();
+      selectTab(tabs[target], true);
+    });
+  });
+
+  // Links antigos para #formacao continuam abrindo o conteúdo certo
+  const openTabFromHash = () => {
+    const tab = tabs.find((item) => `#${item.getAttribute('aria-controls')}` === location.hash);
+    if (!tab) return;
+    selectTab(tab);
+    $('sobre').scrollIntoView();
+  };
+  window.addEventListener('hashchange', openTabFromHash);
+  openTabFromHash();
+
+  // ==========================================================================
+  // 7. PROJETOS: MOSTRAR TODOS
+  // ==========================================================================
+  const projects = $('projectsGrid');
+  const projectsBtn = $('projectsToggle');
+  projects.classList.add('is-collapsed');
+  projectsBtn.hidden = false;
+
+  projectsBtn.addEventListener('click', () => {
+    const collapsed = projects.classList.toggle('is-collapsed');
+    const key = collapsed ? 'proj.all' : 'proj.less';
+    projectsBtn.setAttribute('aria-expanded', String(!collapsed));
+    projectsBtn.firstElementChild.dataset.i18n = key;
+    projectsBtn.firstElementChild.textContent = t(key);
+    if (collapsed) projectsBtn.scrollIntoView({ block: 'center' });
+  });
+
+  // ==========================================================================
+  // 8. ROLAGEM: SAÍDA DO TOPO, FUNDO DISCRETO E PROGRESSO DA LINHA DO TEMPO
+  // ==========================================================================
+  const timeline = $('timeline');
+  const heroCenter = document.querySelector('.hero-center');
+  let ticking = false;
+
+  const onScroll = () => {
+    ticking = false;
+    const view = window.innerHeight;
+    const past = Math.min(1, window.scrollY / (view * 0.8));
+    heroCenter.style.setProperty('--leave', past.toFixed(3));
+    root.style.setProperty('--fx-opacity', (1 - past * 0.66).toFixed(3));
+
+    const box = timeline.getBoundingClientRect();
+    const progress = (view * 0.6 - box.top) / box.height;
+    timeline.style.setProperty('--progress', Math.max(0, Math.min(1, progress)).toFixed(3));
+  };
+
+  const requestScroll = () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(onScroll);
+  };
+  window.addEventListener('scroll', requestScroll, { passive: true });
+  window.addEventListener('resize', requestScroll, { passive: true });
+  onScroll();
+
+  // ==========================================================================
+  // 9. ROLAGEM SUAVE
+  // A roda do mouse desliza até o destino em vez de saltar, e os links
+  // internos percorrem a página com aceleração e freio.
+  // Toque, teclado e barra de rolagem seguem o comportamento do navegador.
+  // ==========================================================================
+  const initSmoothScroll = () => {
+    let frame = 0;
+    let gliding = false;
+    let position = 0;
+    let target = 0;
+
+    const moveTo = (y) => window.scrollTo({ top: y, behavior: 'instant' });
+    const limit = (y) => Math.max(0, Math.min(y, root.scrollHeight - window.innerHeight));
+
+    const stop = () => {
+      cancelAnimationFrame(frame);
+      frame = 0;
+      gliding = false;
+    };
+
+    const glide = () => {
+      let last = performance.now();
+      const tick = (now) => {
+        const seconds = Math.min(Math.max(now - last, 0), 64) / 1000;
+        last = now;
+        position += (target - position) * (1 - Math.exp(-7.5 * seconds));
+        if (Math.abs(target - position) < 0.5) {
+          moveTo(target);
+          stop();
+          return;
+        }
+        moveTo(position);
+        frame = requestAnimationFrame(tick);
+      };
+      gliding = true;
+      frame = requestAnimationFrame(tick);
+    };
+
+    const travelTo = (destination) => {
+      stop();
+      const from = window.scrollY;
+      const distance = limit(destination) - from;
+      const duration = Math.max(700, Math.min(1500, Math.abs(distance) * 0.45));
+      const start = performance.now();
+      const tick = (now) => {
+        const p = Math.max(0, Math.min(1, (now - start) / duration));
+        const eased = p < 0.5 ? 4 * p ** 3 : 1 - ((-2 * p + 2) ** 3) / 2;
+        moveTo(from + distance * eased);
+        if (p < 1) frame = requestAnimationFrame(tick);
+        else stop();
+      };
+      frame = requestAnimationFrame(tick);
+    };
+
+    window.addEventListener('wheel', (e) => {
+      if (e.ctrlKey || e.shiftKey || menu.open || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+      const box = e.target.closest('textarea');
+      if (box && box.scrollHeight > box.clientHeight) return;
+
+      e.preventDefault();
+      if (!gliding) {
+        stop();
+        position = target = window.scrollY;
+      }
+      const unit = e.deltaMode === 1 ? 32 : e.deltaMode === 2 ? window.innerHeight : 1;
+      target = limit(target + e.deltaY * unit);
+      if (!gliding) glide();
+    }, { passive: false });
+
+    ['pointerdown', 'touchstart', 'keydown'].forEach((type) => {
+      window.addEventListener(type, stop, { passive: true });
+    });
+
+    document.addEventListener('click', (e) => {
+      const link = e.target.closest('a[href^="#"]:not(.skip-link)');
+      if (!link || e.ctrlKey || e.metaKey || e.shiftKey) return;
+      const section = $(link.hash.slice(1));
+      if (!section) return;
+
+      e.preventDefault();
+      if (location.hash !== link.hash) history.pushState(null, '', link.hash);
+      section.tabIndex = -1;
+      section.focus({ preventScroll: true });
+      const offset = parseFloat(getComputedStyle(root).scrollPaddingTop) || 0;
+      travelTo(section.getBoundingClientRect().top + window.scrollY - offset);
+    });
+  };
+
+  if (!reducedMotion) initSmoothScroll();
+
+  // ==========================================================================
+  // 10. CONTATO: CÓPIA DO E-MAIL E FORMULÁRIO EM PASSOS
+  // ==========================================================================
+  const toast = $('toast');
+  let toastTimer = null;
+
+  const showToast = (message) => {
+    toast.textContent = message;
+    toast.classList.add('is-visible');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove('is-visible'), 3200);
+  };
+
+  $('copyEmailBtn').addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(EMAIL);
+      showToast(t('toast.copied'));
+    } catch (e) {
+      showToast(EMAIL);
+    }
+  });
+
+  const form = $('contactForm');
+  const fields = Array.from(form.querySelectorAll('.stepper-field'));
+  const inputs = fields.map((field) => field.querySelector('input, textarea'));
+  const errorEl = $('stepError');
+  let step = 0;
+
+  const setError = (hasError) => {
+    errorEl.textContent = hasError ? t('form.required') : '';
+    if (hasError) inputs[step].setAttribute('aria-invalid', 'true');
+    else inputs[step].removeAttribute('aria-invalid');
+  };
+
+  const renderStep = () => {
+    fields.forEach((field, i) => { field.hidden = i !== step; });
+    $('stepCount').textContent = `${t('form.step')} ${step + 1} / ${fields.length}`;
+    $('stepNext').textContent = step === fields.length - 1 ? t('form.open') : t('form.next');
+    $('stepBack').hidden = step === 0;
+    setError(false);
+  };
+  onLanguage.push(renderStep);
+
+  form.hidden = false;
+  inputs.forEach((input) => input.addEventListener('input', () => setError(false)));
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!inputs[step].value.trim()) {
+      setError(true);
+      inputs[step].focus();
+      return;
+    }
+    if (step < fields.length - 1) {
+      step += 1;
+      renderStep();
+      inputs[step].focus();
+      return;
+    }
+    const [name, subject, message] = inputs.map((input) => input.value.trim());
+    const body = `${message}\n\n${name}`;
+    window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  });
+
+  $('stepBack').addEventListener('click', () => {
+    step -= 1;
+    renderStep();
+    inputs[step].focus();
+  });
+
+  // ==========================================================================
+  // 11. RELÓGIO DE SÃO PAULO E ANO ATUAL
+  // ==========================================================================
+  const clockEl = $('liveClock');
+  const clockFormat = new Intl.DateTimeFormat('pt-BR', {
+    timeZone: 'America/Sao_Paulo', hour: '2-digit', minute: '2-digit', hour12: false
+  });
+  const updateClock = () => {
+    const now = new Date();
+    clockEl.textContent = clockFormat.format(now);
+    clockEl.setAttribute('datetime', now.toISOString());
+  };
+  updateClock();
+  setInterval(updateClock, 10000);
+  $('currentYear').textContent = new Date().getFullYear();
+
+  applyLanguage(lang);
 });
