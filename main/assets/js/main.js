@@ -1,8 +1,8 @@
 /**
  * Portfólio - Igor Carlos Dias
  * JavaScript puro, sem dependências:
- * tema, idioma, menu lateral, fundo WebGL, abas, projetos,
- * rolagem suave, linha do tempo e formulário que monta um e-mail.
+ * tema, idioma, menu lateral, cabo em WebGL, fio que percorre a página,
+ * abas, projetos, rolagem suave e formulário que monta um e-mail.
  */
 document.addEventListener('DOMContentLoaded', () => {
   'use strict';
@@ -39,22 +39,21 @@ document.addEventListener('DOMContentLoaded', () => {
       'lang.pt': 'Português',
       'lang.en': 'Inglês',
       'lang.pt.level': 'Nativo / Fluente',
-      'lang.en.level': 'Intermediário • Leitura técnica e documentação',
+      'lang.en.level': 'Intermediário, leitura técnica e documentação',
       'hero.resume': 'Baixar currículo (PDF)',
       'hero.copyEmail': 'Copiar e-mail',
       'about.body': 'Olá! Me chamo <strong>Igor Carlos Dias</strong>, sou profissional de Tecnologia da Informação com <strong>+5 anos de experiência</strong> na área e atuação entre <strong>bancos de dados, integração de sistemas, desenvolvimento de software, infraestrutura e redes</strong>.',
       'exp.subtitle': 'Atuação em infraestrutura corporativa, suporte enterprise e implantação de sistemas de manufatura.',
-      'exp.current': 'Atual',
-      'exp.gtr.role': 'Analista de Sistemas MES • São Paulo, SP',
-      'exp.gtr.period': 'Dez 2022 — Presente',
+      'exp.gtr.role': 'Analista de Sistemas MES, São Paulo, SP',
+      'exp.gtr.period': 'Dez 2022 – Presente',
       'exp.gtr.intro': 'Otimização e sustentação de <strong>MES fabril</strong> em ambiente industrial crítico, garantindo alta disponibilidade da linha de produção.',
       'exp.gtr.b1': '<strong>Sustentação MES:</strong> otimização e sustentação de MES fabril, reduzindo tempo de parada via diagnóstico ágil de incidentes e estabilização de rotinas críticas.',
       'exp.gtr.b2': '<strong>SQL Server:</strong> refatoração de procedures e queries em SQL Server, acelerando relatórios analíticos, consistência fabril e tempo de resposta das bases.',
       'exp.gtr.b3': '<strong>Integração MES &amp; ERP:</strong> integração de alta disponibilidade entre MES e ERP via APIs REST e rotinas ETL, blindando o fluxo de dados e reduzindo falhas manuais.',
       'exp.gtr.b4': '<strong>Automação &amp; Deploy:</strong> automação de pipelines com Node-RED e scripts, mitigando gargalos operacionais e orquestrando o deploy ágil de APIs e aplicações no IIS.',
       'tag.mes': 'Sistemas MES',
-      'exp.dell.role': 'Analista de T.I. • Remoto / Híbrido',
-      'exp.dell.period': 'Jan 2021 — Set 2022',
+      'exp.dell.role': 'Analista de T.I., remoto e híbrido',
+      'exp.dell.period': 'Jan 2021 – Set 2022',
       'exp.dell.intro': 'Suporte técnico N2 avançado para clientes corporativos de grande porte em ambientes multiplataforma.',
       'exp.dell.b1': 'Suporte N2 ágil multiplataforma Windows e Linux, reduzindo tempo de downtime via triagem técnica precisa.',
       'exp.dell.b2': 'Resolução analítica de falhas críticas em hardware, SO e softwares corporativos.',
@@ -63,8 +62,8 @@ document.addEventListener('DOMContentLoaded', () => {
       'exp.dell.b5': 'Gestão de incidentes sob framework ITIL, garantindo conformidade rigorosa aos SLAs.',
       'tag.entSupport': 'Suporte Enterprise',
       'tag.tcpip': 'Redes TCP/IP',
-      'exp.hp.role': 'Analista de Suporte de T.I. • São Paulo, SP',
-      'exp.hp.period': 'Fev 2018 — Jun 2018',
+      'exp.hp.role': 'Analista de Suporte de T.I., São Paulo, SP',
+      'exp.hp.period': 'Fev 2018 – Jun 2018',
       'exp.hp.intro': 'Atendimento especializado a usuários de equipamentos e soluções corporativas HP.',
       'exp.hp.b1': 'Diagnóstico remoto de falhas em hardware, firmware e periféricos.',
       'exp.hp.b2': 'Instalação, recuperação e configuração de sistemas operacionais e drivers.',
@@ -81,17 +80,17 @@ document.addEventListener('DOMContentLoaded', () => {
       'proj.repo': 'Ver repositório',
       'proj.cc.kind': 'Finanças pessoais',
       'proj.cc.desc': 'Organiza as finanças pessoais na regra <strong>60/30/10</strong> (essenciais, pessoais e reserva). Regra personalizável por usuário. Lê automaticamente a fatura do Nubank e gera um score da fatura com <strong>inteligência artificial</strong>.',
-      'proj.bio.kind': 'Ciência cidadã • Mapas',
+      'proj.bio.kind': 'Ciência cidadã, mapas',
       'proj.bio.desc': 'Mapa interativo de biodiversidade: pesquise qualquer animal ou planta e veja <strong>onde ela já foi observada no mundo</strong>, com fotos e dados abertos do iNaturalist.',
-      'proj.iss.kind': 'Tempo real • Espaço',
+      'proj.iss.kind': 'Tempo real, espaço',
       'proj.iss.title': 'Rastreador da Estação Espacial',
       'proj.iss.desc': 'Painel que mostra <strong>em tempo real onde a Estação Espacial Internacional (ISS) está</strong>, com altitude, velocidade e rota estimada em um mapa.',
       'tag.publicApi': 'API pública',
-      'proj.sr.kind': 'Windows • Android',
+      'proj.sr.kind': 'Windows e Android',
       'proj.sr.desc': 'Transforma o <strong>celular Android em controle do PC com Windows</strong>: abre jogos e soma o tempo jogado, funciona como trackpad e teclado, ajusta o volume, envia arquivos e liga o computador pela rede (Wake-on-LAN).',
-      'proj.bf.kind': 'Mod de Jogo • Unreal Engine',
+      'proj.bf.kind': 'Mod de jogo, Unreal Engine',
       'proj.bf.desc': 'Mod para <strong>Dragon Ball: Sparking! ZERO</strong> que altera dinamicamente a postura dos personagens para uma animação de <strong>cansaço/ofegante</strong> ao atingir a última barra de vida (vermelha), 100% visual e compatível com todo o elenco.',
-      'proj.eb.kind': 'Automação • Natureza',
+      'proj.eb.kind': 'Automação, natureza',
       'proj.eb.desc': 'Envia <strong>alertas no Telegram</strong> quando uma ave é avistada na região escolhida, usando os dados públicos do eBird (Cornell Lab of Ornithology).',
       'proj.cv.kind': 'Site institucional',
       'proj.cv.desc': 'Site para uma academia, com <strong>design responsivo</strong> e carregamento rápido, pensado para funcionar bem tanto no celular quanto no computador.',
@@ -103,17 +102,17 @@ document.addEventListener('DOMContentLoaded', () => {
       'skills.g3.desc': 'Interfaces web responsivas, painéis em tempo real e mapas georreferenciados.',
       'skills.g4.title': 'Infraestrutura & métodos',
       'skills.g4.desc': 'Observabilidade, redes corporativas, bancos na nuvem e entrega ágil orientada a SLA.',
-      'edu.s1.meta': 'Tecnologia • 2023 — 2025',
+      'edu.s1.meta': 'Tecnologia, 2023 – 2025',
       'edu.s1.title': 'Análise e Desenvolvimento de Sistemas',
-      'edu.s1.school': 'USJT • Universidade São Judas Tadeu',
+      'edu.s1.school': 'USJT, Universidade São Judas Tadeu',
       'edu.s1.desc': 'Engenharia de software, modelagem de banco de dados, arquitetura de sistemas e boas práticas de desenvolvimento.',
-      'edu.s2.meta': 'Pós-graduação • 2020 — 2022',
+      'edu.s2.meta': 'Pós-graduação, 2020 – 2022',
       'edu.s2.title': 'Recuperação e Manejo de Fauna e Flora',
-      'edu.s2.school': 'UNISA • Universidade Santo Amaro',
+      'edu.s2.school': 'UNISA, Universidade Santo Amaro',
       'edu.s2.desc': 'Metodologias analíticas, coleta e amostragem de dados quantitativos de biodiversidade.',
-      'edu.s3.meta': 'Bacharelado • 2016 — 2020',
+      'edu.s3.meta': 'Bacharelado, 2016 – 2020',
       'edu.s3.title': 'Ciências Biológicas',
-      'edu.s3.school': 'UNINOVE • Universidade Nove de Julho',
+      'edu.s3.school': 'UNINOVE, Universidade Nove de Julho',
       'edu.s3.desc': 'Método científico, estatística aplicada e pensamento crítico para resolver problemas com evidências.',
       'edu.langs': 'Idiomas',
       'edu.p1': '<strong>Rigor investigativo:</strong> facilidade para encontrar a causa de problemas complexos em infraestrutura e código.',
@@ -121,12 +120,10 @@ document.addEventListener('DOMContentLoaded', () => {
       'edu.p3': '<strong>Aprendizado contínuo:</strong> foco constante em novas tecnologias e padrões de arquitetura.',
       'contact.title': 'Vamos conversar?',
       'contact.desc': 'Aberto a oportunidades como Analista de Sistemas e Desenvolvedor Back-End. Fique à vontade para entrar em contato por qualquer um dos canais abaixo.',
-      'footer.topAria': 'Voltar ao início da página',
+      'footer.top': 'Voltar ao topo',
       'toast.copied': 'E-mail copiado para a área de transferência!',
       'menu.title': 'Navegação',
-      'menu.open': 'Abrir menu',
       'menu.close': 'Fechar menu',
-      'footer.social': 'Redes',
       'hero.role': 'Analista de Sistemas MES e Desenvolvedor Back-End',
       'hero.talk': 'Fale comigo',
       'hero.rot': 'Trabalho com',
@@ -137,7 +134,7 @@ document.addEventListener('DOMContentLoaded', () => {
       'about.tabs': 'Sobre mim',
       'about.summary': 'Resumo',
       'about.pillars': 'Pilares',
-      'about.photo': 'Retrato de Igor Carlos Dias',
+      'about.photo': 'Igor Carlos Dias em pixel art',
       'proj.all': 'Ver todos os projetos',
       'proj.less': 'Mostrar menos projetos',
       'proj.more.title': 'Mais código no GitHub',
@@ -171,22 +168,21 @@ document.addEventListener('DOMContentLoaded', () => {
       'lang.pt': 'Portuguese',
       'lang.en': 'English',
       'lang.pt.level': 'Native / Fluent',
-      'lang.en.level': 'Intermediate • Technical reading & documentation',
+      'lang.en.level': 'Intermediate, technical reading & documentation',
       'hero.resume': 'Download Resume (PDF)',
       'hero.copyEmail': 'Copy email',
       'about.body': 'Hello! My name is <strong>Igor Carlos Dias</strong>, I am an Information Technology professional with <strong>5+ years of experience</strong> in the field, working across <strong>databases, systems integration, software development, infrastructure, and networks</strong>.',
       'exp.subtitle': 'Background in corporate infrastructure, enterprise support, and manufacturing execution systems.',
-      'exp.current': 'Current',
-      'exp.gtr.role': 'MES Systems Analyst • São Paulo, SP',
-      'exp.gtr.period': 'Dec 2022 — Present',
+      'exp.gtr.role': 'MES Systems Analyst, São Paulo, SP',
+      'exp.gtr.period': 'Dec 2022 – Present',
       'exp.gtr.intro': 'Optimization and support of <strong>manufacturing MES</strong> in critical industrial environments, ensuring high production line availability.',
       'exp.gtr.b1': '<strong>MES Sustainment:</strong> optimization and support of manufacturing MES, reducing downtime through agile incident diagnosis and stabilization of critical routines.',
       'exp.gtr.b2': '<strong>SQL Server:</strong> refactoring of stored procedures and queries in SQL Server, accelerating analytical reports, manufacturing consistency, and database response times.',
       'exp.gtr.b3': '<strong>MES &amp; ERP Integration:</strong> high-availability integration between MES and ERP via REST APIs and ETL routines, safeguarding data flow and reducing manual errors.',
       'exp.gtr.b4': '<strong>Automation &amp; Deploy:</strong> pipeline automation with Node-RED and scripts, mitigating operational bottlenecks and orchestrating agile deployment of APIs and apps on IIS.',
       'tag.mes': 'MES Systems',
-      'exp.dell.role': 'IT Analyst • Remote / Hybrid',
-      'exp.dell.period': 'Jan 2021 — Sep 2022',
+      'exp.dell.role': 'IT Analyst, remote and hybrid',
+      'exp.dell.period': 'Jan 2021 – Sep 2022',
       'exp.dell.intro': 'Advanced N2 technical support for large enterprise clients across multiplatform environments.',
       'exp.dell.b1': 'Agile N2 multiplatform Windows and Linux support, reducing downtime through accurate technical triage.',
       'exp.dell.b2': 'Analytical resolution of critical failures in hardware, OS, and corporate software.',
@@ -195,8 +191,8 @@ document.addEventListener('DOMContentLoaded', () => {
       'exp.dell.b5': 'Incident management under the ITIL framework, ensuring strict SLA compliance.',
       'tag.entSupport': 'Enterprise Support',
       'tag.tcpip': 'TCP/IP Networks',
-      'exp.hp.role': 'IT Support Analyst • São Paulo, SP',
-      'exp.hp.period': 'Feb 2018 — Jun 2018',
+      'exp.hp.role': 'IT Support Analyst, São Paulo, SP',
+      'exp.hp.period': 'Feb 2018 – Jun 2018',
       'exp.hp.intro': 'Specialized technical support for users of HP corporate hardware and enterprise solutions.',
       'exp.hp.b1': 'Remote diagnostics of hardware, firmware, and peripheral failures.',
       'exp.hp.b2': 'Installation, recovery, and configuration of operating systems and drivers.',
@@ -213,17 +209,17 @@ document.addEventListener('DOMContentLoaded', () => {
       'proj.repo': 'View repository',
       'proj.cc.kind': 'Personal finance',
       'proj.cc.desc': 'Organizes personal finances using the <strong>60/30/10 rule</strong> (essentials, personal, and savings). The rule can be customized per user. Automatically reads Nubank credit card statements and generates a statement score with <strong>artificial intelligence</strong>.',
-      'proj.bio.kind': 'Citizen science • Maps',
+      'proj.bio.kind': 'Citizen science, maps',
       'proj.bio.desc': 'Interactive biodiversity map: search for any animal or plant and see <strong>where it has been observed worldwide</strong>, with photos and open data from iNaturalist.',
-      'proj.iss.kind': 'Real-time • Space',
+      'proj.iss.kind': 'Real-time, space',
       'proj.iss.title': 'International Space Station Tracker',
       'proj.iss.desc': 'Real-time dashboard showing <strong>where the International Space Station (ISS) is</strong>, including altitude, speed, and estimated orbital path on a map.',
       'tag.publicApi': 'Public API',
-      'proj.sr.kind': 'Windows • Android',
+      'proj.sr.kind': 'Windows e Android',
       'proj.sr.desc': 'Turns an <strong>Android phone into a remote for a Windows PC</strong>: launches games and tracks playtime, works as a trackpad and keyboard, adjusts the volume, sends files, and powers on the computer over the network (Wake-on-LAN).',
-      'proj.bf.kind': 'Game Mod • Unreal Engine',
+      'proj.bf.kind': 'Game mod, Unreal Engine',
       'proj.bf.desc': 'Mod for <strong>Dragon Ball: Sparking! ZERO</strong> that dynamically switches character stance to an <strong>exhausted/panting</strong> animation on the final red health bar, 100% visual and compatible with the entire roster.',
-      'proj.eb.kind': 'Automation • Nature',
+      'proj.eb.kind': 'Automation, nature',
       'proj.eb.desc': 'Sends <strong>Telegram alerts</strong> whenever a bird species is spotted in your chosen region, powered by public eBird data (Cornell Lab of Ornithology).',
       'proj.cv.kind': 'Corporate website',
       'proj.cv.desc': 'Website for a fitness center featuring <strong>responsive design</strong> and fast loading, engineered to work seamlessly on mobile and desktop.',
@@ -235,30 +231,28 @@ document.addEventListener('DOMContentLoaded', () => {
       'skills.g3.desc': 'Responsive web interfaces, real-time dashboards, and georeferenced maps.',
       'skills.g4.title': 'Infrastructure & Methods',
       'skills.g4.desc': 'Observability, corporate networking, cloud databases, and SLA-driven agile delivery.',
-      'edu.s1.meta': 'Technology • 2023 — 2025',
+      'edu.s1.meta': 'Technology, 2023 – 2025',
       'edu.s1.title': 'Systems Analysis and Development',
-      'edu.s1.school': 'USJT • São Judas Tadeu University',
+      'edu.s1.school': 'USJT, São Judas Tadeu University',
       'edu.s1.desc': 'Software engineering, database modeling, systems architecture, and development best practices.',
-      'edu.s2.meta': 'Postgraduate • 2020 — 2022',
+      'edu.s2.meta': 'Postgraduate, 2020 – 2022',
       'edu.s2.title': 'Fauna and Flora Recovery and Management',
-      'edu.s2.school': 'UNISA • Santo Amaro University',
+      'edu.s2.school': 'UNISA, Santo Amaro University',
       'edu.s2.desc': 'Analytical methodologies, quantitative biodiversity data collection, and sampling.',
-      'edu.s3.meta': 'Bachelor’s Degree • 2016 — 2020',
+      'edu.s3.meta': 'Bachelor’s Degree, 2016 – 2020',
       'edu.s3.title': 'Biological Sciences',
-      'edu.s3.school': 'UNINOVE • Nove de Julho University',
+      'edu.s3.school': 'UNINOVE, Nove de Julho University',
       'edu.s3.desc': 'Scientific method, applied statistics, and evidence-based critical thinking for problem solving.',
       'edu.langs': 'Languages',
       'edu.p1': '<strong>Investigative rigor:</strong> strong ability to pinpoint root causes of complex issues in infrastructure and code.',
       'edu.p2': '<strong>Mission-critical resilience:</strong> hands-on experience with 24/7 systems operating on production lines.',
       'edu.p3': '<strong>Continuous learning:</strong> constant focus on emerging technologies and architecture patterns.',
-      'contact.title': 'Let\'s talk?',
+      'contact.title': 'Let\'s talk',
       'contact.desc': 'Open to opportunities as a Systems Analyst and Back-End Developer. Feel free to reach out through any of the channels below.',
-      'footer.topAria': 'Back to top of page',
+      'footer.top': 'Back to top',
       'toast.copied': 'Email copied to clipboard!',
       'menu.title': 'Navigation',
-      'menu.open': 'Open menu',
       'menu.close': 'Close menu',
-      'footer.social': 'Social',
       'hero.role': 'MES Systems Analyst and Back-End Developer',
       'hero.talk': 'Get in touch',
       'hero.rot': 'I work with',
@@ -269,7 +263,7 @@ document.addEventListener('DOMContentLoaded', () => {
       'about.tabs': 'About me',
       'about.summary': 'Summary',
       'about.pillars': 'Pillars',
-      'about.photo': 'Portrait of Igor Carlos Dias',
+      'about.photo': 'Igor Carlos Dias in pixel art',
       'proj.all': 'View all projects',
       'proj.less': 'Show fewer projects',
       'proj.more.title': 'More code on GitHub',
@@ -298,8 +292,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // ==========================================================================
   // 2. FUNDO ANIMADO (WEBGL)
-  // Um feixe de fios finos que ondula devagar, como dados em fluxo. Os fios
-  // perdem força atrás do nome e no rodapé da tela para o texto ficar legível.
+  // Um cabo flat que ondula e torce devagar: fios claros lado a
+  // lado. Ao carregar, eles entram da esquerda.
   // As cores vêm das variáveis --fx-* do CSS, então seguem o tema.
   // ==========================================================================
   const initBackground = () => {
@@ -311,10 +305,10 @@ document.addEventListener('DOMContentLoaded', () => {
     const fragment = `
       precision highp float;
       uniform vec2 res;
-      uniform float time, scale;
-      uniform vec3 bg, edge, core, deep;
+      uniform float time, scale, reveal, base;
+      uniform vec3 bg, wire, shade;
 
-      const float LINES = 30.0;
+      const float WIRES = 16.0;
 
       void main() {
         vec2 uv = gl_FragCoord.xy / res;
@@ -322,29 +316,28 @@ document.addEventListener('DOMContentLoaded', () => {
         float span = max(res.x / res.y, 1.05);
         float x = uv.x * span;
         float toPx = span * res.y / res.x;
+        float radius = clamp(res.y / scale * 0.0062, 3.5, 6.5);
 
-        float twist = 0.62 * sin(x * 1.15 - time * 0.11 + 0.8);
-        float twistSlope = 0.713 * cos(x * 1.15 - time * 0.11 + 0.8);
+        float twist = 0.52 * sin(x * 1.15 - time * 0.11 + 0.8);
+        float twistSlope = 0.598 * cos(x * 1.15 - time * 0.11 + 0.8);
 
-        float line = 0.0;
-        float glow = 0.0;
-        for (float i = 0.0; i < LINES; i++) {
-          float f = i / (LINES - 1.0);
-          float a = x * 1.5 + time * 0.16 + f * 1.1;
-          float b = x * 3.4 + time * 0.25 + f * 4.0;
-          float y = 0.5 + 0.26 * sin(a) + 0.05 * sin(b) + (f - 0.5) * twist;
-          float slope = (0.39 * cos(a) + 0.17 * cos(b) + (f - 0.5) * twistSlope) * toPx;
+        // O cabo ocupa a faixa entre o texto do topo e a barra de navegação
+        float band = 0.93 - base;
+
+        vec3 col = bg;
+        for (float i = 0.0; i < WIRES; i++) {
+          float f = i / (WIRES - 1.0);
+          float a = x * 1.5 + time * 0.16 + f * 0.7;
+          float b = x * 3.4 + time * 0.25 + f * 1.6;
+          float y = base + band * (0.5 + 0.24 * sin(a) + 0.04 * sin(b) + (f - 0.5) * twist);
+          float slope = band * (0.36 * cos(a) + 0.136 * cos(b) + (f - 0.5) * twistSlope) * toPx;
           float d = abs(uv.y - y) * res.y / (scale * sqrt(1.0 + slope * slope));
-          line = max(line, (1.0 - smoothstep(0.3, 1.4, d)) * (0.35 + 0.65 * f));
-          glow += 0.02 * exp(-d * 0.03);
+
+          // Cada fio cobre o anterior; a borda sombreada separa os vizinhos
+          float cover = 1.0 - smoothstep(radius - 0.6, radius + 0.6, d);
+          cover *= 1.0 - smoothstep(0.0, 0.02, uv.x - reveal + f * 0.35);
+          col = mix(col, mix(wire, shade, smoothstep(radius * 0.45, radius, d)), cover);
         }
-
-        vec2 center = (uv - vec2(0.5, 0.52)) / vec2(0.46, 0.30);
-        float mask = mix(0.3, 1.0, smoothstep(0.25, 1.15, length(center)));
-        mask *= mix(0.45, 1.0, smoothstep(0.04, 0.2, uv.y));
-
-        vec3 col = mix(bg, deep, min(glow, 1.0) * mask);
-        col = mix(col, mix(core, edge, line), line * mask);
         gl_FragColor = vec4(col, 1.0);
       }`;
 
@@ -372,19 +365,32 @@ document.addEventListener('DOMContentLoaded', () => {
     const uRes = uniform('res');
     const uTime = uniform('time');
     const uScale = uniform('scale');
+    const uReveal = uniform('reveal');
+    const uBase = uniform('base');
 
     let clock = 20;
+    let intro = reducedMotion ? 1 : 0;
     const draw = () => {
       gl.uniform1f(uTime, clock);
+      gl.uniform1f(uReveal, (1 - (1 - intro) ** 3) * 1.4);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     };
 
     const syncColors = () => {
       const css = getComputedStyle(root);
-      ['bg', 'edge', 'core', 'deep'].forEach((name) => {
+      ['bg', 'wire', 'shade'].forEach((name) => {
         const [r, g, b] = css.getPropertyValue(`--fx-${name}`).trim().split(/\s+/).map((c) => c / 255);
         gl.uniform3f(uniform(name), r, g, b);
       });
+      draw();
+    };
+
+    // Mantém os fios acima do texto pequeno, que assim fica sobre fundo liso
+    const place = () => {
+      const hero = $('home');
+      const text = 28 + hero.querySelector('.hero-text').offsetHeight + parseFloat(getComputedStyle(hero).paddingBottom);
+      const below = text - (hero.offsetHeight - canvas.clientHeight);
+      gl.uniform1f(uBase, Math.min(0.7, Math.max(0, below / canvas.clientHeight)));
       draw();
     };
 
@@ -398,11 +404,13 @@ document.addEventListener('DOMContentLoaded', () => {
       gl.viewport(0, 0, width, height);
       gl.uniform2f(uRes, width, height);
       gl.uniform1f(uScale, ratio);
-      draw();
+      place();
     };
 
     resize();
     syncColors();
+    document.fonts.ready.then(place);
+    onLanguage.push(place);
     canvas.classList.add('is-ready');
     window.addEventListener('resize', resize, { passive: true });
 
@@ -422,6 +430,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (delta < 32) return;
         last = now;
         clock += Math.min(delta, 100) / 1000;
+        intro = Math.min(1, intro + Math.min(delta, 100) / 2200);
         draw();
       };
       requestAnimationFrame(loop);
@@ -439,8 +448,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const applyTheme = (theme) => {
     root.setAttribute('data-theme', theme);
-    $('themeColorMeta').setAttribute('content', theme === 'light' ? '#cfd4dc' : '#000000');
-    $('themeToggleIcon').className = theme === 'dark' ? 'fa-solid fa-sun' : 'fa-solid fa-moon';
+    $('themeColorMeta').setAttribute('content', theme === 'light' ? '#c6d5ca' : '#10271e');
     themeBtn.setAttribute('aria-label', theme === 'dark' ? t('theme.toLight') : t('theme.toDark'));
     if (syncBackgroundColors) syncBackgroundColors();
   };
@@ -457,7 +465,7 @@ document.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('[data-i18n-alt]').forEach((el) => { el.alt = t(el.dataset.i18nAlt); });
 
     $('langSlideBtn').setAttribute('aria-checked', String(lang === 'en'));
-    applyTheme(root.getAttribute('data-theme') === 'light' ? 'light' : 'dark');
+    applyTheme(root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light');
     onLanguage.forEach((update) => update());
   };
 
@@ -473,24 +481,25 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // ==========================================================================
-  // 4. MENU LATERAL
+  // 4. MENU LATERAL E SEÇÃO ATUAL
   // ==========================================================================
   const menu = $('menu');
-  const menuLinks = menu.querySelectorAll('.drawer-nav a');
+  const navLinks = Array.from(document.querySelectorAll('[data-section]'));
+  const navSections = ['home', 'sobre', 'competencias', 'exp', 'projetos', 'contato'].map($);
+  let currentSection = '';
 
-  $('menuBtn').addEventListener('click', () => {
+  const markSection = () => {
     const probe = window.innerHeight * 0.4;
-    let current = 'home';
-    menuLinks.forEach((link) => {
-      if ($(link.dataset.section).getBoundingClientRect().top <= probe) current = link.dataset.section;
-    });
-    menuLinks.forEach((link) => {
-      if (link.dataset.section === current) link.setAttribute('aria-current', 'true');
+    const current = navSections.filter((section) => section.getBoundingClientRect().top <= probe).pop() || navSections[0];
+    if (current.id === currentSection) return;
+    currentSection = current.id;
+    navLinks.forEach((link) => {
+      if (link.dataset.section === currentSection) link.setAttribute('aria-current', 'true');
       else link.removeAttribute('aria-current');
     });
-    menu.showModal();
-  });
+  };
 
+  $('menuBtn').addEventListener('click', () => menu.showModal());
   $('menuClose').addEventListener('click', () => menu.close());
   menu.addEventListener('click', (e) => {
     // Clique no fundo (fora do painel) ou em um link fecha o menu
@@ -574,22 +583,117 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // ==========================================================================
-  // 8. ROLAGEM: SAÍDA DO TOPO, FUNDO DISCRETO E PROGRESSO DA LINHA DO TEMPO
+  // 8. FIO QUE PERCORRE A PÁGINA
+  // Desce por uma margem, cruza a tela na divisa de cada seção e volta pela
+  // outra, até o terminal ao lado do título de contato. O trecho vermelho
+  // avança com a rolagem e acende a derivação de cada empresa.
   // ==========================================================================
-  const timeline = $('timeline');
-  const heroCenter = document.querySelector('.hero-center');
+  const initWire = () => {
+    const main = $('main-content');
+    const [track, live, end] = $('wire').children;
+    const sections = navSections.slice(1);
+    const steps = Array.from(document.querySelectorAll('.step'));
+    const CROSSING = 200; // pixels de rolagem para cruzar a tela
+
+    let stops = []; // [posição na página, comprimento do fio já aceso]
+    let taps = [];
+    let total = 0;
+
+    const build = () => {
+      const top = main.getBoundingClientRect().top;
+      const box = sections[0].getBoundingClientRect();
+      const pad = parseFloat(getComputedStyle(sections[0]).paddingLeft);
+      const gap = Math.min(pad * 0.6, 44);
+      const sides = [box.left + pad - gap, box.right - pad + gap];
+      const radius = Math.min(gap, 28);
+      const arc = (Math.PI * radius) / 2;
+      const across = sides[1] - sides[0] - 2 * radius;
+      const middle = (el) => {
+        const r = el.getBoundingClientRect();
+        return r.top - top + r.height / 2;
+      };
+
+      let y = sections[0].offsetTop - 48;
+      let length = 0;
+      let side = 0;
+      let path = `M${sides[0]} ${y}`;
+      stops = [[y, 0]];
+      taps = [];
+
+      sections.slice(1).forEach((section, i) => {
+        const line = section.offsetTop;
+        if (sections[i].contains(steps[0])) {
+          steps.forEach((step) => taps.push([step, length + middle(step.querySelector('.step-logo')) - y]));
+        }
+        length += line - radius - y;
+        stops.push([line - radius, length]);
+
+        const dir = side === 0 ? 1 : -1;
+        const next = 1 - side;
+        path += `V${line - radius}`
+          + `A${radius} ${radius} 0 0 ${side === 0 ? 0 : 1} ${sides[side] + dir * radius} ${line}`
+          + `H${sides[next] - dir * radius}`
+          + `A${radius} ${radius} 0 0 ${side === 0 ? 1 : 0} ${sides[next]} ${line + radius}`;
+        length += 2 * arc + across;
+        stops.push([line - radius + CROSSING, length]);
+        y = line + radius;
+        side = next;
+      });
+
+      const finish = $('contactTitle').getBoundingClientRect().top - top + 26;
+      path += `V${finish}`;
+      length += finish - y;
+      stops.push([Math.max(finish, stops[stops.length - 1][0] + 1), length]);
+      total = length;
+
+      track.setAttribute('d', path);
+      live.setAttribute('d', path);
+      live.style.strokeDasharray = `${total} ${total + 20}`;
+      end.setAttribute('cx', sides[side]);
+      end.setAttribute('cy', finish);
+      root.style.setProperty('--tap', `${gap}px`);
+    };
+
+    const update = () => {
+      const tip = window.scrollY + window.innerHeight * 0.68;
+      let lit = total;
+      if (!reducedMotion) {
+        const next = stops.findIndex(([y]) => y > tip);
+        if (next === 0) lit = 0;
+        else if (next > 0) {
+          const [y0, l0] = stops[next - 1];
+          const [y1, l1] = stops[next];
+          lit = l0 + ((l1 - l0) * (tip - y0)) / (y1 - y0);
+        }
+      }
+      live.style.visibility = lit > 0 ? 'visible' : 'hidden';
+      live.style.strokeDashoffset = (total - lit).toFixed(1);
+      taps.forEach(([step, at]) => step.classList.toggle('is-live', lit >= at));
+      end.classList.toggle('is-live', lit >= total - 1);
+    };
+
+    // Fontes, idioma, abas e "ver todos" mudam a altura: o traçado acompanha
+    new ResizeObserver(() => { build(); update(); }).observe(main);
+    build();
+    return update;
+  };
+
+  const updateWire = initWire();
+
+  // ==========================================================================
+  // 9. ROLAGEM: SAÍDA DO TOPO, FUNDO DISCRETO E AVANÇO DO FIO
+  // ==========================================================================
+  const heroMain = document.querySelector('.hero-main');
   let ticking = false;
 
   const onScroll = () => {
     ticking = false;
-    const view = window.innerHeight;
-    const past = Math.min(1, window.scrollY / (view * 0.8));
-    heroCenter.style.setProperty('--leave', past.toFixed(3));
-    root.style.setProperty('--fx-opacity', (1 - past * 0.66).toFixed(3));
-
-    const box = timeline.getBoundingClientRect();
-    const progress = (view * 0.6 - box.top) / box.height;
-    timeline.style.setProperty('--progress', Math.max(0, Math.min(1, progress)).toFixed(3));
+    const past = Math.min(1, window.scrollY / (window.innerHeight * 0.8));
+    heroMain.style.setProperty('--leave', past.toFixed(3));
+    root.style.setProperty('--fx-opacity', (1 - past).toFixed(3));
+    $('topbar').classList.toggle('is-solid', past > 0.1);
+    markSection();
+    updateWire();
   };
 
   const requestScroll = () => {
@@ -602,7 +706,7 @@ document.addEventListener('DOMContentLoaded', () => {
   onScroll();
 
   // ==========================================================================
-  // 9. ROLAGEM SUAVE
+  // 10. ROLAGEM SUAVE
   // A roda do mouse desliza até o destino em vez de saltar, e os links
   // internos percorrem a página com aceleração e freio.
   // Toque, teclado e barra de rolagem seguem o comportamento do navegador.
@@ -693,7 +797,7 @@ document.addEventListener('DOMContentLoaded', () => {
   if (!reducedMotion) initSmoothScroll();
 
   // ==========================================================================
-  // 10. CONTATO: CÓPIA DO E-MAIL E FORMULÁRIO EM PASSOS
+  // 11. CONTATO: CÓPIA DO E-MAIL E FORMULÁRIO EM PASSOS
   // ==========================================================================
   const toast = $('toast');
   let toastTimer = null;
@@ -763,7 +867,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // ==========================================================================
-  // 11. RELÓGIO DE SÃO PAULO E ANO ATUAL
+  // 12. RELÓGIO DE SÃO PAULO E ANO ATUAL
   // ==========================================================================
   const clockEl = $('liveClock');
   const clockFormat = new Intl.DateTimeFormat('pt-BR', {

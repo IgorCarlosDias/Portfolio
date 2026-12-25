@@ -7,8 +7,8 @@ Analista de Sistemas MES em transição para desenvolvimento back-end. O site re
 ## Stack
 
 - HTML5, CSS3 e JavaScript puro (sem framework nem etapa de build)
-- Fontes Source Serif 4, Geist e Geist Mono (Google Fonts) e ícones Font Awesome
-- Fundo animado em WebGL puro, com gradiente CSS de reserva
+- Fontes Special Gothic e Special Gothic Expanded One (Google Fonts)
+- Cabo flat animado em WebGL puro no topo e fio em SVG que avança com a rolagem
 - Tema claro/escuro e alternância PT/EN no próprio navegador (`localStorage`)
 - Deploy automático na Vercel a cada push na `main`
 
@@ -18,8 +18,8 @@ Analista de Sistemas MES em transição para desenvolvimento back-end. O site re
 main/                 # raiz publicada na Vercel
 ├── index.html        # página única
 ├── assets/css/       # estilos
-├── assets/js/        # tema, idioma, menu, fundo WebGL, abas e formulário
-├── images/           # fotos, prints dos projetos, og-cover e currículo (PDF)
+├── assets/js/        # tema, idioma, menu, cabo WebGL, fio da página, abas e formulário
+├── images/           # fotos, prints dos projetos, logos das tecnologias (tech.svg), og-cover e currículo (PDF)
 ├── robots.txt
 └── sitemap.xml
 ```

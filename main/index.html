@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR" data-theme="dark">
+<html lang="pt-BR" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -10,7 +10,7 @@
   <meta name="description" content="Portfólio profissional de Igor Carlos Dias. Analista de Sistemas MES e Desenvolvedor Back-End. Especialista em SQL Server, Python, Docker, APIs REST e automação industrial com formação interdisciplinar." />
   <meta name="author" content="Igor Carlos Dias" />
   <meta name="robots" content="index, follow" />
-  <meta name="theme-color" content="#000000" id="themeColorMeta" />
+  <meta name="theme-color" content="#c6d5ca" id="themeColorMeta" />
   <link rel="canonical" href="https://igor-dias.vercel.app/" />
 
   <!-- Open Graph / Facebook / LinkedIn -->
@@ -60,28 +60,25 @@
       document.documentElement.classList.add('js');
       try {
         var saved = localStorage.getItem('portfolio-theme');
-        var theme = (saved === 'light' || saved === 'dark') ? saved : 'dark';
+        var theme = (saved === 'light' || saved === 'dark') ? saved : 'light';
         document.documentElement.setAttribute('data-theme', theme);
         var meta = document.getElementById('themeColorMeta');
-        if (meta) meta.setAttribute('content', theme === 'light' ? '#cfd4dc' : '#000000');
+        if (meta) meta.setAttribute('content', theme === 'light' ? '#c6d5ca' : '#10271e');
         var savedLang = localStorage.getItem('portfolio-lang');
         var lang = (savedLang === 'en' || savedLang === 'pt') ? savedLang : 'pt';
         document.documentElement.setAttribute('data-lang', lang);
         document.documentElement.setAttribute('lang', lang === 'en' ? 'en' : 'pt-BR');
       } catch (e) {
-        document.documentElement.setAttribute('data-theme', 'dark');
+        document.documentElement.setAttribute('data-theme', 'light');
         document.documentElement.setAttribute('data-lang', 'pt');
       }
     })();
   </script>
 
-  <!-- Tipografia e ícones (Source Serif 4 + Geist + Geist Mono + Font Awesome) -->
+  <!-- Tipografia -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Geist:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@60,400&display=swap" rel="stylesheet" />
-  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" media="print" onload="this.media='all'" />
-  <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" /></noscript>
+  <link href="https://fonts.googleapis.com/css2?family=Special+Gothic:wdth,wght@75..100,400..700&family=Special+Gothic+Expanded+One&display=swap" rel="stylesheet" />
 
   <!-- Stylesheet -->
   <link rel="stylesheet" href="assets/css/main.css" />
@@ -91,21 +88,28 @@
 <body>
   <a href="#main-content" class="skip-link" data-i18n="skip">Pular para o conteúdo principal</a>
 
-  <!-- Fundo animado (WebGL, com gradiente CSS de reserva) -->
+  <!-- Fundo animado: cabo flat em WebGL -->
   <div class="fx" aria-hidden="true"><canvas id="fxCanvas"></canvas></div>
 
-  <header class="topbar">
-    <a href="#home" class="brand" aria-label="Início" data-i18n-aria="nav.home">
-      <span class="brand-pulse" aria-hidden="true"></span>~/igor.dias
-    </a>
+  <header class="topbar" id="topbar">
+    <a href="#home" class="brand" aria-label="Início" data-i18n-aria="nav.home">Igor Dias</a>
+    <nav class="topnav" aria-label="Navegação" data-i18n-aria="menu.title">
+      <a href="#sobre" data-section="sobre" data-i18n="nav.about">Sobre</a>
+      <a href="#competencias" data-section="competencias" data-i18n="nav.skills">Competências</a>
+      <a href="#exp" data-section="exp" data-i18n="nav.exp">Experiência</a>
+      <a href="#projetos" data-section="projetos" data-i18n="nav.projects">Projetos</a>
+      <a href="#contato" data-section="contato" data-i18n="nav.contact">Contato</a>
+    </nav>
     <div class="topbar-actions">
       <button type="button" class="lang-slide" id="langSlideBtn" role="switch" aria-checked="false" aria-label="Traduzir portfólio para inglês" data-i18n-aria="lang.switch">
         <span class="lang-slide-thumb" aria-hidden="true"></span>
         <span class="lang-opt lang-opt-pt">PT</span>
         <span class="lang-opt lang-opt-en">EN</span>
       </button>
-      <button type="button" class="round-btn" id="themeToggleBtn" aria-label="Alternar para modo claro"><i class="fa-solid fa-sun" id="themeToggleIcon" aria-hidden="true"></i></button>
-      <button type="button" class="menu-btn" id="menuBtn" aria-haspopup="dialog" aria-controls="menu" aria-label="Abrir menu" data-i18n-aria="menu.open">Menu <span class="burger" aria-hidden="true"></span></button>
+      <button type="button" class="icon-btn theme-btn" id="themeToggleBtn" aria-label="Alternar para modo escuro">
+        <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="2" /><path d="M10 2a8 8 0 0 1 0 16Z" fill="currentColor" /></svg>
+      </button>
+      <button type="button" class="menu-btn" id="menuBtn" aria-haspopup="dialog" aria-controls="menu">Menu</button>
     </div>
   </header>
 
@@ -113,18 +117,18 @@
     <div class="drawer-inner">
       <div class="drawer-head">
         <h2 data-i18n="menu.title" id="menuTitle">Navegação</h2>
-        <button type="button" class="round-btn" id="menuClose" aria-label="Fechar menu" data-i18n-aria="menu.close"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+        <button type="button" class="icon-btn" id="menuClose" aria-label="Fechar menu" data-i18n-aria="menu.close"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg></button>
       </div>
       <nav class="drawer-nav" aria-labelledby="menuTitle">
-        <a href="#home" data-section="home"><span data-i18n="nav.home">Início</span><span class="drawer-num" aria-hidden="true">01</span></a>
-        <a href="#sobre" data-section="sobre"><span data-i18n="nav.about">Sobre</span><span class="drawer-num" aria-hidden="true">02</span></a>
-        <a href="#competencias" data-section="competencias"><span data-i18n="nav.skills">Competências</span><span class="drawer-num" aria-hidden="true">03</span></a>
-        <a href="#exp" data-section="exp"><span data-i18n="nav.exp">Experiência</span><span class="drawer-num" aria-hidden="true">04</span></a>
-        <a href="#projetos" data-section="projetos"><span data-i18n="nav.projects">Projetos</span><span class="drawer-num" aria-hidden="true">05</span></a>
-        <a href="#contato" data-section="contato"><span data-i18n="nav.contact">Contato</span><span class="drawer-num" aria-hidden="true">06</span></a>
+        <a href="#home" data-section="home" data-i18n="nav.home">Início</a>
+        <a href="#sobre" data-section="sobre" data-i18n="nav.about">Sobre</a>
+        <a href="#competencias" data-section="competencias" data-i18n="nav.skills">Competências</a>
+        <a href="#exp" data-section="exp" data-i18n="nav.exp">Experiência</a>
+        <a href="#projetos" data-section="projetos" data-i18n="nav.projects">Projetos</a>
+        <a href="#contato" data-section="contato" data-i18n="nav.contact">Contato</a>
       </nav>
       <div class="drawer-foot">
-        <a href="images/curriculo.pdf" target="_blank" rel="noopener noreferrer"><span data-i18n="hero.resume">Baixar currículo (PDF)</span></a>
+        <a href="images/curriculo.pdf" target="_blank" rel="noopener noreferrer" data-i18n="hero.resume">Baixar currículo (PDF)</a>
         <a href="https://github.com/IgorCarlosDias" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="https://www.linkedin.com/in/igordias96/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
       </div>
@@ -133,64 +137,67 @@
 
   <main id="main-content">
 
-    <!-- 01 Início -->
+    <!-- Fio que percorre a página; o traçado é montado no main.js -->
+    <svg class="wire" id="wire" aria-hidden="true"><path class="wire-track" /><path class="wire-live" /><circle class="wire-end" r="9" /></svg>
+
+    <!-- Início -->
     <section id="home" class="hero">
-      <div class="hero-center">
-        <h1 class="hero-name"><span>Igor Carlos</span> <span>Dias</span></h1>
-        <p class="hero-role" data-i18n="hero.role">Analista de Sistemas MES e Desenvolvedor Back-End</p>
-        <div class="hero-links">
-          <a href="#contato"><span data-i18n="hero.talk">Fale comigo</span></a>
-          <a href="images/curriculo.pdf" target="_blank" rel="noopener noreferrer"><span data-i18n="hero.resume">Baixar currículo (PDF)</span></a>
+      <div class="hero-main">
+        <h1 class="hero-name"><span>Igor</span> <span>Carlos</span> <span>Dias</span></h1>
+        <div class="hero-text">
+          <p class="hero-role" data-i18n="hero.role">Analista de Sistemas MES e Desenvolvedor Back-End</p>
+          <p class="hero-rot"><span data-i18n="hero.rot">Trabalho com</span> <strong id="heroRotator">SQL Server</strong></p>
+          <div class="hero-links">
+            <a class="solid-btn" href="#contato" data-i18n="hero.talk">Fale comigo</a>
+            <a class="line-btn" href="images/curriculo.pdf" target="_blank" rel="noopener noreferrer" data-i18n="hero.resume">Baixar currículo (PDF)</a>
+          </div>
+          <p class="hero-status" data-i18n="rail.available">Disponível para oportunidades</p>
         </div>
-      </div>
-      <div class="hero-base">
-        <p class="hero-status"><span class="status-dot" aria-hidden="true"></span><span data-i18n="rail.available">Disponível para oportunidades</span></p>
-        <p class="hero-rot"><span data-i18n="hero.rot">Trabalho com</span> <strong id="heroRotator">SQL Server</strong></p>
       </div>
     </section>
 
-    <!-- 02 Sobre -->
+    <!-- Sobre -->
     <section id="sobre" class="section">
       <div class="sec-head">
-        <h2 class="sec-title"><span class="sec-num" aria-hidden="true">02</span><span class="sec-label" data-i18n="nav.about">Sobre</span></h2>
+        <h2 class="sec-title" data-i18n="nav.about">Sobre</h2>
       </div>
       <div class="about">
-        <div class="about-card">
-          <div class="about-panels">
-            <div class="about-panel is-active" id="resumo" role="tabpanel" aria-labelledby="tab-resumo">
-              <p class="about-lead" data-i18n-html="about.body">Olá! Me chamo <strong>Igor Carlos Dias</strong>, sou profissional de Tecnologia da Informação com <strong>+5 anos de experiência</strong> na área e atuação entre <strong>bancos de dados, integração de sistemas, desenvolvimento de software, infraestrutura e redes</strong>.</p>
-            </div>
-            <div class="about-panel" id="formacao" role="tabpanel" aria-labelledby="tab-formacao">
-              <ul class="edu-list">
-                <li><span class="edu-meta" data-i18n="edu.s1.meta">Tecnologia • 2023 — 2025</span><div><h3 data-i18n="edu.s1.title">Análise e Desenvolvimento de Sistemas</h3><span class="edu-school" data-i18n="edu.s1.school">USJT • Universidade São Judas Tadeu</span><p data-i18n="edu.s1.desc">Engenharia de software, modelagem de banco de dados, arquitetura de sistemas e boas práticas de desenvolvimento.</p></div></li>
-                <li><span class="edu-meta" data-i18n="edu.s2.meta">Pós-graduação • 2020 — 2022</span><div><h3 data-i18n="edu.s2.title">Recuperação e Manejo de Fauna e Flora</h3><span class="edu-school" data-i18n="edu.s2.school">UNISA • Universidade Santo Amaro</span><p data-i18n="edu.s2.desc">Metodologias analíticas, coleta e amostragem de dados quantitativos de biodiversidade.</p></div></li>
-                <li><span class="edu-meta" data-i18n="edu.s3.meta">Bacharelado • 2016 — 2020</span><div><h3 data-i18n="edu.s3.title">Ciências Biológicas</h3><span class="edu-school" data-i18n="edu.s3.school">UNINOVE • Universidade Nove de Julho</span><p data-i18n="edu.s3.desc">Método científico, estatística aplicada e pensamento crítico para resolver problemas com evidências.</p></div></li>
-              </ul>
-            </div>
-            <div class="about-panel" id="idiomas" role="tabpanel" aria-labelledby="tab-idiomas">
-              <dl class="lang-list"><div><dt data-i18n="lang.pt">Português</dt><dd data-i18n="lang.pt.level">Nativo / Fluente</dd></div><div><dt data-i18n="lang.en">Inglês</dt><dd data-i18n="lang.en.level">Intermediário • Leitura técnica e documentação</dd></div></dl>
-            </div>
-            <div class="about-panel" id="pilares" role="tabpanel" aria-labelledby="tab-pilares">
-              <ul class="pillar-list"><li data-i18n-html="edu.p1"><strong>Rigor investigativo:</strong> facilidade para encontrar a causa de problemas complexos em infraestrutura e código.</li><li data-i18n-html="edu.p2"><strong>Resiliência em missão crítica:</strong> experiência com sistemas que operam 24/7 em linhas de produção.</li><li data-i18n-html="edu.p3"><strong>Aprendizado contínuo:</strong> foco constante em novas tecnologias e padrões de arquitetura.</li></ul>
-            </div>
-          </div>
+        <div class="about-main">
           <div class="about-tabs" role="tablist" aria-label="Sobre mim" data-i18n-aria="about.tabs">
             <button data-i18n="about.summary" type="button" role="tab" id="tab-resumo" aria-controls="resumo" aria-selected="true">Resumo</button>
             <button data-i18n="nav.edu" type="button" role="tab" id="tab-formacao" aria-controls="formacao" aria-selected="false" tabindex="-1">Formação</button>
             <button data-i18n="edu.langs" type="button" role="tab" id="tab-idiomas" aria-controls="idiomas" aria-selected="false" tabindex="-1">Idiomas</button>
             <button data-i18n="about.pillars" type="button" role="tab" id="tab-pilares" aria-controls="pilares" aria-selected="false" tabindex="-1">Pilares</button>
           </div>
+          <div class="about-panels">
+            <div class="about-panel is-active" id="resumo" role="tabpanel" aria-labelledby="tab-resumo">
+              <p class="about-lead" data-i18n-html="about.body">Olá! Me chamo <strong>Igor Carlos Dias</strong>, sou profissional de Tecnologia da Informação com <strong>+5 anos de experiência</strong> na área e atuação entre <strong>bancos de dados, integração de sistemas, desenvolvimento de software, infraestrutura e redes</strong>.</p>
+            </div>
+            <div class="about-panel" id="formacao" role="tabpanel" aria-labelledby="tab-formacao">
+              <ul class="edu-list">
+                <li><span class="edu-meta" data-i18n="edu.s1.meta">Tecnologia, 2023 – 2025</span><div><h3 data-i18n="edu.s1.title">Análise e Desenvolvimento de Sistemas</h3><span class="edu-school" data-i18n="edu.s1.school">USJT, Universidade São Judas Tadeu</span><p data-i18n="edu.s1.desc">Engenharia de software, modelagem de banco de dados, arquitetura de sistemas e boas práticas de desenvolvimento.</p></div></li>
+                <li><span class="edu-meta" data-i18n="edu.s2.meta">Pós-graduação, 2020 – 2022</span><div><h3 data-i18n="edu.s2.title">Recuperação e Manejo de Fauna e Flora</h3><span class="edu-school" data-i18n="edu.s2.school">UNISA, Universidade Santo Amaro</span><p data-i18n="edu.s2.desc">Metodologias analíticas, coleta e amostragem de dados quantitativos de biodiversidade.</p></div></li>
+                <li><span class="edu-meta" data-i18n="edu.s3.meta">Bacharelado, 2016 – 2020</span><div><h3 data-i18n="edu.s3.title">Ciências Biológicas</h3><span class="edu-school" data-i18n="edu.s3.school">UNINOVE, Universidade Nove de Julho</span><p data-i18n="edu.s3.desc">Método científico, estatística aplicada e pensamento crítico para resolver problemas com evidências.</p></div></li>
+              </ul>
+            </div>
+            <div class="about-panel" id="idiomas" role="tabpanel" aria-labelledby="tab-idiomas">
+              <dl class="lang-list"><div><dt data-i18n="lang.pt">Português</dt><dd data-i18n="lang.pt.level">Nativo / Fluente</dd></div><div><dt data-i18n="lang.en">Inglês</dt><dd data-i18n="lang.en.level">Intermediário, leitura técnica e documentação</dd></div></dl>
+            </div>
+            <div class="about-panel" id="pilares" role="tabpanel" aria-labelledby="tab-pilares">
+              <ul class="pillar-list"><li data-i18n-html="edu.p1"><strong>Rigor investigativo:</strong> facilidade para encontrar a causa de problemas complexos em infraestrutura e código.</li><li data-i18n-html="edu.p2"><strong>Resiliência em missão crítica:</strong> experiência com sistemas que operam 24/7 em linhas de produção.</li><li data-i18n-html="edu.p3"><strong>Aprendizado contínuo:</strong> foco constante em novas tecnologias e padrões de arquitetura.</li></ul>
+            </div>
+          </div>
         </div>
         <figure class="portrait">
-          <picture><source srcset="images/foto.webp" type="image/webp" /><img src="images/foto.jpg" alt="Retrato de Igor Carlos Dias" data-i18n-alt="about.photo" width="400" height="400" loading="lazy" decoding="async" /></picture>
+          <img src="images/avatar.png" alt="Igor Carlos Dias em pixel art" data-i18n-alt="about.photo" width="250" height="250" loading="lazy" decoding="async" />
         </figure>
       </div>
     </section>
 
-    <!-- 03 Competências -->
-    <section id="competencias" class="section section-skills">
-      <div class="sec-head is-right">
-        <h2 class="sec-title"><span class="sec-num" aria-hidden="true">03</span><span class="sec-label" data-i18n="nav.skills">Competências</span></h2>
+    <!-- Competências -->
+    <section id="competencias" class="section">
+      <div class="sec-head">
+        <h2 class="sec-title" data-i18n="nav.skills">Competências</h2>
         <p class="sec-sub" data-i18n="skills.subtitle">Tecnologias, bancos de dados, ferramentas industriais e práticas aplicadas em produção.</p>
       </div>
       <div class="skills">
@@ -199,26 +206,26 @@
               <h3 data-i18n="skills.g1.title">Programação &amp; dados</h3>
               <p data-i18n="skills.g1.desc">Desenvolvimento back-end, modelagem relacional/NoSQL, APIs REST e integração com IA.</p>
             </div>
-            <ul class="skill-chips">
-              <li class="skill-chip"><i class="fab fa-python" aria-hidden="true"></i><span>Python</span></li>
-              <li class="skill-chip"><i class="fa-solid fa-bolt" aria-hidden="true"></i><span>FastAPI</span></li>
-              <li class="skill-chip"><i class="fa-solid fa-flask" aria-hidden="true"></i><span>Flask</span></li>
-              <li class="skill-chip"><i class="fa-solid fa-database" aria-hidden="true"></i><span>SQL Server</span></li>
-              <li class="skill-chip"><i class="fa-solid fa-database" aria-hidden="true"></i><span>MySQL</span></li>
-              <li class="skill-chip"><i class="fa-solid fa-database" aria-hidden="true"></i><span>SQLite</span></li>
-              <li class="skill-chip"><i class="fa-solid fa-leaf" aria-hidden="true"></i><span>MongoDB</span></li>
-              <li class="skill-chip"><i class="fa-solid fa-chart-line" aria-hidden="true"></i><span>InfluxDB</span></li>
-              <li class="skill-chip"><i class="fab fa-node-js" aria-hidden="true"></i><span>Node.js</span></li>
-              <li class="skill-chip"><i class="fa-solid fa-server" aria-hidden="true"></i><span>Express</span></li>
-              <li class="skill-chip"><i class="fa-solid fa-plug" aria-hidden="true"></i><span>REST APIs</span></li>
-              <li class="skill-chip"><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i><span>Gemini AI</span></li>
-              <li class="skill-chip"><i class="fa-solid fa-moon" aria-hidden="true"></i><span>Lua</span></li>
-              <li class="skill-chip"><i class="fa-solid fa-gamepad" aria-hidden="true"></i><span>Unreal Engine</span></li>
-              <li class="skill-chip"><i class="fa-solid fa-barcode" aria-hidden="true"></i><span>ZPL</span></li>
-              <li class="skill-chip"><i class="fa-solid fa-code" aria-hidden="true"></i><span>XML</span></li>
-              <li class="skill-chip"><i class="fa-solid fa-code" aria-hidden="true"></i><span>JSON</span></li>
-              <li class="skill-chip"><i class="fa-solid fa-book-open" aria-hidden="true"></i><span>Swagger</span></li>
-              <li class="skill-chip"><i class="fa-solid fa-right-left" aria-hidden="true"></i><span>ETL</span></li>
+            <ul class="skill-list">
+              <li><svg class="logo" aria-hidden="true"><use href="images/tech.svg#python" /></svg><span>Python</span></li>
+              <li><svg class="logo" aria-hidden="true"><use href="images/tech.svg#fastapi" /></svg><span>FastAPI</span></li>
+              <li><svg class="logo" aria-hidden="true"><use href="images/tech.svg#flask" /></svg><span>Flask</span></li>
+              <li><svg class="logo" aria-hidden="true"><use href="images/tech.svg#microsoftsqlserver" /></svg><span>SQL Server</span></li>
+              <li><svg class="logo" aria-hidden="true"><use href="images/tech.svg#mysql" /></svg><span>MySQL</span></li>
+              <li><svg class="logo" aria-hidden="true"><use href="images/tech.svg#sqlite" /></svg><span>SQLite</span></li>
+              <li><svg class="logo" aria-hidden="true"><use href="images/tech.svg#mongodb" /></svg><span>MongoDB</span></li>
+              <li><svg class="logo" aria-hidden="true"><use href="images/tech.svg#influxdb" /></svg><span>InfluxDB</span></li>
+              <li><svg class="logo" aria-hidden="true"><use href="images/tech.svg#nodedotjs" /></svg><span>Node.js</span></li>
+              <li><svg class="logo" aria-hidden="true"><use href="images/tech.svg#express" /></svg><span>Express</span></li>
+              <li><svg class="logo" aria-hidden="true"><use href="images/tech.svg#api" /></svg><span>REST APIs</span></li>
+              <li><svg class="logo" aria-hidden="true"><use href="images/tech.svg#googlegemini" /></svg><span>Gemini AI</span></li>
+              <li><svg class="logo" aria-hidden="true"><use href="images/tech.svg#lua" /></svg><span>Lua</span></li>
+              <li><svg class="logo" aria-hidden="true"><use href="images/tech.svg#unrealengine" /></svg><span>Unreal Engine</span></li>
+              <li><svg class="logo" aria-hidden="true"><use href="images/tech.svg#barcode" /></svg><span>ZPL</span></li>
+              <li><svg class="logo" aria-hidden="true"><use href="images/tech.svg#xml" /></svg><span>XML</span></li>
+              <li><svg class="logo" aria-hidden="true"><use href="images/tech.svg#json" /></svg><span>JSON</span></li>
+              <li><svg class="logo" aria-hidden="true"><use href="images/tech.svg#swagger" /></svg><span>Swagger</span></li>
+              <li><svg class="logo" aria-hidden="true"><use href="images/tech.svg#transform" /></svg><span>ETL</span></li>
             </ul>
           </article>
           <article class="skill-row">
@@ -226,16 +233,16 @@
               <h3 data-i18n="skills.g2.title">Automação &amp; indústria</h3>
               <p data-i18n="skills.g2.desc">Orquestração de processos de chão de fábrica, mensageria entre ERP e MES e conteinerização.</p>
             </div>
-            <ul class="skill-chips">
-              <li class="skill-chip"><i class="fa-solid fa-industry" aria-hidden="true"></i><span data-i18n="tag.mes">Sistemas MES</span></li>
-              <li class="skill-chip"><i class="fa-solid fa-diagram-project" aria-hidden="true"></i><span>Node-RED</span></li>
-              <li class="skill-chip"><i class="fa-solid fa-share-nodes" aria-hidden="true"></i><span>n8n</span></li>
-              <li class="skill-chip"><i class="fa-solid fa-terminal" aria-hidden="true"></i><span>PowerShell</span></li>
-              <li class="skill-chip"><i class="fa-solid fa-link" aria-hidden="true"></i><span>Webhooks</span></li>
-              <li class="skill-chip"><i class="fa-solid fa-boxes-stacked" aria-hidden="true"></i><span>ERP</span></li>
-              <li class="skill-chip"><i class="fab fa-docker" aria-hidden="true"></i><span>Docker</span></li>
-              <li class="skill-chip"><i class="fa-solid fa-cubes" aria-hidden="true"></i><span>Portainer</span></li>
-              <li class="skill-chip"><i class="fa-solid fa-server" aria-hidden="true"></i><span>IIS</span></li>
+            <ul class="skill-list">
+              <li><svg class="logo" aria-hidden="true"><use href="images/tech.svg#building-factory" /></svg><span data-i18n="tag.mes">Sistemas MES</span></li>
+              <li><svg class="logo" aria-hidden="true"><use href="images/tech.svg#nodered" /></svg><span>Node-RED</span></li>
+              <li><svg class="logo" aria-hidden="true"><use href="images/tech.svg#n8n" /></svg><span>n8n</span></li>
+              <li><svg class="logo" aria-hidden="true"><use href="images/tech.svg#powershell" /></svg><span>PowerShell</span></li>
+              <li><svg class="logo" aria-hidden="true"><use href="images/tech.svg#webhook" /></svg><span>Webhooks</span></li>
+              <li><svg class="logo" aria-hidden="true"><use href="images/tech.svg#packages" /></svg><span>ERP</span></li>
+              <li><svg class="logo" aria-hidden="true"><use href="images/tech.svg#docker" /></svg><span>Docker</span></li>
+              <li><svg class="logo" aria-hidden="true"><use href="images/tech.svg#portainer" /></svg><span>Portainer</span></li>
+              <li><svg class="logo" aria-hidden="true"><use href="images/tech.svg#server" /></svg><span>IIS</span></li>
             </ul>
           </article>
           <article class="skill-row">
@@ -243,13 +250,13 @@
               <h3>Front-End</h3>
               <p data-i18n="skills.g3.desc">Interfaces web responsivas, painéis em tempo real e mapas georreferenciados.</p>
             </div>
-            <ul class="skill-chips">
-              <li class="skill-chip"><i class="fab fa-react" aria-hidden="true"></i><span>React</span></li>
-              <li class="skill-chip"><i class="fab fa-js" aria-hidden="true"></i><span>JavaScript</span></li>
-              <li class="skill-chip"><i class="fab fa-html5" aria-hidden="true"></i><span>HTML5 &amp; CSS</span></li>
-              <li class="skill-chip"><i class="fab fa-sass" aria-hidden="true"></i><span>Sass</span></li>
-              <li class="skill-chip"><i class="fa-solid fa-bolt" aria-hidden="true"></i><span>Vite</span></li>
-              <li class="skill-chip"><i class="fa-solid fa-map-location-dot" aria-hidden="true"></i><span>Leaflet.js</span></li>
+            <ul class="skill-list">
+              <li><svg class="logo" aria-hidden="true"><use href="images/tech.svg#react" /></svg><span>React</span></li>
+              <li><svg class="logo" aria-hidden="true"><use href="images/tech.svg#javascript" /></svg><span>JavaScript</span></li>
+              <li><svg class="logo" aria-hidden="true"><use href="images/tech.svg#html5" /></svg><svg class="logo" aria-hidden="true"><use href="images/tech.svg#css3" /></svg><span>HTML5 &amp; CSS</span></li>
+              <li><svg class="logo" aria-hidden="true"><use href="images/tech.svg#sass" /></svg><span>Sass</span></li>
+              <li><svg class="logo" aria-hidden="true"><use href="images/tech.svg#vite" /></svg><span>Vite</span></li>
+              <li><svg class="logo" aria-hidden="true"><use href="images/tech.svg#leaflet" /></svg><span>Leaflet.js</span></li>
             </ul>
           </article>
           <article class="skill-row">
@@ -257,41 +264,40 @@
               <h3 data-i18n="skills.g4.title">Infraestrutura &amp; métodos</h3>
               <p data-i18n="skills.g4.desc">Observabilidade, redes corporativas, bancos na nuvem e entrega ágil orientada a SLA.</p>
             </div>
-            <ul class="skill-chips">
-              <li class="skill-chip"><i class="fab fa-linux" aria-hidden="true"></i><span>Linux &amp; Windows Server</span></li>
-              <li class="skill-chip"><i class="fa-solid fa-bolt" aria-hidden="true"></i><span>Supabase</span></li>
-              <li class="skill-chip"><i class="fa-solid fa-network-wired" aria-hidden="true"></i><span>Tailscale</span></li>
-              <li class="skill-chip"><i class="fa-solid fa-heart-pulse" aria-hidden="true"></i><span>Uptime Kuma</span></li>
-              <li class="skill-chip"><i class="fa-solid fa-bell" aria-hidden="true"></i><span>Zabbix</span></li>
-              <li class="skill-chip"><i class="fa-solid fa-chart-area" aria-hidden="true"></i><span>Grafana</span></li>
-              <li class="skill-chip"><i class="fa-solid fa-chart-pie" aria-hidden="true"></i><span>Metabase</span></li>
-              <li class="skill-chip"><i class="fa-solid fa-chart-column" aria-hidden="true"></i><span>Power BI</span></li>
-              <li class="skill-chip"><i class="fa-solid fa-database" aria-hidden="true"></i><span>DBeaver</span></li>
-              <li class="skill-chip"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i><span>Postman</span></li>
-              <li class="skill-chip"><i class="fa-solid fa-box-open" aria-hidden="true"></i><span>Inno Setup</span></li>
-              <li class="skill-chip"><i class="fab fa-github" aria-hidden="true"></i><span>Git &amp; GitHub</span></li>
-              <li class="skill-chip"><i class="fa-solid fa-ethernet" aria-hidden="true"></i><span data-i18n="tag.tcpip">Redes TCP/IP</span></li>
-              <li class="skill-chip"><i class="fa-solid fa-list-check" aria-hidden="true"></i><span>Scrum &amp; Kanban</span></li>
-              <li class="skill-chip"><i class="fab fa-jira" aria-hidden="true"></i><span>Jira</span></li>
-              <li class="skill-chip"><i class="fa-solid fa-clipboard-check" aria-hidden="true"></i><span>ITIL</span></li>
+            <ul class="skill-list">
+              <li><svg class="logo" aria-hidden="true"><use href="images/tech.svg#linux" /></svg><svg class="logo" aria-hidden="true"><use href="images/tech.svg#windows" /></svg><span>Linux &amp; Windows Server</span></li>
+              <li><svg class="logo" aria-hidden="true"><use href="images/tech.svg#supabase" /></svg><span>Supabase</span></li>
+              <li><svg class="logo" aria-hidden="true"><use href="images/tech.svg#tailscale" /></svg><span>Tailscale</span></li>
+              <li><svg class="logo" aria-hidden="true"><use href="images/tech.svg#uptimekuma" /></svg><span>Uptime Kuma</span></li>
+              <li><svg class="logo" aria-hidden="true"><use href="images/tech.svg#zabbix" /></svg><span>Zabbix</span></li>
+              <li><svg class="logo" aria-hidden="true"><use href="images/tech.svg#grafana" /></svg><span>Grafana</span></li>
+              <li><svg class="logo" aria-hidden="true"><use href="images/tech.svg#metabase" /></svg><span>Metabase</span></li>
+              <li><svg class="logo" aria-hidden="true"><use href="images/tech.svg#powerbi" /></svg><span>Power BI</span></li>
+              <li><svg class="logo" aria-hidden="true"><use href="images/tech.svg#dbeaver" /></svg><span>DBeaver</span></li>
+              <li><svg class="logo" aria-hidden="true"><use href="images/tech.svg#postman" /></svg><span>Postman</span></li>
+              <li><svg class="logo" aria-hidden="true"><use href="images/tech.svg#innosetup" /></svg><span>Inno Setup</span></li>
+              <li><svg class="logo" aria-hidden="true"><use href="images/tech.svg#git" /></svg><svg class="logo" aria-hidden="true"><use href="images/tech.svg#github" /></svg><span>Git &amp; GitHub</span></li>
+              <li><svg class="logo" aria-hidden="true"><use href="images/tech.svg#network" /></svg><span data-i18n="tag.tcpip">Redes TCP/IP</span></li>
+              <li><svg class="logo" aria-hidden="true"><use href="images/tech.svg#layout-kanban" /></svg><span>Scrum &amp; Kanban</span></li>
+              <li><svg class="logo" aria-hidden="true"><use href="images/tech.svg#jira" /></svg><span>Jira</span></li>
+              <li><svg class="logo" aria-hidden="true"><use href="images/tech.svg#checklist" /></svg><span>ITIL</span></li>
             </ul>
           </article>
       </div>
     </section>
 
-    <!-- 04 Experiência -->
+    <!-- Experiência -->
     <section id="exp" class="section">
       <div class="sec-head">
-        <h2 class="sec-title"><span class="sec-num" aria-hidden="true">04</span><span class="sec-label" data-i18n="nav.exp">Experiência</span></h2>
+        <h2 class="sec-title" data-i18n="nav.exp">Experiência</h2>
         <p class="sec-sub" data-i18n="exp.subtitle">Atuação em infraestrutura corporativa, suporte enterprise e implantação de sistemas de manufatura.</p>
       </div>
-      <ol class="timeline" id="timeline">
-          <li class="step is-current">
-            <span class="step-node"><picture><source srcset="images/GTR-Consultoria.webp" type="image/webp" /><img src="images/GTR-Consultoria.png" alt="" width="64" height="64" loading="lazy" decoding="async" /></picture></span>
-            <article class="step-card">
-              <div class="step-meta"><span class="step-period" data-i18n="exp.gtr.period">Dez 2022 — Presente</span><span class="step-badge" data-i18n="exp.current">Atual</span></div>
+      <ol class="steps">
+          <li class="step">
+            <div class="step-side"><span class="step-logo"><picture><source srcset="images/GTR-Consultoria.webp" type="image/webp" /><img src="images/GTR-Consultoria.png" alt="" width="64" height="64" loading="lazy" decoding="async" /></picture></span><p class="step-period" data-i18n="exp.gtr.period">Dez 2022 – Presente</p></div>
+            <article>
               <h3>GTR Consultoria</h3>
-              <p class="step-role" data-i18n="exp.gtr.role">Analista de Sistemas MES • São Paulo, SP</p>
+              <p class="step-role" data-i18n="exp.gtr.role">Analista de Sistemas MES, São Paulo, SP</p>
               <p class="step-intro" data-i18n-html="exp.gtr.intro">Otimização e sustentação de <strong>MES fabril</strong> em ambiente industrial crítico, garantindo alta disponibilidade da linha de produção.</p>
               <ul class="step-list">
                 <li data-i18n-html="exp.gtr.b1"><strong>Sustentação MES:</strong> otimização e sustentação de MES fabril, reduzindo tempo de parada via diagnóstico ágil de incidentes e estabilização de rotinas críticas.</li>
@@ -303,11 +309,10 @@
             </article>
           </li>
           <li class="step">
-            <span class="step-node"><picture><source srcset="images/dell-logo.webp" type="image/webp" /><img src="images/dell-logo.png" alt="" width="64" height="64" loading="lazy" decoding="async" /></picture></span>
-            <article class="step-card">
-              <div class="step-meta"><span class="step-period" data-i18n="exp.dell.period">Jan 2021 — Set 2022</span></div>
+            <div class="step-side"><span class="step-logo"><picture><source srcset="images/dell-logo.webp" type="image/webp" /><img src="images/dell-logo.png" alt="" width="64" height="64" loading="lazy" decoding="async" /></picture></span><p class="step-period" data-i18n="exp.dell.period">Jan 2021 – Set 2022</p></div>
+            <article>
               <h3>Dell Technologies</h3>
-              <p class="step-role" data-i18n="exp.dell.role">Analista de T.I. • Remoto / Híbrido</p>
+              <p class="step-role" data-i18n="exp.dell.role">Analista de T.I., remoto e híbrido</p>
               <p class="step-intro" data-i18n="exp.dell.intro">Suporte técnico N2 avançado para clientes corporativos de grande porte em ambientes multiplataforma.</p>
               <ul class="step-list">
                 <li data-i18n="exp.dell.b1">Suporte N2 ágil multiplataforma Windows e Linux, reduzindo tempo de downtime via triagem técnica precisa.</li>
@@ -320,11 +325,10 @@
             </article>
           </li>
           <li class="step">
-            <span class="step-node"><picture><source srcset="images/HP-Logo.webp" type="image/webp" /><img src="images/HP-Logo.png" alt="" width="64" height="64" loading="lazy" decoding="async" /></picture></span>
-            <article class="step-card">
-              <div class="step-meta"><span class="step-period" data-i18n="exp.hp.period">Fev 2018 — Jun 2018</span></div>
+            <div class="step-side"><span class="step-logo"><picture><source srcset="images/HP-Logo.webp" type="image/webp" /><img src="images/HP-Logo.png" alt="" width="64" height="64" loading="lazy" decoding="async" /></picture></span><p class="step-period" data-i18n="exp.hp.period">Fev 2018 – Jun 2018</p></div>
+            <article>
               <h3>Hewlett Packard (HP)</h3>
-              <p class="step-role" data-i18n="exp.hp.role">Analista de Suporte de T.I. • São Paulo, SP</p>
+              <p class="step-role" data-i18n="exp.hp.role">Analista de Suporte de T.I., São Paulo, SP</p>
               <p class="step-intro" data-i18n="exp.hp.intro">Atendimento especializado a usuários de equipamentos e soluções corporativas HP.</p>
               <ul class="step-list">
                 <li data-i18n="exp.hp.b1">Diagnóstico remoto de falhas em hardware, firmware e periféricos.</li>
@@ -337,116 +341,94 @@
       </ol>
     </section>
 
-    <!-- 05 Projetos -->
+    <!-- Projetos -->
     <section id="projetos" class="section">
-      <div class="sec-head is-right">
-        <h2 class="sec-title"><span class="sec-num" aria-hidden="true">05</span><span class="sec-label" data-i18n="nav.projects">Projetos</span></h2>
+      <div class="sec-head">
+        <h2 class="sec-title" data-i18n="nav.projects">Projetos</h2>
         <p class="sec-sub" data-i18n="proj.subtitle">Aplicações reais criadas para resolver problemas concretos. Onde há demonstração online, você pode testar na hora.</p>
       </div>
       <div class="projects" id="projectsGrid">
           <article class="project">
             <div class="project-media"><picture><source srcset="images/controlaconta.webp" type="image/webp" /><img src="images/controlaconta.jpg" alt="Controla Conta — Controle Financeiro Pessoal Inteligente com regra 60/30/10" width="556" height="313" loading="lazy" decoding="async" /></picture></div>
-            <div class="project-top"><h3 class="project-tab">Controla Conta</h3></div>
             <div class="project-body">
+              <h3>Controla Conta</h3>
+              <p class="project-kind" data-i18n="proj.cc.kind">Finanças pessoais</p>
               <p class="project-desc" data-i18n-html="proj.cc.desc">Organiza as finanças pessoais na regra <strong>60/30/10</strong> (essenciais, pessoais e reserva). Regra personalizável por usuário. Lê automaticamente a fatura do Nubank e gera um score da fatura com <strong>inteligência artificial</strong>.</p>
               <ul class="tags"><li>HTML5 / CSS3</li><li>JavaScript</li><li>SQLite</li></ul>
-              <div class="project-foot">
-                <span class="project-kind" data-i18n="proj.cc.kind">Finanças pessoais</span>
-                <span class="project-links"><a href="https://controlaconta.vercel.app/" target="_blank" rel="noopener noreferrer"><span data-i18n="proj.visit">Acessar projeto</span><span class="sr-only"> (Controla Conta)</span></a></span>
-              </div>
+              <p class="project-links"><a href="https://controlaconta.vercel.app/" target="_blank" rel="noopener noreferrer"><span data-i18n="proj.visit">Acessar projeto</span><span class="sr-only"> (Controla Conta)</span></a></p>
             </div>
           </article>
           <article class="project">
             <div class="project-media"><picture><source srcset="images/densidade_demografica.webp" type="image/webp" /><img src="images/densidade_demografica.png" alt="BioAtlas - Descubra onde a vida acontece com dados de ciência cidadã do iNaturalist" width="960" height="540" loading="lazy" decoding="async" /></picture></div>
-            <div class="project-top"><h3 class="project-tab">BioAtlas</h3></div>
             <div class="project-body">
+              <h3>BioAtlas</h3>
+              <p class="project-kind" data-i18n="proj.bio.kind">Ciência cidadã, mapas</p>
               <p class="project-desc" data-i18n-html="proj.bio.desc">Mapa interativo de biodiversidade: pesquise qualquer animal ou planta e veja <strong>onde ela já foi observada no mundo</strong>, com fotos e dados abertos do iNaturalist.</p>
               <ul class="tags"><li>HTML5 / CSS3</li><li>JavaScript</li><li>Python</li><li>iNaturalist API</li></ul>
-              <div class="project-foot">
-                <span class="project-kind" data-i18n="proj.bio.kind">Ciência cidadã • Mapas</span>
-                <span class="project-links"><a href="https://densidade-demografica.vercel.app/" target="_blank" rel="noopener noreferrer"><span data-i18n="proj.demo">Testar demo</span><span class="sr-only"> (BioAtlas)</span></a><a href="https://github.com/IgorCarlosDias/densidade-demografica" target="_blank" rel="noopener noreferrer"><span data-i18n="proj.code">Código</span><span class="sr-only"> (BioAtlas)</span></a></span>
-              </div>
+              <p class="project-links"><a href="https://densidade-demografica.vercel.app/" target="_blank" rel="noopener noreferrer"><span data-i18n="proj.demo">Testar demo</span><span class="sr-only"> (BioAtlas)</span></a><a href="https://github.com/IgorCarlosDias/densidade-demografica" target="_blank" rel="noopener noreferrer"><span data-i18n="proj.code">Código</span><span class="sr-only"> (BioAtlas)</span></a></p>
             </div>
           </article>
           <article class="project">
             <div class="project-media"><picture><source srcset="images/rastreador_iss.webp" type="image/webp" /><img src="images/rastreador_iss.png" alt="Painel em tempo real de rastreamento orbital da ISS" width="960" height="540" loading="lazy" decoding="async" /></picture></div>
-            <div class="project-top"><h3 class="project-tab" data-i18n="proj.iss.title">Rastreador da Estação Espacial</h3></div>
             <div class="project-body">
+              <h3 data-i18n="proj.iss.title">Rastreador da Estação Espacial</h3>
+              <p class="project-kind" data-i18n="proj.iss.kind">Tempo real, espaço</p>
               <p class="project-desc" data-i18n-html="proj.iss.desc">Painel que mostra <strong>em tempo real onde a Estação Espacial Internacional (ISS) está</strong>, com altitude, velocidade e rota estimada em um mapa.</p>
               <ul class="tags"><li>React</li><li>Leaflet</li><li data-i18n="tag.publicApi">API pública</li></ul>
-              <div class="project-foot">
-                <span class="project-kind" data-i18n="proj.iss.kind">Tempo real • Espaço</span>
-                <span class="project-links"><a href="https://rastreador-satelites.vercel.app/" target="_blank" rel="noopener noreferrer"><span data-i18n="proj.demo">Testar demo</span><span class="sr-only"> (Rastreador da Estação Espacial)</span></a><a href="https://github.com/IgorCarlosDias/rastreador-satelites" target="_blank" rel="noopener noreferrer"><span data-i18n="proj.code">Código</span><span class="sr-only"> (Rastreador da Estação Espacial)</span></a></span>
-              </div>
+              <p class="project-links"><a href="https://rastreador-satelites.vercel.app/" target="_blank" rel="noopener noreferrer"><span data-i18n="proj.demo">Testar demo</span><span class="sr-only"> (Rastreador da Estação Espacial)</span></a><a href="https://github.com/IgorCarlosDias/rastreador-satelites" target="_blank" rel="noopener noreferrer"><span data-i18n="proj.code">Código</span><span class="sr-only"> (Rastreador da Estação Espacial)</span></a></p>
             </div>
           </article>
           <article class="project">
             <div class="project-media"><picture><source srcset="images/syncremotepc.webp" type="image/webp" /><img src="images/syncremotepc.png" alt="SyncRemote PC — computador com Windows e biblioteca de jogos controlados por um celular Android" width="1280" height="720" loading="lazy" decoding="async" /></picture></div>
-            <div class="project-top"><h3 class="project-tab">SyncRemote PC</h3></div>
             <div class="project-body">
+              <h3>SyncRemote PC</h3>
+              <p class="project-kind" data-i18n="proj.sr.kind">Windows e Android</p>
               <p class="project-desc" data-i18n-html="proj.sr.desc">Transforma o <strong>celular Android em controle do PC com Windows</strong>: abre jogos e soma o tempo jogado, funciona como trackpad e teclado, ajusta o volume, envia arquivos e liga o computador pela rede (Wake-on-LAN).</p>
               <ul class="tags"><li>C# / .NET 8</li><li>WebSocket</li><li>SQLite</li><li>Supabase</li></ul>
-              <div class="project-foot">
-                <span class="project-kind" data-i18n="proj.sr.kind">Windows • Android</span>
-                <span class="project-links"><a href="https://syncremotepc.vercel.app/" target="_blank" rel="noopener noreferrer"><span data-i18n="proj.visit">Acessar projeto</span><span class="sr-only"> (SyncRemote PC)</span></a><a href="https://syncremotepc.vercel.app/download" target="_blank" rel="noopener noreferrer"><span data-i18n="proj.download">Baixar</span><span class="sr-only"> (SyncRemote PC)</span></a></span>
-              </div>
+              <p class="project-links"><a href="https://syncremotepc.vercel.app/" target="_blank" rel="noopener noreferrer"><span data-i18n="proj.visit">Acessar projeto</span><span class="sr-only"> (SyncRemote PC)</span></a><a href="https://syncremotepc.vercel.app/download" target="_blank" rel="noopener noreferrer"><span data-i18n="proj.download">Baixar</span><span class="sr-only"> (SyncRemote PC)</span></a></p>
             </div>
           </article>
           <article class="project is-extra">
             <div class="project-media"><picture><source srcset="images/battle_fatigue.webp" type="image/webp" /><img src="images/battle_fatigue.jpg" alt="Mod Battle Fatigue em Dragon Ball: Sparking! ZERO mostrando personagem em postura de cansaço com pouca vida" width="1024" height="728" loading="lazy" decoding="async" /></picture></div>
-            <div class="project-top"><h3 class="project-tab">Battle Fatigue — DBZ: Sparking! ZERO</h3></div>
             <div class="project-body">
+              <h3>Battle Fatigue — DBZ: Sparking! ZERO</h3>
+              <p class="project-kind" data-i18n="proj.bf.kind">Mod de jogo, Unreal Engine</p>
               <p class="project-desc" data-i18n-html="proj.bf.desc">Mod para <strong>Dragon Ball: Sparking! ZERO</strong> que altera dinamicamente a postura dos personagens para uma animação de <strong>cansaço/ofegante</strong> ao atingir a última barra de vida (vermelha), 100% visual e compatível com todo o elenco.</p>
               <ul class="tags"><li>Lua</li><li>UE4SS</li><li>Unreal Engine</li><li>Python</li></ul>
-              <div class="project-foot">
-                <span class="project-kind" data-i18n="proj.bf.kind">Mod de Jogo • Unreal Engine</span>
-                <span class="project-links"><a href="https://gamebanana.com/mods/745896" target="_blank" rel="noopener noreferrer">GameBanana<span class="sr-only"> (Battle Fatigue — DBZ: Sparking! ZERO)</span></a><a href="https://github.com/IgorCarlosDias/Battle-Fatigue-Low-HP-Stance-" target="_blank" rel="noopener noreferrer"><span data-i18n="proj.code">Código</span><span class="sr-only"> (Battle Fatigue — DBZ: Sparking! ZERO)</span></a></span>
-              </div>
+              <p class="project-links"><a href="https://gamebanana.com/mods/745896" target="_blank" rel="noopener noreferrer">GameBanana<span class="sr-only"> (Battle Fatigue — DBZ: Sparking! ZERO)</span></a><a href="https://github.com/IgorCarlosDias/Battle-Fatigue-Low-HP-Stance-" target="_blank" rel="noopener noreferrer"><span data-i18n="proj.code">Código</span><span class="sr-only"> (Battle Fatigue — DBZ: Sparking! ZERO)</span></a></p>
             </div>
           </article>
           <article class="project is-extra">
             <div class="project-media"><picture><source srcset="images/notifi_ebird.webp" type="image/webp" /><img src="images/notifi_ebird.png" alt="Interface e arquitetura da aplicação eBirdNotification" width="650" height="650" loading="lazy" decoding="async" /></picture></div>
-            <div class="project-top"><h3 class="project-tab">eBirdNotification</h3></div>
             <div class="project-body">
+              <h3>eBirdNotification</h3>
+              <p class="project-kind" data-i18n="proj.eb.kind">Automação, natureza</p>
               <p class="project-desc" data-i18n-html="proj.eb.desc">Envia <strong>alertas no Telegram</strong> quando uma ave é avistada na região escolhida, usando os dados públicos do eBird (Cornell Lab of Ornithology).</p>
               <ul class="tags"><li>Python</li><li>Telegram API</li><li>eBird API</li></ul>
-              <div class="project-foot">
-                <span class="project-kind" data-i18n="proj.eb.kind">Automação • Natureza</span>
-                <span class="project-links"><a href="https://github.com/IgorCarlosDias/eBirdNotification" target="_blank" rel="noopener noreferrer"><span data-i18n="proj.repo">Ver repositório</span><span class="sr-only"> (eBirdNotification)</span></a></span>
-              </div>
+              <p class="project-links"><a href="https://github.com/IgorCarlosDias/eBirdNotification" target="_blank" rel="noopener noreferrer"><span data-i18n="proj.repo">Ver repositório</span><span class="sr-only"> (eBirdNotification)</span></a></p>
             </div>
           </article>
           <article class="project is-extra">
             <div class="project-media"><picture><source srcset="images/corpoevida.webp" type="image/webp" /><img src="images/corpoevida.png" alt="Site institucional Corpo e Vida" width="709" height="846" loading="lazy" decoding="async" /></picture></div>
-            <div class="project-top"><h3 class="project-tab">Corpo e Vida</h3></div>
             <div class="project-body">
+              <h3>Corpo e Vida</h3>
+              <p class="project-kind" data-i18n="proj.cv.kind">Site institucional</p>
               <p class="project-desc" data-i18n-html="proj.cv.desc">Site para uma academia, com <strong>design responsivo</strong> e carregamento rápido, pensado para funcionar bem tanto no celular quanto no computador.</p>
               <ul class="tags"><li>HTML5</li><li>Sass</li><li>JavaScript</li></ul>
-              <div class="project-foot">
-                <span class="project-kind" data-i18n="proj.cv.kind">Site institucional</span>
-                <span class="project-links"><a href="https://corpoevida.vercel.app/" target="_blank" rel="noopener noreferrer"><span data-i18n="proj.demo">Testar demo</span><span class="sr-only"> (Corpo e Vida)</span></a></span>
-              </div>
+              <p class="project-links"><a href="https://corpoevida.vercel.app/" target="_blank" rel="noopener noreferrer"><span data-i18n="proj.demo">Testar demo</span><span class="sr-only"> (Corpo e Vida)</span></a></p>
             </div>
           </article>
-          <a class="project-more is-extra" href="https://github.com/IgorCarlosDias" target="_blank" rel="noopener noreferrer">
-            <i class="fab fa-github" aria-hidden="true"></i>
-            <strong data-i18n="proj.more.title">Mais código no GitHub</strong>
-            <span data-i18n="proj.more.desc">Veja os outros repositórios públicos no meu perfil.</span>
-            <span class="project-more-cta" data-i18n="proj.more.cta">Abrir perfil</span>
-          </a>
+          <p class="project-more is-extra"><strong data-i18n="proj.more.title">Mais código no GitHub</strong> <span data-i18n="proj.more.desc">Veja os outros repositórios públicos no meu perfil.</span> <a class="text-link" href="https://github.com/IgorCarlosDias" target="_blank" rel="noopener noreferrer" data-i18n="proj.more.cta">Abrir perfil</a></p>
       </div>
-      <div class="section-action"><button type="button" class="pill-btn" id="projectsToggle" aria-expanded="false" aria-controls="projectsGrid" hidden><span data-i18n="proj.all">Ver todos os projetos</span></button></div>
+      <div class="section-action"><button type="button" class="line-btn" id="projectsToggle" aria-expanded="false" aria-controls="projectsGrid" hidden><span data-i18n="proj.all">Ver todos os projetos</span></button></div>
     </section>
 
-    <!-- 06 Contato -->
+    <!-- Contato -->
     <section id="contato" class="section">
-      <div class="sec-head">
-        <h2 class="sec-title"><span class="sec-num" aria-hidden="true">06</span><span class="sec-label" data-i18n="nav.contact">Contato</span></h2>
-      </div>
       <div class="contact">
         <div class="contact-main">
           <div class="contact-pitch">
-            <p class="contact-title" data-i18n="contact.title">Vamos conversar?</p>
+            <h2 class="contact-title" id="contactTitle" data-i18n="contact.title">Vamos conversar?</h2>
             <p class="contact-desc" data-i18n="contact.desc">Aberto a oportunidades como Analista de Sistemas e Desenvolvedor Back-End. Fique à vontade para entrar em contato por qualquer um dos canais abaixo.</p>
           </div>
           <form class="stepper" id="contactForm" novalidate hidden>
@@ -463,38 +445,18 @@
           </form>
         </div>
         <ul class="channels">
-          <li><i class="fa-regular fa-envelope" aria-hidden="true"></i><a href="mailto:igor.carlos96@hotmail.com">igor.carlos96@hotmail.com</a><button type="button" class="text-btn" id="copyEmailBtn" data-i18n="hero.copyEmail">Copiar e-mail</button></li>
-          <li><i class="fab fa-linkedin-in" aria-hidden="true"></i><a href="https://www.linkedin.com/in/igordias96/" target="_blank" rel="noopener noreferrer">/in/igordias96</a></li>
-          <li><i class="fab fa-github" aria-hidden="true"></i><a href="https://github.com/IgorCarlosDias" target="_blank" rel="noopener noreferrer">github.com/IgorCarlosDias</a></li>
-          <li><i class="fa-solid fa-location-dot" aria-hidden="true"></i><span data-i18n="rail.location">São Paulo, Brasil</span><time id="liveClock">--:--</time></li>
+          <li><span class="channel-name">E-mail</span><a class="text-link" href="mailto:igor.carlos96@hotmail.com">igor.carlos96@hotmail.com</a><button type="button" class="text-btn" id="copyEmailBtn" data-i18n="hero.copyEmail">Copiar e-mail</button></li>
+          <li><span class="channel-name">LinkedIn</span><a class="text-link" href="https://www.linkedin.com/in/igordias96/" target="_blank" rel="noopener noreferrer">/in/igordias96</a></li>
+          <li><span class="channel-name">GitHub</span><a class="text-link" href="https://github.com/IgorCarlosDias" target="_blank" rel="noopener noreferrer">IgorCarlosDias</a></li>
+          <li><span class="channel-name" data-i18n="rail.location">São Paulo, Brasil</span><time id="liveClock">--:--</time></li>
         </ul>
       </div>
     </section>
   </main>
 
   <footer class="footer">
-    <div class="footer-grid">
-      <p class="footer-name"><span>Igor Carlos</span> <span>Dias</span></p>
-      <nav class="footer-col" aria-labelledby="footNav">
-        <h2 data-i18n="menu.title" id="footNav">Navegação</h2>
-        <a href="#home"><span data-i18n="nav.home">Início</span></a>
-        <a href="#sobre"><span data-i18n="nav.about">Sobre</span></a>
-        <a href="#competencias"><span data-i18n="nav.skills">Competências</span></a>
-        <a href="#exp"><span data-i18n="nav.exp">Experiência</span></a>
-        <a href="#projetos"><span data-i18n="nav.projects">Projetos</span></a>
-        <a href="#contato"><span data-i18n="nav.contact">Contato</span></a>
-      </nav>
-      <div class="footer-col">
-        <h2 data-i18n="footer.social">Redes</h2>
-        <a href="https://github.com/IgorCarlosDias" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="https://www.linkedin.com/in/igordias96/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-        <a href="mailto:igor.carlos96@hotmail.com">E-mail</a>
-      </div>
-    </div>
-    <div class="footer-base">
-      <p>&copy; <span id="currentYear">2026</span> Igor Carlos Dias</p>
-      <a href="#home" class="round-btn" aria-label="Voltar ao início da página" data-i18n-aria="footer.topAria"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></a>
-    </div>
+    <p>&copy; <span id="currentYear">2026</span> Igor Carlos Dias</p>
+    <a href="#home" class="text-link" data-i18n="footer.top">Voltar ao topo</a>
   </footer>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
